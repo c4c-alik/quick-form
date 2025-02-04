@@ -2,13 +2,13 @@
     <div class="options">
         <h1>Options Page</h1>
         <p>This is the options page of the extension.</p>
+        <p>{{ name }}</p>
     </div>
 </template>
 
-<script>
-export default {
-    name: 'OptionsPage'
-}
+<script setup>
+import { ref } from 'vue'
+const name = ref('i am optionsaaaaa')
 </script>
 
 <style scoped>

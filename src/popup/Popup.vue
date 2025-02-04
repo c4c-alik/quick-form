@@ -5,21 +5,15 @@
     </div>
 </template>
 
-<script>
-export default {
-    data() {
-        return {
-            message: "Hello from Vue Popup!"
-        };
-    },
-    methods: {
-        handleClick() {
-            chrome.tabs.query({ active: true }, (tabs) => {
-                chrome.tabs.sendMessage(tabs[0].id, { action: "greet" });
-            });
-        }
-    }
-};
+<script setup>
+import { ref } from 'vue'
+
+const message = ref('Hello from Vue Popup!')
+const handleClick = () => {
+    chrome.tabs.query({ active: true }, (tabs) => {
+        chrome.tabs.sendMessage(tabs[0].id, { action: "greet" });
+    });
+}
 </script>
 
 <style scoped>
