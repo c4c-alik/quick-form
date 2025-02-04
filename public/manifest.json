@@ -6,10 +6,10 @@
     "action": {
         "default_popup": "popup.html",
         "default_icon": {
-            "16": "icons/form16.png",
-            "32": "icons/form32.png",
-            "48": "icons/form48.png",
-            "128": "icons/form128.png"
+            "16": "icons/fakeform16.png",
+            "32": "icons/fakeform32.png",
+            "48": "icons/fakeform48.png",
+            "128": "icons/fakeform128.png"
         }
     },
     "options_page": "options.html",
@@ -34,9 +34,9 @@
         "*://*/*"
     ],
     "icons": {
-        "16": "icons/form16.png",
-        "32": "icons/form32.png",
-        "48": "icons/form48.png",
-        "128": "icons/form128.png"
+        "16": "icons/fakeform16.png",
+        "32": "icons/fakeform32.png",
+        "48": "icons/fakeform48.png",
+        "128": "icons/fakeform128.png"
     }
 }
