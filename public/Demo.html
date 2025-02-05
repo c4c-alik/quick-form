@@ -1,0 +1,68 @@
+<html>
+
+<head>
+    <style>
+        input,
+        button {
+            width: 180px;
+        }
+
+        div>input {
+            width: 30px;
+        }
+    </style>
+</head>
+
+<body>
+    <form id="form" method="POST" enctype="application/x-www-form-urlencoded"
+        style="display: flex; flex-direction: column;">
+        <!-- 文本输入 -->
+        <input type="text" name="username" required minlength="4">
+
+        <!-- 密码字段 -->
+        <input type="password" name="pwd" pattern="(?=.*\d)(?=.*[a-z]).{6,}">
+
+        <!-- 单选组 -->
+        <div>
+            <input type="radio" name="gender" value="1" checked="1"> 男
+            <input type="radio" name="gender" value="2"> 女
+        </div>
+
+        <!-- 文件上传 -->
+        <input type="file" name="avatar" accept="image/*">
+
+        <!-- 隐藏字段 -->
+        <input type="hidden" name="token" value="abc123">
+        <button type="submit">提交</button>
+    </form>
+
+    <script>
+        document.getElementById('form').addEventListener('submit', function (e) {
+            try {
+                e.preventDefault
+                e.stopPropagation
+
+                const data = {}
+                for (var element of this.elements) {
+                    if (element.tagName.toLowerCase() == 'input') {
+                        if (element.type == 'radio') {
+                            console.log('radio: ' + element)
+                            if (element.checked) {
+                                data[element.name] = element.value
+                            }
+                        } else {
+                            data[element.name] = element.value
+                        }
+                    } else {
+                        console.log(element.tagName)
+                    }
+                }
+                alert(JSON.stringify(data))
+            } catch (e) {
+                console.error(e)
+            }
+        });
+    </script>
+</body>
+
+</html>

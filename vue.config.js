@@ -14,8 +14,12 @@ module.exports = defineConfig({
       new CopyWebpackPlugin({
         patterns: [
           {
-            from: "src/background/background.js",
-            to: "background.js",
+            from: "src/background",
+            to: "background",
+          },
+          {
+            from: "src/utils",
+            to: "utils"
           },
           {
             from: "src/content/content.js",
