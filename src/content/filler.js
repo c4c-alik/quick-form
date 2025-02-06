@@ -1,4 +1,7 @@
-import { isEmpty } from "@/utils/ColUtils"
+import { isEmpty } from "@/utils/CollUtils"
+import { isNull } from "@/utils/ObjUtils"
+import { getRandomString } from "@/utils/RandomUtils";
+import { isBlank } from "@/utils/StrUtils"
 
 /**
  * 文本框处理器
@@ -6,8 +9,14 @@ import { isEmpty } from "@/utils/ColUtils"
  * @author liuyuan
  * @date 2025年2月5日14:45:13
  */
-export function fillText(element) {
-    element.value = 'asdfdfasd'
+export function fillText(element, label) {
+
+    if (!isNull(label) && !isBlank(label.innerText)) {
+        // 去除结尾的中英文冒号
+        element.value = label.innerText.replace(/[:\uFF1A]$/, '') + getRandomString(6);
+    } else {
+        element.value = 'asdfdfasd'
+    }
 }
 
 /**
@@ -16,7 +25,7 @@ export function fillText(element) {
  * @author liuyuan
  * @date 2025年2月6日20:16:23
  */
-export function fillTextarea(element) {
+export function fillTextarea(element, label) {
     element.value = 'textarea-asdfasdf'
 }
 
@@ -26,7 +35,7 @@ export function fillTextarea(element) {
  * @author liuyuan
  * @date 2025年2月5日14:45:13
  */
-export function fillPassword(element) {
+export function fillPassword(element, label) {
     element.value = 'asdfdfasd123123'
 }
 
@@ -50,7 +59,7 @@ export function fillRadio(elementArr) {
  * @author liuyuan
  * @date 2025年2月5日14:45:13
  */
-export function fillCheckbox(element) {
+export function fillCheckbox(element, label) {
     element.checked = true
 }
 
@@ -60,7 +69,7 @@ export function fillCheckbox(element) {
  * @author liuyuan
  * @date 2025年2月6日19:52:18
  */
-export function fillNumber(element) {
+export function fillNumber(element, label) {
     element.value = '20010328'
 }
 
@@ -70,7 +79,7 @@ export function fillNumber(element) {
  * @author liuyuan
  * @date 2025年2月6日19:52:18
  */
-export function fillEmail(element) {
+export function fillEmail(element, label) {
     element.value = '537510672@qq.com'
 }
 
@@ -80,7 +89,7 @@ export function fillEmail(element) {
  * @author liuyuan
  * @date 2025年2月6日19:53:35
  */
-export function fillDate(element) {
+export function fillDate(element, label) {
     element.value = '2025-03-28'
 }
 
@@ -90,7 +99,7 @@ export function fillDate(element) {
  * @author liuyuan
  * @date 2025年2月6日19:53:02
  */
-export function fillTime(element) {
+export function fillTime(element, label) {
     element.value = '20:20'
 }
 
@@ -100,7 +109,7 @@ export function fillTime(element) {
  * @author liuyuan
  * @date 2025年2月6日19:54:10
  */
-export function fillDatetimeLocal(element) {
+export function fillDatetimeLocal(element, label) {
     element.value = '2001-03-28T12:00:00'
 }
 
@@ -110,7 +119,7 @@ export function fillDatetimeLocal(element) {
  * @author liuyuan
  * @date 2025年2月6日19:54:43
  */
-export function fillMonth(element) {
+export function fillMonth(element, label) {
     element.value = '2001-03'
 }
 
@@ -120,7 +129,7 @@ export function fillMonth(element) {
  * @author liuyuan
  * @date 2025年2月6日19:55:08
  */
-export function fillWeek(element) {
+export function fillWeek(element, label) {
     element.value = '2001-W05'
 }
 
@@ -130,7 +139,7 @@ export function fillWeek(element) {
  * @author liuyuan
  * @date 2025年2月6日19:55:26
  */
-export function fillColor(element) {
+export function fillColor(element, label) {
     element.value = '#123422'
 }
 
@@ -140,7 +149,7 @@ export function fillColor(element) {
  * @author liuyuan
  * @date 2025年2月6日19:55:50
  */
-export function fillFile(element) {
+export function fillFile(element, label) {
     console.log(element)
     element.value = "hello.world"
 }

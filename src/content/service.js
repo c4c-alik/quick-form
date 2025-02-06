@@ -1,7 +1,8 @@
-import { isEmpty } from "@/utils/ColUtils.js";
+import { isEmpty } from "@/utils/CollUtils.js";
 import { getIfAbsent } from "@/utils/MapUtils.js";
 import * as Filler from "./filler.js";
-import { equalsIgnoreCase } from "@/utils/StrUtils.js";
+import { equalsIgnoreCase, isBlank } from "@/utils/StrUtils.js";
+import * as TagType from "@/utils/TagUtils.js";
 
 /**
  * 填充浏览器中的所有表单数据
@@ -20,59 +21,68 @@ export function fillForm() {
         // 2.循环处理表单中的数据
         for (const form of forms) {
 
-            // 2.1 收集radio
-            const radioMap = new Map()
+            // 2.1 收集所有的label标签
+            const labels = form.querySelectorAll('label')
+            const labelMap = new Map()
+            if (!isEmpty(labels)) {
+                for (const label of labels) {
+                    if (!isBlank(label.htmlFor)) {
+                        labelMap.set(label.htmlFor, label)
+                    }
+                }
+            }
 
             // 2.2 开始循环处理字段
+            const radioMap = new Map()
             for (const element of form.elements) {
-                if (equalsIgnoreCase(element.tagName, 'input')) {
+                if (equalsIgnoreCase(element.tagName, TagType.INPUT)) {
                     switch (element.type) {
-                        case 'text':
-                            Filler.fillText(element)
+                        case TagType.TEXT:
+                            Filler.fillText(element, labelMap.get(element.id))
                             break;
-                        case 'password':
-                            Filler.fillPassword(element)
+                        case TagType.PASSWORD:
+                            Filler.fillPassword(element, labelMap.get(element.id))
                             break;
-                        case 'number':
-                            Filler.fillNumber(element)
+                        case TagType.NUMBER:
+                            Filler.fillNumber(element, labelMap.get(element.id))
                             break;
-                        case 'email':
-                            Filler.fillEmail(element)
+                        case TagType.EMAIL:
+                            Filler.fillEmail(element, labelMap.get(element.id))
                             break;
-                        case 'date':
-                            Filler.fillDate(element)
+                        case TagType.DATE:
+                            Filler.fillDate(element, labelMap.get(element.id))
                             break;
-                        case 'time':
-                            Filler.fillTime(element)
+                        case TagType.TIME:
+                            Filler.fillTime(element, labelMap.get(element.id))
                             break;
-                        case 'datetime-local':
-                            Filler.fillDatetimeLocal(element)
+                        case TagType.DATETIME_LOCAL:
+                            Filler.fillDatetimeLocal(element, labelMap.get(element.id))
                             break;
-                        case 'month':
-                            Filler.fillMonth(element)
+                        case TagType.MONTH:
+                            Filler.fillMonth(element, labelMap.get(element.id))
                             break;
-                        case 'week':
-                            Filler.fillWeek(element)
+                        case TagType.WEEK:
+                            Filler.fillWeek(element, labelMap.get(element.id))
                             break;
-                        case 'color':
-                            Filler.fillColor(element)
+                        case TagType.COLOR:
+                            Filler.fillColor(element, labelMap.get(element.id))
                             break;
-                        // case 'file':
-                        //     Filler.fillFile(element)
+                        // case TagType.FILE:
+                        //     Filler.fillFile(, labelMap.get(element.id))
                         //     break;
-                        case 'checkbox':
-                            Filler.fillCheckbox(element)
+                        case TagType.CHECKBOX:
+                            Filler.fillCheckbox(element, labelMap.get(element.id))
                             break;
-                        case 'radio': {
+                        case TagType.RADIO: {
                             const radioList = getIfAbsent(radioMap, element.name, new Array)
-                            radioList.push(element)
+                            radioList.push(element, labelMap.get(element.id))
                             break;
                         }
                         default:
                             console.log(element.tagName)
                     }
-                } else if (equalsIgnoreCase(element.tagName, 'textarea')) {
-                    Filler.fillTextarea(element)
+                } else if (equalsIgnoreCase(element.tagName, TagType.TEXTAREA)) {
+                    Filler.fillTextarea(element, labelMap.get(element.id))
                 } else {
                     console.log(element.tagName)
                 }

@@ -37,7 +37,7 @@
         <!-- <br><br> -->
 
         <!-- 文本输入 -->
-        <label for="text">Text:</label>
+        <label for="text">Text：</label>
         <input type="text" id="text" name="text_input"><br><br>
 
         <!-- 文本域 -->
@@ -61,8 +61,8 @@
         <input type="date" id="date" name="date_input"><br><br>
 
         <!-- 时间输入 -->
-        <label for="time">Time:</label>
-        <input type="time" id="time" name="time_input"><br><br>
+        <label for="111">Time:</label>
+        <input type="time" id="111" name="time_input"><br><br>
 
         <!-- 日期时间本地输入 -->
         <label for="datetime-local">Datetime Local:</label>
@@ -72,11 +72,11 @@
         <label for="month">Month:</label>
         <input type="month" id="month" name="month_input"><br><br>
 
-        <label for="week">Week:</label>
+        <label for="week">Week&</label>
         <input type="week" id="week" name="week_input"><br><br>
 
         <!-- 颜色选择 -->
-        <label for="color">Color:</label>
+        <label for="color">Color：</label>
         <input type="color" id="color" name="color_input"><br><br>
 
         <!-- 文件上传 -->
@@ -127,6 +127,13 @@
                 e.stopPropagation
 
                 const data = {}
+                console.log(this.elements)
+
+                const labelList = form.querySelectorAll('label');
+                for (const label of labelList) {
+                    console.log(label, label.htmlFor)
+                }
+
                 for (var element of this.elements) {
                     if (element.tagName.toLowerCase() == 'input') {
                         if (element.type == 'radio') {
@@ -139,6 +146,9 @@
                         } else {
                             data[element.name] = element.value
                         }
+                    } else if (element.tagName.toLowerCase() == 'label') {
+                        console.log(element)
+                        debugger
                     } else {
                         console.log(element.tagName)
                     }
