@@ -34,5 +34,5 @@ export function fillRadio(elementArr) {
         return
     }
 
-    elementArr[elementArr.length].checked = true
-}
+    elementArr[elementArr.length - 1].checked = true
+}  
