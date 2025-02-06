@@ -2,10 +2,10 @@
 
 <head>
     <style>
-        input,
+        /* input,
         button {
             width: 180px;
-        }
+        } */
 
         div>input {
             width: 30px;
@@ -17,22 +17,102 @@
     <form id="form" method="POST" enctype="application/x-www-form-urlencoded"
         style="display: flex; flex-direction: column;">
         <!-- 文本输入 -->
-        <input type="text" name="username" required minlength="4">
+        <!-- <input type="text" name="username" required minlength="4"> -->
 
         <!-- 密码字段 -->
-        <input type="password" name="pwd" pattern="(?=.*\d)(?=.*[a-z]).{6,}">
+        <!-- <input type="password" name="pwd" pattern="(?=.*\d)(?=.*[a-z]).{6,}"> -->
 
         <!-- 单选组 -->
-        <div>
-            <input type="radio" name="gender" value="1" checked="1"> 男
-            <input type="radio" name="gender" value="2"> 女
-        </div>
+        <!-- <div> -->
+        <!-- <input type="radio" name="gender" value="1" checked="1"> 男 -->
+        <!-- <input type="radio" name="gender" value="2"> 女 -->
+        <!-- </div> -->
 
         <!-- 文件上传 -->
-        <input type="file" name="avatar" accept="image/*">
+        <!-- <input type="file" name="avatar" accept="image/*"> -->
 
         <!-- 隐藏字段 -->
-        <input type="hidden" name="token" value="abc123">
+        <!-- <input type="hidden" name="token" value="abc123"> -->
+
+        <!-- <br><br> -->
+
+        <!-- 文本输入 -->
+        <label for="text">Text:</label>
+        <input type="text" id="text" name="text_input"><br><br>
+
+        <!-- 密码输入 -->
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password_input"><br><br>
+
+        <!-- 电子邮件输入 -->
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email_input"><br><br>
+
+        <!-- 数字输入 -->
+        <label for="number">Number:</label>
+        <input type="number" id="number" name="number_input"><br><br>
+
+        <!-- 日期输入 -->
+        <label for="date">Date:</label>
+        <input type="date" id="date" name="date_input"><br><br>
+
+        <!-- 时间输入 -->
+        <label for="time">Time:</label>
+        <input type="time" id="time" name="time_input"><br><br>
+
+        <!-- 日期时间本地输入 -->
+        <label for="datetime-local">Datetime Local:</label>
+        <input type="datetime-local" id="datetime-local" name="datetime_local_input"><br><br>
+
+        <!-- 月份和星期输入 -->
+        <label for="month">Month:</label>
+        <input type="month" id="month" name="month_input"><br><br>
+
+        <label for="week">Week:</label>
+        <input type="week" id="week" name="week_input"><br><br>
+
+        <!-- 颜色选择 -->
+        <label for="color">Color:</label>
+        <input type="color" id="color" name="color_input"><br><br>
+
+        <!-- 文件上传 -->
+        <label for="file">File:</label>
+        <input type="file" id="file" name="file_input"><br><br>
+
+        <!-- 隐藏输入 -->
+        <input type="hidden" id="hidden" name="hidden_input" value="hidden_value">
+
+        <!-- 单选按钮 -->
+        <label>
+            <input type="radio" name="radio_input" value="radio1">
+            Radio 1
+        </label>
+        <label>
+            <input type="radio" name="radio_input" value="radio2">
+            Radio 2
+        </label>
+        <br><br>
+
+        <!-- 复选框 -->
+        <label>
+            <input type="checkbox" name="checkbox_input1" value="checkbox1">
+            Checkbox 1
+        </label>
+        <label>
+            <input type="checkbox" name="checkbox_input2" value="checkbox2">
+            Checkbox 2
+        </label>
+        <br><br>
+
+        <!-- 提交按钮 -->
+        <!-- <input type="submit" value="Submit"> -->
+
+        <!-- 重置按钮 -->
+        <!-- <input type="reset" value="Reset"> -->
+
+        <!-- 按钮（无默认行为） -->
+        <!-- <input type="button" value="Button"> -->
+
         <button type="submit">提交</button>
     </form>
 

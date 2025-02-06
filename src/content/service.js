@@ -32,7 +32,36 @@ export function fillForm() {
                         case 'password':
                             Filler.fillPassword(element)
                             break;
+                        case 'number':
+                            Filler.fillNumber(element)
+                            break;
+                        case 'date':
+                            Filler.fillDate(element)
+                            break;
+                        case 'time':
+                            Filler.fillTime(element)
+                            break;
+                        case 'datetime-local':
+                            Filler.fillDatetimeLocal(element)
+                            break;
+                        case 'month':
+                            Filler.fillMonth(element)
+                            break;
+                        case 'week':
+                            Filler.fillWeek(element)
+                            break;
+                        case 'color':
+                            Filler.fillColor(element)
+                            break;
+                        case 'file':
+                            Filler.fillFile(element)
+                            break;
                         case 'radio': {
+                            const radioList = getIfAbsent(radioMap, element.name, new Array)
+                            radioList.push(element)
+                            break;
+                        }
+                        case 'checkbox': {
                             const radioList = getIfAbsent(radioMap, element.name, new Array)
                             radioList.push(element)
                             break;
