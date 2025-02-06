@@ -1,4 +1,4 @@
-import { isEmpty } from "../utils/ColUtils"
+import { isEmpty } from "@/utils/ColUtils"
 
 /**
  * 文本框填充器

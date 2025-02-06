@@ -1,6 +1,6 @@
-import { isEmpty } from "@/utils/ColUtils";
-import { getIfAbsent } from "@/utils/MapUtils";
-import * as Fillers from "./fillers";
+import { isEmpty } from "@/utils/ColUtils.js";
+import { getIfAbsent } from "@/utils/MapUtils.js";
+import * as Fillers from "./fillers.js";
 
 /**
  * 填充浏览器中的所有表单数据

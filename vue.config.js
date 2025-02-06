@@ -15,19 +15,15 @@ module.exports = defineConfig({
       new CopyWebpackPlugin({
         patterns: [
           {
-            from: "src/utils",
-            to: "utils"
-          },
-          {
-            from: "src/content/content.js",
-            to: "content.js",
+            from: "src/background/background.js",
+            to: "background.js",
           },
         ],
       }),
     ],
     mode: "production",
     entry: {
-      background: "./src/background/background.js",
+      content: "./src/content/content.js",
     },
     output: {
       filename: "[name].js",

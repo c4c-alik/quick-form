@@ -1,4 +1,4 @@
-import { fillForm } from "./service.js";
+// import { fillForm } from "../content/service.js";
 
 // 设置上下文菜单项
 chrome.runtime.onInstalled.addListener(() => {
@@ -14,7 +14,7 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
     if (info.menuItemId === 'fillForm') {
         chrome.scripting.executeScript({
             target: { tabId: tab.id },
-            func: fillForm
+            files: ['content.js']
         }, (results) => {
             console.log('good')
             // const formData = results?.[0]?.result;
