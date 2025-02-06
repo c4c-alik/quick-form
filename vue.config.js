@@ -1,5 +1,6 @@
 const { defineConfig } = require('@vue/cli-service')
 const CopyWebpackPlugin = require("copy-webpack-plugin");
+const path = require('path')
 module.exports = defineConfig({
   transpileDependencies: true,
   lintOnSave: false,
@@ -14,10 +15,6 @@ module.exports = defineConfig({
       new CopyWebpackPlugin({
         patterns: [
           {
-            from: "src/background",
-            to: "background",
-          },
-          {
             from: "src/utils",
             to: "utils"
           },
@@ -28,6 +25,14 @@ module.exports = defineConfig({
         ],
       }),
     ],
+    mode: "production",
+    entry: {
+      background: "./src/background/background.js",
+    },
+    output: {
+      filename: "[name].js",
+      path: path.resolve(__dirname, "dist"),
+    },
   },
   pages: {
     popup: {
