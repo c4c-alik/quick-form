@@ -1,6 +1,6 @@
 import { isEmpty } from "@/utils/ColUtils.js";
 import { getIfAbsent } from "@/utils/MapUtils.js";
-import * as Fillers from "./fillers.js";
+import * as Filler from "./filler.js";
 
 /**
  * 填充浏览器中的所有表单数据
@@ -27,10 +27,10 @@ export function fillForm() {
                 if (element.tagName.toLowerCase() == 'input') {
                     switch (element.type) {
                         case 'text':
-                            Fillers.fillText(element)
+                            Filler.fillText(element)
                             break;
                         case 'password':
-                            Fillers.fillPassword(element)
+                            Filler.fillPassword(element)
                             break;
                         case 'radio': {
                             const radioList = getIfAbsent(radioMap, element.name, new Array)
@@ -47,7 +47,7 @@ export function fillForm() {
 
             // 2.3 单独处理radio
             for (const value of radioMap.values()) {
-                Fillers.fillRadio(value)
+                Filler.fillRadio(value)
             }
         }
     } catch (e) {
