@@ -1,6 +1,7 @@
 import { isEmpty } from "@/utils/ColUtils.js";
 import { getIfAbsent } from "@/utils/MapUtils.js";
 import * as Filler from "./filler.js";
+import { equalsIgnoreCase } from "@/utils/StrUtils.js";
 
 /**
  * 填充浏览器中的所有表单数据
@@ -24,7 +25,7 @@ export function fillForm() {
 
             // 2.2 开始循环处理字段
             for (const element of form.elements) {
-                if (element.tagName.toLowerCase() == 'input') {
+                if (equalsIgnoreCase(element.tagName, 'input')) {
                     switch (element.type) {
                         case 'text':
                             Filler.fillText(element)
@@ -34,6 +35,9 @@ export function fillForm() {
                             break;
                         case 'number':
                             Filler.fillNumber(element)
+                            break;
+                        case 'email':
+                            Filler.fillEmail(element)
                             break;
                         case 'date':
                             Filler.fillDate(element)
@@ -53,15 +57,13 @@ export function fillForm() {
                         case 'color':
                             Filler.fillColor(element)
                             break;
-                        case 'file':
-                            Filler.fillFile(element)
+                        // case 'file':
+                        //     Filler.fillFile(element)
+                        //     break;
+                        case 'checkbox':
+                            Filler.fillCheckbox(element)
                             break;
                         case 'radio': {
-                            const radioList = getIfAbsent(radioMap, element.name, new Array)
-                            radioList.push(element)
-                            break;
-                        }
-                        case 'checkbox': {
                             const radioList = getIfAbsent(radioMap, element.name, new Array)
                             radioList.push(element)
                             break;
@@ -69,6 +71,8 @@ export function fillForm() {
                         default:
                             console.log(element.tagName)
                     }
+                } else if (equalsIgnoreCase(element.tagName, 'textarea')) {
+                    Filler.fillTextarea(element)
                 } else {
                     console.log(element.tagName)
                 }
