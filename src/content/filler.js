@@ -39,6 +39,10 @@ export function fillText(element, label) {
     else {
         element.value = getRandomString(12);
     }
+
+    // 4.触发input事件
+    const event = new Event("input", { bubbles: true });
+    element.dispatchEvent(event);
 }
 
 /**

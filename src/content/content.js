@@ -10,7 +10,7 @@ import { fillForm } from "./service";
 
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     if (request.action === "fillForm") {
-        console.log("Received params:", request.params);
+        console.log("Received params:", request.params.info, request.params.tab);
         // 使用参数执行操作
         fillForm()
     }
