@@ -1,6 +1,8 @@
 import { FORM, getClosestAncestor, getClosestDescendant } from "@/utils/DomUtils";
-import { fillForm } from "./service";
+import { doFill } from "./service";
 import { isNull } from "@/utils/ObjUtils";
+import { equalsIgnoreCase } from "@/utils/StrUtils";
+import { isEmpty } from "@/utils/CollUtils";
 
 // chrome.storage.local.get("myParams").then((result) => {
 //     const params = result.myParams;
@@ -18,24 +20,76 @@ document.addEventListener('contextmenu', function (event) {
     openContextMenuX = event.clientX;
     openContextMenuY = event.clientY;
     const element = document.elementFromPoint(openContextMenuX, openContextMenuY);
-    console.log('element', openContextMenuX, openContextMenuY, element)
 },);
 
 
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
+
+    /** 
+     * @description: //TODO
+     * @author: liuyuan 
+     * @date: 2025-02-07 21:18:06
+     */
     if (request.action === "fillForm") {
 
         // 1.定位要处理的form
-        const element = document.elementFromPoint(openContextMenuX, openContextMenuY);
-        let form = getClosestAncestor(element, FORM)
-        if (isNull(form)) {
-            form = getClosestDescendant(element, FORM)
-        }
-        console.log(openContextMenuX, openContextMenuY, element, form)
+        const form = findForm()
+        console.log(openContextMenuX, openContextMenuY, form)
 
-        // 2.填充该form
+        // 2.如果找到form，就填充
         if (!isNull(form)) {
-            fillForm(form)
+            doFill(form)
+        }
+
+        // 3.如果没找到，则填充所有form
+        const forms = Array.from(document.forms);
+        if (isEmpty(forms)) {
+            return;
+        }
+        for (const form of forms) {
+            doFill(form)
         }
     }
 });
+
+/** 
+ * 分析要处理的form
+ * @author: liuyuan 
+ * @date: 2025-02-07 21:13:56
+ */
+function findForm() {
+
+    const element = document.elementFromPoint(openContextMenuX, openContextMenuY);
+    if (equalsIgnoreCase(element.tagName, FORM)) {
+        return element
+    }
+
+    // 1.尝试从祖先元素中找
+    let form = getClosestAncestor(element, FORM)
+    if (!isNull(form)) {
+        return form
+    }
+
+    // 2.尝试从子代元素中找
+    form = getClosestDescendant(element, FORM)
+    if (!isNull(form)) {
+        return
+    }
+
+    // 3.尝试从兄弟元素中找
+    const parent = element.parentNode;
+    if (isNull(parent)) {
+        return null
+    }
+    for (let i = 0; i < parent.children.length; i++) {
+        if (parent.children[i] === element) {
+            continue
+        }
+
+        form = getClosestDescendant(parent.children[i], FORM)
+        if (!isNull(form)) {
+            return form
+        }
+    }
+    return null
+}

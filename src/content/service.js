@@ -9,7 +9,7 @@ import * as DomType from "@/utils/DomUtils.js";
  * @author liuyuan
  * @date 2025年2月5日14:22:05
  */
-export function fillForm(form) {
+export function doFill(form) {
     try {
 
         // 1.收集所有的label标签
