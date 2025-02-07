@@ -11,11 +11,30 @@ import { isBlank } from "@/utils/StrUtils"
  */
 export function fillText(element, label) {
 
+    // 1.先找对应的label
     if (!isNull(label) && !isBlank(label.innerText)) {
         // 去除结尾的中英文冒号
         element.value = label.innerText.replace(/[:\uFF1A]$/, '') + getRandomString(6);
-    } else {
-        element.value = 'asdfdfasd'
+    }
+
+    // 2.再找对应的placeholder
+    else if (!isBlank(element.placeholder)) {
+
+        if (element.placeholder.indexOf('请输入') == 0) {
+            element.value = element.placeholder.replace('请输入', '') + getRandomString(6);
+        } else if (element.placeholder.indexOf('请选择') == 0) {
+            element.value = element.placeholder.replace('请选择', '') + getRandomString(6);
+        } else if (element.placeholder.indexOf('请填写') == 0) {
+            element.value = element.placeholder.replace('请填写', '') + getRandomString(6);
+        } else {
+            element.value = element.placeholder + getRandomString(6);
+        }
+        element.value = element.value.replace('名称', '').replace('类型', '')
+    }
+
+    // 3.最后随机生成
+    else {
+        element.value = getRandomString(12);
     }
 }
 
