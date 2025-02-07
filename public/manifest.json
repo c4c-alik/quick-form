@@ -1,6 +1,6 @@
 {
     "manifest_version": 3,
-    "name": "SuperForm",
+    "name": "QuickForm",
     "version": "1.0",
     "description": "A small tool that can cache form data",
     "action": {

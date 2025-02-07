@@ -54,7 +54,7 @@ export function getClosestAncestor(element, tagName) {
     }
 
     // 否则，递归地调用这个函数，传入当前元素的父元素
-    return getClosestAncestor(element.parentElement);
+    return getClosestAncestor(element.parentElement, tagName);
 }
 
 
@@ -82,7 +82,7 @@ export function getClosestDescendant(element, tagName) {
         const child = element.childNodes[i];
 
         // 递归地调用这个函数，传入当前子节点
-        const formInChild = getClosestDescendant(child);
+        const formInChild = getClosestDescendant(child, tagName);
 
         // 如果在子节点中找到了，则返回它
         if (formInChild) {
