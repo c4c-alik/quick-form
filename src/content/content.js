@@ -1,4 +1,6 @@
+import { FORM, getClosestAncestor } from "@/utils/DomUtils";
 import { fillForm } from "./service";
+import { isNull } from "@/utils/ObjUtils";
 
 // chrome.storage.local.get("myParams").then((result) => {
 //     const params = result.myParams;
@@ -8,10 +10,29 @@ import { fillForm } from "./service";
 // });
 
 
+// 监听右键点击事件
+let openContextMenuX = 0;
+let openContextMenuY = 0;
+document.addEventListener('contextmenu', function (event) {
+    // 记录打开contextMenu时的鼠标坐标
+    openContextMenuX = event.clientX;
+    openContextMenuY = event.clientY;
+},);
+
+
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     if (request.action === "fillForm") {
-        console.log("Received params:", request.params.info, request.params.tab);
-        // 使用参数执行操作
-        fillForm()
+
+        // 1.定位要处理的form
+        const element = document.elementFromPoint(openContextMenuX, openContextMenuX);
+        let form = getClosestAncestor(element, FORM)
+        if (isNull(form)) {
+            form = getClosestDescendant(element, FORM)
+        }
+
+        // 2.填充该form
+        if (!isNull(form)) {
+            fillForm(form)
+        }
     }
 });
