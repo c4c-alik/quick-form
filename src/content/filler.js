@@ -13,8 +13,11 @@ export function fillText(element, label) {
 
     // 1.先找对应的label
     if (!isNull(label) && !isBlank(label.innerText)) {
-        // 去除结尾的中英文冒号
-        element.value = label.innerText.replace(/[:\uFF1A]$/, '') + getRandomString(6);
+        // label裁剪
+        element.value = label.innerText
+            .replace(/[:\uFF1A]$/, '')
+            .replace('名称', '')
+            .replace('类型', '') + getRandomString(6);
     }
 
     // 2.再找对应的placeholder
