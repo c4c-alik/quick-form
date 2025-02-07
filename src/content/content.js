@@ -1,4 +1,4 @@
-import { FORM, getClosestAncestor } from "@/utils/DomUtils";
+import { FORM, getClosestAncestor, getClosestDescendant } from "@/utils/DomUtils";
 import { fillForm } from "./service";
 import { isNull } from "@/utils/ObjUtils";
 
@@ -17,6 +17,8 @@ document.addEventListener('contextmenu', function (event) {
     // 记录打开contextMenu时的鼠标坐标
     openContextMenuX = event.clientX;
     openContextMenuY = event.clientY;
+    const element = document.elementFromPoint(openContextMenuX, openContextMenuX);
+    console.log('element', element)
 },);
 
 
@@ -29,6 +31,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         if (isNull(form)) {
             form = getClosestDescendant(element, FORM)
         }
+        console.log(openContextMenuX, openContextMenuY, element, form)
 
         // 2.填充该form
         if (!isNull(form)) {
