@@ -39,6 +39,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         // 2.如果找到form，就填充
         if (!isNull(form)) {
             doFill(form)
+            return
         }
 
         // 3.如果没找到，则填充所有form
@@ -73,7 +74,7 @@ function findForm() {
     // 2.尝试从子代元素中找
     form = getClosestDescendant(element, FORM)
     if (!isNull(form)) {
-        return
+        return form
     }
 
     // 3.尝试从兄弟元素中找
