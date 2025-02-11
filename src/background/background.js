@@ -10,7 +10,7 @@ chrome.runtime.onInstalled.addListener(() => {
     chrome.contextMenus.create({
         id: 'QuickForm', // 上下文菜单项的唯一标识符，一块身份牌
         title: 'QuickForm', // %s 代表选中的那块肉——用户选中的文本
-        contexts: ['page'] // 在页面上的任何地方都显示这个选项
+        contexts: ['all'] // 在页面上的任何地方都显示这个选项
     });
 });
 

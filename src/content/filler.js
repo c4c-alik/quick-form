@@ -25,8 +25,6 @@ export function fillText(element, label) {
 
         if (element.placeholder.indexOf('请输入') == 0) {
             element.value = element.placeholder.replace('请输入', '') + getRandomString(6);
-        } else if (element.placeholder.indexOf('请选择') == 0) {
-            element.value = element.placeholder.replace('请选择', '') + getRandomString(6);
         } else if (element.placeholder.indexOf('请填写') == 0) {
             element.value = element.placeholder.replace('请填写', '') + getRandomString(6);
         } else {
