@@ -5,7 +5,7 @@
                 <el-menu :default-active="activeMenu" class="el-menu-demo" mode="horizontal" @select="handleSelect"
                     background-color="#224b5f" text-color="#ffffff" active-text-color="#ffd700" router>
                     <el-menu-item class="menu-tab" index="/home">
-                        <img src="../../public/icons/fakeform32.png" alt="Quick Form" />
+                        <img src="../../public/icons/icon32.png" alt="Quick Form" />
                         <span class="logo-font">Quick-Form</span>
                     </el-menu-item>
                     <el-menu-item class="menu-tab" index="/about">About</el-menu-item>
