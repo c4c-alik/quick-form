@@ -2,14 +2,17 @@
     <div id="app">
         <el-container>
             <el-header class="menu-bar">
-                <el-menu :default-active="activeMenu" class="el-menu-demo" mode="horizontal" @select="handleSelect"
+                <el-menu :default-active="activeMenu" class="menu" mode="horizontal" @select="handleSelect"
                     background-color="#224b5f" text-color="#ffffff" active-text-color="#ffd700" router>
-                    <el-menu-item class="menu-tab" index="/home">
-                        <img src="../../public/icons/icon32.png" alt="Quick Form" />
-                        <span class="logo-font">Quick-Form</span>
-                    </el-menu-item>
-                    <el-menu-item class="menu-tab" index="/about">About</el-menu-item>
-                    <el-menu-item class="menu-tab" index="/config">Config</el-menu-item>
+                    <div class="base-menu">
+                        <el-menu-item class="menu-tab" index="/home">
+                            <img src="../../public/icons/icon32.png" alt="Quick Form" />
+                            <span class="logo-font">Quick-Form</span>
+                        </el-menu-item>
+                        <el-menu-item class="menu-tab" index="/about">About</el-menu-item>
+                        <el-menu-item class="menu-tab" index="/config">Config</el-menu-item>
+                    </div>
+                    <el-menu-item class="menu-tab" @click="subscribe">Login</el-menu-item>
                 </el-menu>
             </el-header>
             <el-main>
@@ -23,6 +26,10 @@
 import { watch } from 'vue'
 import { ref } from 'vue'
 import { useRoute } from 'vue-router'
+
+const subscribe = () => {
+    window.open("http://localhost:3000/quickform", '_blank')
+}
 
 /**
  * 监控地址栏，并反向更新activeMenu
@@ -39,6 +46,18 @@ watch(() => route.path,
 <style scoped>
 .menu-bar {
     padding: 0;
+}
+
+.menu-bar .menu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%
+}
+
+.base-menu {
+    display: flex;
+    align-items: center;
 }
 
 .menu-tab {
