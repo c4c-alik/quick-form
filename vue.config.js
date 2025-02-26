@@ -4,7 +4,9 @@ const path = require('path')
 module.exports = defineConfig({
   transpileDependencies: true,
   lintOnSave: false,
-
+  devServer: {
+    hot: true,
+  },
   configureWebpack: {
     externals: {
       // 告诉 Webpack：chrome 是外部变量，不需要打包

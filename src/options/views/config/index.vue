@@ -1,7 +1,8 @@
 <template>
     <div class="options">
         <h1>Options Page</h1>
-        <p>This is the options page of the extension</p>
+        <p>This is the options page
+            asdfasdf of the extension asdfasdf</p>
         <p>{{ name }}</p>
     </div>
 </template>
