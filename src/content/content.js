@@ -51,6 +51,11 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
             doFill(form)
         }
     }
+
+    if (request.action === "greet") {
+        console.log("收到消息", request.data);
+        sendResponse({ status: "success" }); // 可选响应
+    }
 });
 
 /** 
