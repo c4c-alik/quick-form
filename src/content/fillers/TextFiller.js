@@ -1,6 +1,6 @@
 import { isNull } from "@/utils/ObjUtils"
 import { getRandomString } from "@/utils/RandomUtils";
-import { isBlank } from "@/utils/StrUtils"
+import { equals, isBlank } from "@/utils/StrUtils"
 
 /**
  * 文本框处理器
@@ -9,6 +9,12 @@ import { isBlank } from "@/utils/StrUtils"
  * @date 2025年2月5日14:45:13
  */
 function fillText(element, label) {
+
+    // 如果是下拉框，则不处理
+    const haspopup = element.getAttribute('aria-haspopup');
+    if (haspopup && equals(haspopup, 'listbox')) {
+        return;
+    }
 
     // 1.先找对应的label
     if (!isNull(label) && !isBlank(label.innerText)) {
