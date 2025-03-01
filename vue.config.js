@@ -2,6 +2,22 @@ const { defineConfig } = require('@vue/cli-service')
 const CopyWebpackPlugin = require("copy-webpack-plugin");
 const path = require('path')
 module.exports = defineConfig({
+  css: {
+    loaderOptions: {
+      sass:{
+        additionalData: (content, loaderContext) => {
+            const { resourcePath } = loaderContext;
+            if (!resourcePath.endsWith('variables.sass')) {
+                return `
+                @import "@/assets/styles/variables.sass";
+                \n${content}
+                `;
+            }
+            return content;
+        },
+      }
+    }
+  },
   transpileDependencies: true,
   lintOnSave: false,
   devServer: {
