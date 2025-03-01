@@ -43,44 +43,43 @@ watch(() => route.path,
 )
 </script>
 
-<style scoped>
-.menu-bar {
-    padding: 0;
-    background-color: #224b5f;
+<style scoped lang="sass">
+.menu-bar
+    padding: 0
+    background-color: #224b5f
 
-    display: flex;
-}
+    display: flex
 
-.menu-bar .menu {
-    height: 100%;
-    width: 100%;
 
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
+.menu-bar .menu
+    height: 100%
+    width: 100%
 
-.base-menu {
-    display: flex;
-    align-items: center;
-}
+    display: flex
+    justify-content: space-between
+    align-items: center
 
-.menu-tab {
-    font-weight: 500;
-}
 
-.logo {
-    display: flex;
-    align-items: center;
-    color: rgb(255, 255, 255);
-    padding-left: 20px;
-}
+.base-menu
+    display: flex
+    align-items: center
 
-.logo-font {
-    font-style: italic;
-    font-weight: 700;
-    margin-left: 10px;
-    font-size: 1.3em;
-    white-space: nowrap;
-}
+.menu-tab
+    font-weight: 500
+
+
+.logo
+    display: flex
+    align-items: center
+    color: rgb(255, 255, 255)
+    padding-left: 20px
+
+
+.logo-font
+    font-style: italic
+    font-weight: 700
+    margin-left: 10px
+    font-size: 1.3em
+    white-space: nowrap
+
 </style>
