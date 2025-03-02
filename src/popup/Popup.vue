@@ -86,50 +86,56 @@ const handleClick = () => {
 }
 </script>
 
-<style scoped lang="sass">
-.el-menu-vertical-demo:not(.el-menu--collapse)
-  width: 200px
-  min-height: 400px
+<style scoped lang="scss">
+.el-menu-vertical-demo:not(.el-menu--collapse) {
+  width: 200px;
+  min-height: 400px;
+}
 
 
-.popup
-  width: 400px
-  height: 600px
-
-.menu-bar
-  padding: 0
-  background-color: #224b5f
-  width: 100%
-
-  display: flex
-
-.menu-bar
-  .menu
-    height: 100%
-    width: 100%
-
-    display: flex
-    flex-grow: 1
-    justify-content: end
-    align-items: center
+.popup {
+  width: 400px;
+  height: 600px;
+}
 
 
-.menu-tab
-  font-weight: 500
+.menu-bar {
+  padding: 0;
+  background-color: #224b5f;
+  width: 100%;
+
+  display: flex;
+}
+
+.menu-bar {
+  .menu {
+    height: 100%;
+    width: 100%;
+
+    display: flex;
+    flex-grow: 1;
+    justify-content: end;
+    align-items: center;
+  }
+}
+
+.menu-tab {
+  font-weight: 500;
+}
 
 
-.logo
-  display: flex
-  align-items: center
-  color: rgb(255, 255, 255)
-  padding-left: 20px
+.logo {
+  display: flex;
+  align-items: center;
+  color: rgb(255, 255, 255);
+  padding-left: 20px;
+}
 
-
-.logo-font
-  font-style: italic
-  font-weight: 700
-  margin-left: 10px
-  font-size: 1.3em
-  white-space: nowrap
-
+.logo-font {
+  font-style: italic;
+  font-weight: 700;
+  margin-left: 10px;
+  font-size: 1.3em;
+  white-space: nowrap;
+}
 </style>

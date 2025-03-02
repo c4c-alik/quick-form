@@ -4,12 +4,12 @@ const path = require('path')
 module.exports = defineConfig({
   css: {
     loaderOptions: {
-      sass:{
+      scss:{
         additionalData: (content, loaderContext) => {
             const { resourcePath } = loaderContext;
-            if (!resourcePath.endsWith('variables.sass')) {
+            if (!resourcePath.endsWith('variables.scss')) {
                 return `
-                @import "@/assets/styles/variables.sass";
+                @import "@/assets/styles/variables.scss";
                 \n${content}
                 `;
             }
