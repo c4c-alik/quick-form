@@ -4,16 +4,16 @@ const path = require('path')
 module.exports = defineConfig({
   css: {
     loaderOptions: {
-      scss:{
+      scss: {
         additionalData: (content, loaderContext) => {
-            const { resourcePath } = loaderContext;
-            if (!resourcePath.endsWith('variables.scss')) {
-                return `
+          const { resourcePath } = loaderContext;
+          if (!resourcePath.endsWith('variables.scss')) {
+            return `
                 @import "@/assets/styles/variables.scss";
                 \n${content}
                 `;
-            }
-            return content;
+          }
+          return content;
         },
       }
     }
@@ -24,6 +24,20 @@ module.exports = defineConfig({
     hot: true,
   },
   configureWebpack: {
+    optimization: {
+      splitChunks: false // 关闭默认代码分割
+    },
+    mode: "production",
+    entry: {
+      content: "./src/content/content.js",
+    },
+    output: {
+      filename: "[name].js",
+      path: path.resolve(__dirname, "dist"),
+    },
+    resolve: {
+      modules: ['node_modules', path.resolve(__dirname, 'src')] // 显式包含 node_modules
+    },
     externals: {
       // 告诉 Webpack：chrome 是外部变量，不需要打包
       chrome: "chrome"
@@ -39,14 +53,6 @@ module.exports = defineConfig({
         ],
       }),
     ],
-    mode: "production",
-    entry: {
-      content: "./src/content/content.js",
-    },
-    output: {
-      filename: "[name].js",
-      path: path.resolve(__dirname, "dist"),
-    },
   },
   pages: {
     popup: {

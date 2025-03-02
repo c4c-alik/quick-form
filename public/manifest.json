@@ -27,7 +27,8 @@
             ],
             "js": [
                 "content.js"
-            ]
+            ],
+            "run_at": "document_end"
         }
     ],
     "permissions": [
@@ -38,8 +39,7 @@
         "storage"
     ],
     "host_permissions": [
-        "http://*/*",
-        "https://*/*"
+        "*://*/*"
     ],
     "icons": {
         "16": "icons/icon16.png",
