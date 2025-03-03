@@ -148,6 +148,7 @@ const handleClick = () => {
 .popup {
   height: 100%;
   width: 100%;
+  box-sizing: border-box;
 
   display: flex;
   flex-direction: column;
