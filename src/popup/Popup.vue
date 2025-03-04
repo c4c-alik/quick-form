@@ -240,23 +240,25 @@ const handleClick = () => {
       height: 60px;
       width: 100%;
 
+      position: relative;
+
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: end;
 
       .logo {
-        width: 200px;
+        width: 48px;
 
         display: flex;
         justify-content: left;
         align-items: center;
 
+        position: absolute;
+        left: 50%;
+        transform: translate(-50%, 0);
+
         span {
-          color: black;
-          font-weight: 700;
-          margin-left: 10px;
-          font-size: 1.3em;
-          white-space: nowrap;
+          display: none;
         }
       }
 
@@ -313,6 +315,7 @@ const handleClick = () => {
           display: flex;
           cursor: pointer;
 
+          margin-right: 5px;
           padding: 5px 10px;
           border-radius: 10px;
           background: #313131;
