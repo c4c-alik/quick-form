@@ -6,8 +6,26 @@ a {
   text-decoration: none;
 }
 
+$color-1: #388087;
+$color-2: #6fb3b8;
+$color-3: #badfe7;
+$color-4: #c2edce;
+$color-5: #e7e7e7;
+$color-6: #f6f6f6;
+
 /* 主背景色 */
-$main-bg-color: #224b5f;
+$main-bg-color: $color-6;
+
+$header-bg-color: $color-1;
+
+$menu-bg-color: $color-5;
+
+$font-color: $color-6;
+$dark-font-color: $color-1;
+
+$btn-bg-color: $color-4;
+$dark-btn-bg-color: $color-2;
+
 /* 主文字色 */
 $main-text-color: #ffffff;
 /* 次级文字 */
