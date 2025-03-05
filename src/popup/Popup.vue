@@ -66,7 +66,7 @@
         </div>
       </div>
     </div>
-    <div class="main yellow-border">
+    <div class="main">
       <router-view></router-view>
     </div>
   </div>
@@ -136,7 +136,7 @@ const handleClick = () => {
 
 
 .popup {
-  height: 100%;
+  height: 100vh;
   width: 100%;
   box-sizing: border-box;
 
@@ -201,6 +201,8 @@ const handleClick = () => {
   }
 
   .main {
+    box-sizing: border-box;
+    padding: 5px;
     flex-grow: 1;
   }
 }
@@ -248,7 +250,7 @@ const handleClick = () => {
         align-items: center;
 
         .menu {
-          display: flex;
+          display: none;
           flex-direction: column;
           justify-content: start;
           align-items: start;
@@ -303,10 +305,6 @@ const handleClick = () => {
         }
 
       }
-    }
-
-    .main {
-      flex-grow: 1;
     }
   }
 }

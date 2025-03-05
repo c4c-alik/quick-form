@@ -1,5 +1,5 @@
 <template>
-    <div class="options">
+    <div class="config">
         <h1>Options Page</h1>
         <p>This is the options page
             asdfasdf of the extension asdfasdf</p>
@@ -13,7 +13,9 @@ const name = ref('i am config')
 </script>
 
 <style scoped>
-.options {
-    padding: 20px;
+.config {
+  width: 100%;
+  height: 100%;
+  border: 1px solid transparent;
 }
 </style>
