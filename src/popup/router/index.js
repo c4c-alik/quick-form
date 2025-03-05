@@ -14,7 +14,14 @@ const routes = [
     {
         path: '/config',
         name: 'Config',
-        component: () => import('../views/config')
+        component: () => import('../views/config'),
+        children: [
+            {
+                path: 'strategy',
+                name: 'Strategy',
+                component: () => import('../views/config/strategy.vue')
+            },
+        ]
     },
     {
         path: '/about',

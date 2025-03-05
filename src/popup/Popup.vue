@@ -155,6 +155,7 @@ const handleClick = () => {
 
     .logo {
       width: 200px;
+      margin-left: 10px;
 
       display: flex;
       justify-content: left;
@@ -202,7 +203,6 @@ const handleClick = () => {
 
   .main {
     box-sizing: border-box;
-    padding: 5px;
     flex-grow: 1;
   }
 }
@@ -230,6 +230,7 @@ const handleClick = () => {
 
       .logo {
         width: 48px;
+        margin-left: 0;
 
         display: flex;
         justify-content: left;

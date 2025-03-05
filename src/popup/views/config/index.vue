@@ -1,34 +1,34 @@
 <template>
   <div class="config">
-    <el-menu
-        default-active="2"
-        class="menu"
-        :collapse="isCollapse"
-        @open="handleOpen"
-        @close="handleClose"
-    >
+    <el-menu default-active="2" class="menu" :collapse="isCollapse" @open="handleOpen" @close="handleClose">
       <el-menu-item index="1" @click="toggleMenu">
-        <el-icon>
-          <expand v-if="isCollapse"/>
-          <fold v-else/>
+        <el-icon color="#388087">
+          <expand v-if="isCollapse" />
+          <fold v-else />
         </el-icon>
         <template #title>
           <span v-if="isCollapse">Expand Menu</span>
           <span v-else>Fold Menu</span>
         </template>
       </el-menu-item>
-      <el-menu-item index="2">
-        <el-icon>
-          <edit-pen/>
-        </el-icon>
-        <template #title>Add Strategy</template>
-      </el-menu-item>
+      <router-link to="/config/strategy" @click="chooseMenu">
+        <el-menu-item index="2">
+          <el-icon color="#388087">
+            <edit-pen />
+          </el-icon>
+          <template #title>Add Strategy</template>
+        </el-menu-item>
+      </router-link>
     </el-menu>
+
+    <div class="content" ref="contentRef">
+      <router-view></router-view>
+    </div>
   </div>
 </template>
 
 <script setup>
-import {ref} from 'vue'
+import { ref } from 'vue'
 import {
   Expand,
   Fold,
@@ -36,8 +36,15 @@ import {
 } from '@element-plus/icons-vue'
 
 const isCollapse = ref(true)
+const contentRef = ref(null)
 
 const toggleMenu = () => {
+  if (isCollapse.value) {
+    contentRef.value.classList.add('menu-expand')
+  } else {
+    contentRef.value.classList.remove('menu-expand')
+  }
+
   isCollapse.value = !isCollapse.value
 }
 
@@ -49,19 +56,48 @@ const handleClose = (key, keyPath) => {
 }
 </script>
 
-<style scoped>
+<style scoped lang="scss">
+$expand-width: 200px;
+$collapse-width: 65px;
 
 .config {
+  border-radius: 5px;
   height: 100% !important;
+  width: 100vw !important;
 
-  .menu:not(.el-menu--collapse) {
-    width: 200px;
+  display: flex;
+
+  .el-menu {
+    border-bottom-left-radius: 5px;
+
+    .el-menu-item.is-active {
+      background-color: $color-4 !important;
+    }
+
+    .el-menu-item:hover {
+      background-color: $color-2 !important;
+    }
+  }
+
+  .el-menu:not(.el-menu--collapse) {
+    width: $expand-width;
     height: 100%;
   }
 
-  .menu.el-menu--collapse{
-    width: 65px;
+  .el-menu.el-menu--collapse {
+    width: $collapse-width;
     height: 100%;
   }
+
+  .content {
+    border: 1px solid $color-3;
+    width: calc(100% - 65px);
+  }
+}
+
+:deep(.el-menu) {
+  --el-menu-bg-color: #{$color-1} !important;
+  --el-menu-text-color: #{$color-5} !important;
+  --el-menu-active-color: #{$color-1} !important;
 }
 </style>

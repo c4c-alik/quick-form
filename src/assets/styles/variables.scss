@@ -53,3 +53,16 @@ $warning-color: #ff6b6b;
 .pink-border {
   border: 1px solid pink;
 }
+
+
+// 修改提示框的颜色
+.el-popper {
+  background-color: $color-1 !important;
+  border-color: $color-1 !important;
+  color: $color-6 !important;
+}
+
+.el-popper__arrow::before {
+  background-color: $color-1 !important;
+  border-color: $color-1 !important;
+}
