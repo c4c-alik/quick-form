@@ -65,7 +65,7 @@ $collapse-width: 65px;
   height: 100% !important;
   width: 100vw !important;
 
-  display: flex;
+  position: relative;
 
   .el-menu {
     border-bottom-left-radius: 5px;
@@ -90,8 +90,20 @@ $collapse-width: 65px;
   }
 
   .content {
-    border: 1px solid $color-3;
-    width: calc(100% - 65px);
+    width: 100%;
+    box-sizing: border-box;
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    padding-left: $collapse-width;
+    transition: padding-left 0.3s ease-in-out;
+    z-index: -1;
+
+    &.menu-expand {
+      padding-left: $expand-width;
+    }
   }
 }
 
