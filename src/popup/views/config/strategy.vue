@@ -1,42 +1,108 @@
 <template>
   <div class="strategy">
-    <el-card shadow="never">
-      <el-table :data="tableData" stripe>
-        <el-table-column min-width="100" width="180" max-width="400" prop="date" label="Date"/>
-        <el-table-column min-width="100" width="180" max-width="400" prop="name" label="Name"/>
-        <el-table-column min-width="100" width="180" max-width="400" prop="address" label="Address"/>
-      </el-table>
-    </el-card>
+    <div class="small-show">
+      <el-card shadow="never" class="table-search">
+        <el-button color="#c2edce" @click="handleEdit" :icon="CirclePlus">
+          <span>
+            Clike Me To Create New One!
+          </span>
+        </el-button>
+      </el-card>
+
+      <el-card shadow="never">
+        <el-table :data="tableData" header-align="center" align="center" stripe>
+          <el-table-column min-width="180" prop="name" label="Name" header-align="center" align="center" />
+          <el-table-column width="80" prop="enable" label="Enable" header-align="center" align="center">
+            <template #default="scope">
+              <el-switch v-model="scope.row.enable" active-color="#13ce66" size="small" />
+            </template>
+          </el-table-column>
+          <el-table-column width="120" label="Operations" header-align="center" align="center">
+            <template #default="scope">
+              <el-tooltip content="Edit" placement="top-end">
+                <el-button size="small" circle :icon="Edit" @click="handleEdit(scope.$index, scope.row)" />
+              </el-tooltip>
+              <el-tooltip effect="dark" content="Delete" placement="top-end">
+                <el-button size="small" circle type="danger" :icon="Delete"
+                  @click="handleDelete(scope.$index, scope.row)" />
+              </el-tooltip>
+
+            </template>
+          </el-table-column>
+        </el-table>
+      </el-card>
+    </div>
+
+    <div class="large-show">
+      <el-card shadow="never" class="table-search">
+        <el-input v-model="input2" style="width: 240px" placeholder="Please Input" :suffix-icon="Search" />
+        <el-button color="#c2edce" @click="handleEdit" :icon="CirclePlus">
+          <span>
+            Create
+          </span>
+        </el-button>
+      </el-card>
+
+      <el-card shadow="never">
+        <el-table :data="tableData" stripe>
+          <el-table-column min-width="200" prop="name" label="Name" header-align="center" align="center" />
+          <el-table-column width="80" prop="enable" label="Enable" header-align="center" align="center">
+            <template #default="scope">
+              <el-switch v-model="scope.row.enable" active-color="#13ce66" size="small" />
+            </template>
+          </el-table-column>
+          <el-table-column min-width="180" max-width="280" prop="createTime" header-align="center" align="center"
+            label="CreateTime" />
+          <el-table-column width="220" label="Operations" header-align="center" align="center">
+            <template #default="scope">
+              <el-button :icon="Edit" size="small" round @click="handleEdit(scope.$index, scope.row)">
+                Edit
+              </el-button>
+              <el-button :icon="Delete" size="small" round type="danger" @click="handleDelete(scope.$index, scope.row)">
+                Delete
+              </el-button>
+            </template>
+          </el-table-column>
+        </el-table>
+      </el-card>
+    </div>
   </div>
 </template>
 
 <script setup>
+import {
+  Edit,
+  Delete,
+  Search,
+  CirclePlus
+} from '@element-plus/icons-vue'
 const tableData = [
   {
     id: '1',
-    date: '2016-05-03',
-    name: 'Tom',
-    address: 'No. 189, Grove St, Los Angeles',
+    name: 'General',
+    enable: true,
+    createTime: '2019-11-01 10:00:00',
   },
   {
     id: '2',
-    date: '2016-05-02',
-    name: 'Tom',
-    address: 'No. 189, Grove St, Los Angeles',
+    name: 'PersonInfo',
+    enable: true,
+    createTime: '2019-11-01 10:00:00',
   },
   {
     id: '3',
-    date: '2016-05-04',
-    name: 'Tom',
-    address: 'No. 189, Grove St, Los Angeles',
-  },
-  {
-    id: '4',
-    date: '2016-05-01',
-    name: 'Tom',
-    address: 'No. 189, Grove St, Los Angeles',
+    name: 'Security',
+    enable: true,
+    createTime: '2019-11-01 10:00:00',
   },
 ]
+
+const handleEdit = (index, row) => {
+  console.log(index, row)
+}
+const handleDelete = (index, row) => {
+  console.log(index, row)
+}
 </script>
 
 <style lang="scss" scoped>
@@ -47,12 +113,57 @@ const tableData = [
   box-sizing: border-box;
   background-color: $color-5;
 
-  .el-card{
+  .el-card {
     width: 100% !important;
-    height: 100% !important;
+
+    &.table-search {
+      margin-bottom: 5px;
+
+      button {
+        color: $color-1;
+        background-color: $color-4;
+        border-bottom-color: $color-4;
+      }
+
+      :deep(.el-card__body) {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+    }
 
     .el-table {
       width: 100% !important;
+    }
+  }
+
+  .large-show {
+    .table-search:deep(.el-card__body) {
+      display: flex;
+      justify-content: end;
+      gap: 20px;
+      align-items: center;
+    }
+  }
+
+
+  .large-show {
+    height: 100%;
+    display: block !important;
+  }
+
+  .small-show {
+    height: 100%;
+    display: none !important;
+  }
+
+  @media (max-width: 560px) {
+    .large-show {
+      display: none !important;
+    }
+
+    .small-show {
+      display: block !important;
     }
   }
 }

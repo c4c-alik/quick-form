@@ -68,6 +68,7 @@ $collapse-width: 65px;
   position: relative;
 
   .el-menu {
+    z-index: 1;
     border-bottom-left-radius: 5px;
 
     .el-menu-item.is-active {
@@ -100,7 +101,6 @@ $collapse-width: 65px;
 
     padding-left: $collapse-width;
     transition: padding-left 0.3s ease-in-out;
-    z-index: -1;
 
     &.menu-expand {
       padding-left: $expand-width;
