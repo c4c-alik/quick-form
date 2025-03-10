@@ -2,7 +2,7 @@
   <div class="strategy">
     <div class="small-show">
       <el-card shadow="never" class="table-search">
-        <el-button @click="handleEdit" :icon="CirclePlus">
+        <el-button @click="openForm('create')" :icon="CirclePlus">
           <span>
             Clike Me To Create New One!
           </span>
@@ -36,7 +36,7 @@
     <div class="large-show">
       <el-card shadow="never" class="table-search">
         <el-input v-model="input2" style="width: 240px" placeholder="Please Input" :suffix-icon="Search" />
-        <el-button color="#c2edce" @click="handleEdit" :icon="CirclePlus">
+        <el-button color="#c2edce" @click="openForm('create')" :icon="CirclePlus">
           <span>
             Create
           </span>
@@ -67,18 +67,45 @@
       </el-card>
     </div>
   </div>
+
+  <el-drawer v-model="dialogVisible" direction="rtl" size="100%">
+    <template #header>
+      <h4>Add Strategy</h4>
+    </template>
+    <template #default>
+      <div>
+        <el-radio v-model="radio1" value="Option 1" size="large">
+          Option 1
+        </el-radio>
+        <el-radio v-model="radio1" value="Option 2" size="large">
+          Option 2
+        </el-radio>
+      </div>
+    </template>
+    <template #footer>
+      <div style="flex: auto">
+        <el-button @click="cancel">cancel</el-button>
+        <el-button type="primary" @click="submit">confirm</el-button>
+      </div>
+    </template>
+  </el-drawer>
+
 </template>
 
 <script setup>
+import { equalsIgnoreCase } from '@/utils/StrUtils'
 import {
   Edit,
   Delete,
   Search,
   CirclePlus
 } from '@element-plus/icons-vue'
-import { ElCard, ElTable, ElTableColumn, ElSwitch, ElButton, ElTooltip, ElInput } from 'element-plus'
+import { ElCard, ElTable, ElTableColumn, ElSwitch, ElButton, ElTooltip, ElInput, ElDrawer, ElMessageBox, ElMessage } from 'element-plus'
+import { ref, reactive } from 'vue'
 
-const tableData = [
+const dialogVisible = ref(false)
+const tableData = ref([])
+tableData.value = [
   {
     id: '1',
     name: 'General',
@@ -99,12 +126,48 @@ const tableData = [
   },
 ]
 
+/** 
+ * @description: 打开表单
+ * @param {type} 操作类型
+ * @author: liuyuan 
+ * @date: 2025-03-10 21:27:04
+ */
+const openForm = (type) => {
+  console.log(type)
+  if (equalsIgnoreCase(type, 'create')) {
+    dialogVisible.value = true
+  }
+}
+
+const submit = () => {
+
+  // 关闭表单
+  dialogVisible.value = false
+  ElMessage({
+    message: 'Create Success',
+    type: 'success',
+    duration: '1500',
+    offset: 80,
+  })
+}
+
+const cancel = () => {
+  ElMessageBox.confirm(`Are you sure you want to close this?`)
+    .then(() => {
+      dialogVisible.value = false
+    })
+    .catch(() => {
+      // catch error
+    })
+}
+
 const handleEdit = (index, row) => {
   console.log(index, row)
 }
 const handleDelete = (index, row) => {
   console.log(index, row)
 }
+
 </script>
 
 <style lang="scss" scoped>
