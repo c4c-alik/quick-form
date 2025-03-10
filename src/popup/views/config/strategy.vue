@@ -128,9 +128,9 @@ const handleDelete = (index, row) => {
 
         &:hover {
           background-color: $color-4-hover;
-          border-color: $color-4-hover;
+          // border-color: $color-4-hover;
           transition: background-color 0.2s ease-in;
-          transition: border-color 0.2s ease-in;
+          // transition: border-color 0.2s ease-in;
         }
 
       }
