@@ -2,7 +2,7 @@
   <div class="strategy">
     <div class="small-show">
       <el-card shadow="never" class="table-search">
-        <el-button color="#c2edce" @click="handleEdit" :icon="CirclePlus">
+        <el-button @click="handleEdit" :icon="CirclePlus">
           <span>
             Clike Me To Create New One!
           </span>
@@ -121,10 +121,18 @@ const handleDelete = (index, row) => {
     &.table-search {
       margin-bottom: 5px;
 
-      button {
+      .el-button {
         color: $color-1;
         background-color: $color-4;
-        border-bottom-color: $color-4;
+        border-color: $color-4;
+
+        &:hover {
+          background-color: $color-4-hover;
+          border-color: $color-4-hover;
+          transition: background-color 0.2s ease-in;
+          transition: border-color 0.2s ease-in;
+        }
+
       }
 
       :deep(.el-card__body) {

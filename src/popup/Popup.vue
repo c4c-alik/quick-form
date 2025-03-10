@@ -186,6 +186,12 @@ const handleClick = () => {
           display: flex;
           align-items: center;
           gap: 5px;
+
+          &:hover {
+            background-color: $color-4-hover;
+            transition: background-color 0.2s ease-in-out;
+            box-shadow: 5px 5px 5px rgba($color: #696969, $alpha: 0.5);
+          }
         }
       }
 
@@ -203,9 +209,7 @@ const handleClick = () => {
 
 @media (max-width: 560px) {
   .popup {
-    max-height: 760px;
-    max-width: 560px;
-    height: 760px;
+    height: 600px;
     width: 560px;
     box-sizing: border-box;
 
