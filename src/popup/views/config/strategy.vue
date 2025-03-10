@@ -76,6 +76,8 @@ import {
   Search,
   CirclePlus
 } from '@element-plus/icons-vue'
+import { ElCard, ElTable, ElTableColumn, ElSwitch, ElButton, ElTooltip, ElInput } from 'element-plus'
+
 const tableData = [
   {
     id: '1',

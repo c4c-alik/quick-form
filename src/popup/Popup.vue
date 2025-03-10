@@ -129,12 +129,6 @@ const handleClick = () => {
 </script>
 
 <style scoped lang="scss">
-.el-menu-vertical-demo:not(.el-menu--collapse) {
-  width: 200px;
-  min-height: 400px;
-}
-
-
 .popup {
   height: 100vh;
   width: 100%;
@@ -185,7 +179,7 @@ const handleClick = () => {
           color: $dark-font-color;
           background-color: $btn-bg-color;
 
-          padding: 10px 15px;
+          padding: 6px 12px;
           border-radius: 10px;
           box-shadow: 5px 5px 5px rgba($color: #696969, $alpha: 0.5);
 
@@ -209,9 +203,9 @@ const handleClick = () => {
 
 @media (max-width: 560px) {
   .popup {
-    max-height: 960px;
+    max-height: 760px;
     max-width: 560px;
-    height: 960px;
+    height: 760px;
     width: 560px;
     box-sizing: border-box;
 
@@ -292,6 +286,7 @@ const handleClick = () => {
             height: 260px;
             transform: translateX(-210px);
             opacity: 1;
+            z-index: 1024;
           }
         }
 

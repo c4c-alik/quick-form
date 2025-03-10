@@ -16,7 +16,7 @@
           <el-icon color="#388087">
             <edit-pen />
           </el-icon>
-          <template #title>Add Strategy</template>
+          <template #title>Strategy</template>
         </el-menu-item>
       </router-link>
     </el-menu>
@@ -34,6 +34,7 @@ import {
   Fold,
   EditPen,
 } from '@element-plus/icons-vue'
+import { ElMenu, ElMenuItem, ElIcon } from 'element-plus'
 
 const isCollapse = ref(true)
 const contentRef = ref(null)
@@ -63,7 +64,7 @@ $collapse-width: 65px;
 .config {
   border-radius: 5px;
   height: 100% !important;
-  width: 100vw !important;
+  width: 100% !important;
 
   position: relative;
 

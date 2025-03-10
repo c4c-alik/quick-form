@@ -4,7 +4,7 @@ import { createRouter, createWebHashHistory } from 'vue-router'
 const routes = [
     {
         path: '/',
-        redirect: '/home'
+        redirect: '/config/strategy'
     },
     {
         path: '/home',
@@ -15,6 +15,7 @@ const routes = [
         path: '/config',
         name: 'Config',
         component: () => import('../views/config'),
+        redirect: '/config/strategy',
         children: [
             {
                 path: 'strategy',
