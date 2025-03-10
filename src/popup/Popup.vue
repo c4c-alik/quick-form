@@ -50,7 +50,7 @@
         </div>
 
         <div class="expand-menu" @click="expandMenuToggle">
-          <svg v-if="expand" t="1739884575352" class="icon" viewBox="0 0 1024 1024" version="1.1"
+          <svg v-if="!expand" t="1739884575352" class="icon" viewBox="0 0 1024 1024" version="1.1"
             xmlns="http://www.w3.org/2000/svg" p-id="4192" width="32" height="32"
             xmlns:xlink="http://www.w3.org/1999/xlink">
             <path
@@ -76,7 +76,7 @@
 import { ref } from 'vue'
 
 const navMenuRef = ref(null)
-const expand = ref(true)
+const expand = ref(false)
 
 const chooseMenu = () => {
   if (navMenuRef.value.classList.contains('show')) {
@@ -85,12 +85,13 @@ const chooseMenu = () => {
 }
 
 const expandMenuToggle = () => {
+  console.log('helo')
   if (navMenuRef.value.classList.contains('show')) {
     navMenuRef.value.classList.remove('show')
-    expand.value = true;
+    expand.value = false;
   } else {
     navMenuRef.value.classList.add('show')
-    expand.value = false;
+    expand.value = true;
   }
 }
 
@@ -126,6 +127,7 @@ const handleClick = () => {
     });
   });
 }
+
 </script>
 
 <style scoped lang="scss">
@@ -249,19 +251,19 @@ const handleClick = () => {
         align-items: center;
 
         .menu {
-          display: none;
+          display: flex;
           flex-direction: column;
           justify-content: start;
           align-items: start;
           gap: 0;
 
-          position: absolute;
+          position: fixed;
           top: 65px;
           right: -200px;
           width: 120px;
 
           opacity: 0;
-          transition: all 0.3s;
+          transition: all 0.3s ease-out;
 
           padding: 10px 20px;
 
@@ -286,7 +288,6 @@ const handleClick = () => {
           }
 
           &.show {
-            display: flex;
             height: 260px;
             transform: translateX(-210px);
             opacity: 1;
