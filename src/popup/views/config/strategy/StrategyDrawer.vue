@@ -29,11 +29,15 @@
       </div>
     </template>
   </el-drawer>
+
+  <strategy-form ref="formRef"></strategy-form>
 </template>
 <script setup>
 import { ElButton, ElDrawer, ElMessage, ElMessageBox, ElTable, ElTableColumn } from "element-plus";
 import { ref } from "vue";
+import StrategyForm from './StrategyForm.vue'
 
+const formRef = ref(null)
 const dialogVisible = ref(false)
 const tableData = ref([
   {
@@ -64,13 +68,14 @@ const deleteRow = (index) => {
 }
 
 const onAddItem = () => {
-  tableData.value.push({
-    name: 'Tom',
-    state: 'California',
-    city: 'Los Angeles',
-    address: 'No. 189, Grove St, Los Angeles',
-    zip: 'CA 90036',
-  })
+  // tableData.value.push({
+  //   name: 'Tom',
+  //   state: 'California',
+  //   city: 'Los Angeles',
+  //   address: 'No. 189, Grove St, Los Angeles',
+  //   zip: 'CA 90036',
+  // })
+  formRef.value.open()
 }
 
 const submit = () => {

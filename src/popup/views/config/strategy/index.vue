@@ -68,7 +68,7 @@
     </div>
   </div>
 
-  <strategy-drawer ref="formRef"></strategy-drawer>
+  <strategy-drawer ref="drawerRef"></strategy-drawer>
 </template>
 
 <script setup>
@@ -83,7 +83,7 @@ import {
 import { ElCard, ElTable, ElTableColumn, ElSwitch, ElButton, ElTooltip, ElInput } from 'element-plus'
 import { ref } from 'vue'
 
-const formRef = ref(null)
+const drawerRef = ref(null)
 const tableData = ref([])
 tableData.value = [
   {
@@ -115,7 +115,7 @@ tableData.value = [
 const openForm = (type) => {
   console.log(type)
   if (equalsIgnoreCase(type, 'create')) {
-    formRef.value.open()
+    drawerRef.value.open()
   }
 }
 
