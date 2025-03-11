@@ -68,12 +68,12 @@
     </div>
   </div>
 
-  <strategy-form ref="formRef"></strategy-form>
+  <strategy-drawer ref="formRef"></strategy-drawer>
 </template>
 
 <script setup>
 import { equalsIgnoreCase } from '@/utils/StrUtils'
-import StrategyForm from "./StrategyForm.vue";
+import StrategyDrawer from "./StrategyDrawer.vue";
 import {
   Edit,
   Delete,
