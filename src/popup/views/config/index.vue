@@ -1,6 +1,6 @@
 <template>
   <div class="config">
-    <el-menu default-active="2" class="menu" :collapse="isCollapse" @open="handleOpen" @close="handleClose">
+    <el-menu default-active="2" :collapse="isCollapse" @open="handleOpen" @close="handleClose">
       <el-menu-item index="1" @click="toggleMenu">
         <el-icon color="#388087">
           <expand v-if="isCollapse" />
@@ -69,7 +69,7 @@ $collapse-width: 65px;
   position: relative;
 
   .el-menu {
-    z-index: 1;
+    z-index: 1024;
     border-bottom-left-radius: 5px;
 
     .el-menu-item.is-active {
