@@ -1,23 +1,18 @@
 <template>
-  <el-drawer v-model="dialogVisible" direction="rtl" size="100%">
+  <el-drawer v-model="dialogVisible" direction="rtl">
     <template #header>
       <h4>Add Strategy</h4>
     </template>
     <template #default>
-      <el-table :data="tableData" style="width: 100%" max-height="300">
-        <el-table-column prop="name" label="Name" width="120"/>
-        <el-table-column prop="state" label="State" width="120"/>
-        <el-table-column prop="city" label="City" width="120"/>
-        <el-table-column prop="address" label="Address" width="600"/>
-        <el-table-column prop="zip" label="Zip" width="120"/>
+      <el-table :data="tableData" min-height="300">
+        <el-table-column prop="name" label="Name" width="120" />
+        <el-table-column prop="state" label="State" width="120" />
+        <el-table-column prop="city" label="City" width="120" />
+        <el-table-column prop="address" label="Address" width="600" />
+        <el-table-column prop="zip" label="Zip" width="120" />
         <el-table-column fixed="right" label="Operations" min-width="120">
           <template #default="scope">
-            <el-button
-                link
-                type="primary"
-                size="small"
-                @click.prevent="deleteRow(scope.$index)"
-            >
+            <el-button link type="primary" size="small" @click.prevent="deleteRow(scope.$index)">
               Remove
             </el-button>
           </template>
@@ -36,8 +31,8 @@
   </el-drawer>
 </template>
 <script setup>
-import {ElButton, ElDrawer, ElMessage, ElMessageBox, ElTable, ElTableColumn} from "element-plus";
-import {ref} from "vue";
+import { ElButton, ElDrawer, ElMessage, ElMessageBox, ElTable, ElTableColumn } from "element-plus";
+import { ref } from "vue";
 
 const dialogVisible = ref(false)
 const tableData = ref([
@@ -92,12 +87,12 @@ const submit = () => {
 
 const cancel = () => {
   ElMessageBox.confirm(`Are you sure you want to close this?`)
-      .then(() => {
-        dialogVisible.value = false
-      })
-      .catch(() => {
-        // catch error
-      })
+    .then(() => {
+      dialogVisible.value = false
+    })
+    .catch(() => {
+      // catch error
+    })
 }
 
 const open = async () => {
@@ -106,3 +101,10 @@ const open = async () => {
 
 defineExpose({ open })
 </script>
+
+<style lang="scss" scoped>
+.el-table {
+  overflow-y: scroll;
+  max-height: 90%;
+}
+</style>

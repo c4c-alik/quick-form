@@ -68,3 +68,13 @@ $warning-color: #ff6b6b;
   background-color: $color-1 !important;
   border-color: $color-1 !important;
 }
+
+.el-drawer {
+  width: 50% !important;
+}
+
+@media (max-width: 560px) {
+  .el-drawer {
+    width: 100% !important;
+  }
+}

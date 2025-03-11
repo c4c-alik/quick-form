@@ -180,6 +180,7 @@ const handleClick = () => {
           cursor: pointer;
           color: $dark-font-color;
           background-color: $btn-bg-color;
+          border: 1px solid $btn-bg-color;
 
           padding: 6px 12px;
           border-radius: 10px;
@@ -191,7 +192,7 @@ const handleClick = () => {
 
           &:hover {
             background-color: $color-4-hover;
-            transition: background-color 0.2s ease-in-out;
+            transition: background-color 0.2s ease-in;
             box-shadow: 5px 5px 5px rgba($color: #696969, $alpha: 0.5);
           }
         }
