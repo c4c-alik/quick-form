@@ -20,7 +20,7 @@ const routes = [
             {
                 path: 'strategy',
                 name: 'Strategy',
-                component: () => import('../views/config/strategy.vue')
+                component: () => import('../views/config/strategy/index.vue')
             },
         ]
     },

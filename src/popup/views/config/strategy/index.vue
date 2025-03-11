@@ -4,7 +4,7 @@
       <el-card shadow="never" class="table-search">
         <el-button @click="openForm('create')" :icon="CirclePlus">
           <span>
-            Clike Me To Create New One!
+            Click Me To Create New One!
           </span>
         </el-button>
       </el-card>
@@ -68,42 +68,22 @@
     </div>
   </div>
 
-  <el-drawer v-model="dialogVisible" direction="rtl" size="100%">
-    <template #header>
-      <h4>Add Strategy</h4>
-    </template>
-    <template #default>
-      <div>
-        <el-radio v-model="radio1" value="Option 1" size="large">
-          Option 1
-        </el-radio>
-        <el-radio v-model="radio1" value="Option 2" size="large">
-          Option 2
-        </el-radio>
-      </div>
-    </template>
-    <template #footer>
-      <div style="flex: auto">
-        <el-button @click="cancel">cancel</el-button>
-        <el-button type="primary" @click="submit">confirm</el-button>
-      </div>
-    </template>
-  </el-drawer>
-
+  <strategy-form ref="formRef"></strategy-form>
 </template>
 
 <script setup>
 import { equalsIgnoreCase } from '@/utils/StrUtils'
+import StrategyForm from "./StrategyForm.vue";
 import {
   Edit,
   Delete,
   Search,
   CirclePlus
 } from '@element-plus/icons-vue'
-import { ElCard, ElTable, ElTableColumn, ElSwitch, ElButton, ElTooltip, ElInput, ElDrawer, ElMessageBox, ElMessage } from 'element-plus'
-import { ref, reactive } from 'vue'
+import { ElCard, ElTable, ElTableColumn, ElSwitch, ElButton, ElTooltip, ElInput } from 'element-plus'
+import { ref } from 'vue'
 
-const dialogVisible = ref(false)
+const formRef = ref(null)
 const tableData = ref([])
 tableData.value = [
   {
@@ -126,39 +106,17 @@ tableData.value = [
   },
 ]
 
-/** 
+/**
  * @description: 打开表单
  * @param {type} 操作类型
- * @author: liuyuan 
+ * @author: liuyuan
  * @date: 2025-03-10 21:27:04
  */
 const openForm = (type) => {
   console.log(type)
   if (equalsIgnoreCase(type, 'create')) {
-    dialogVisible.value = true
+    formRef.value.open()
   }
-}
-
-const submit = () => {
-
-  // 关闭表单
-  dialogVisible.value = false
-  ElMessage({
-    message: 'Create Success',
-    type: 'success',
-    duration: '1500',
-    offset: 80,
-  })
-}
-
-const cancel = () => {
-  ElMessageBox.confirm(`Are you sure you want to close this?`)
-    .then(() => {
-      dialogVisible.value = false
-    })
-    .catch(() => {
-      // catch error
-    })
 }
 
 const handleEdit = (index, row) => {
