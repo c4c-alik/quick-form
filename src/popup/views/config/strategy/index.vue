@@ -20,7 +20,7 @@
           <el-table-column width="120" label="Operations" header-align="center" align="center">
             <template #default="scope">
               <el-tooltip content="Edit" placement="top-end">
-                <el-button size="small" circle :icon="Edit" @click="handleEdit(scope.$index, scope.row)" />
+                <el-button size="small" circle :icon="Edit" @click="openForm('update', scope.row, scope.$index)" />
               </el-tooltip>
               <el-tooltip effect="dark" content="Delete" placement="top-end">
                 <el-button size="small" circle type="danger" :icon="Delete"
@@ -45,17 +45,18 @@
 
       <el-card shadow="never">
         <el-table :data="tableData" stripe>
-          <el-table-column min-width="200" prop="name" label="Name" header-align="center" align="center" />
+          <el-table-column min-width="200" max-width="300" prop="name" label="Name" header-align="center"
+            align="center" />
           <el-table-column width="80" prop="enable" label="Enable" header-align="center" align="center">
             <template #default="scope">
               <el-switch v-model="scope.row.enable" active-color="#13ce66" size="small" />
             </template>
           </el-table-column>
-          <el-table-column min-width="180" max-width="280" prop="createTime" header-align="center" align="center"
-            label="CreateTime" />
+          <el-table-column min-width="380" prop="desc" header-align="center" align="center" label="Description" />
+          <el-table-column width="180" prop="createTime" header-align="center" align="center" label="CreateTime" />
           <el-table-column width="220" label="Operations" header-align="center" align="center">
             <template #default="scope">
-              <el-button :icon="Edit" size="small" round @click="handleEdit(scope.$index, scope.row)">
+              <el-button :icon="Edit" size="small" round @click="openForm('update', scope.row, scope.$index)">
                 Edit
               </el-button>
               <el-button :icon="Delete" size="small" round type="danger" @click="handleDelete(scope.$index, scope.row)">
@@ -68,7 +69,7 @@
     </div>
   </div>
 
-  <strategy-drawer ref="drawerRef"></strategy-drawer>
+  <strategy-drawer ref="drawerRef" @createStrategy="createStrategy" @updateStrategy="updateStrategy"></strategy-drawer>
 </template>
 
 <script setup>
@@ -87,20 +88,43 @@ const drawerRef = ref(null)
 const tableData = ref([])
 tableData.value = [
   {
-    id: '1',
     name: 'General',
+    desc: 'asdfasdfasdfasdfasdf',
     enable: true,
     createTime: '2019-11-01 10:00:00',
+    config: [
+      {
+        label: 'Name',
+        type: 'name',
+        method: 'merge',
+        element: [['刘', '郭', '谷'], ['源', '姗', '丽'], ['姗', '丹']],
+        expression: '',
+      },
+      {
+        label: 'Phone',
+        type: 'phone',
+        method: 'random',
+        element: ['17326089964', '18137384802'],
+        expression: '',
+      },
+      {
+        label: 'Password',
+        type: 'password',
+        method: 'regex',
+        element: [],
+        expression: '\\d{6}',
+      }
+    ]
   },
   {
-    id: '2',
     name: 'PersonInfo',
+    desc: 'PersonInfoPersonInfoPersonInfoPersonInfo',
     enable: true,
     createTime: '2019-11-01 10:00:00',
   },
   {
-    id: '3',
     name: 'Security',
+    desc: 'SecuritySecuritySecuritySecurity',
     enable: true,
     createTime: '2019-11-01 10:00:00',
   },
@@ -112,18 +136,28 @@ tableData.value = [
  * @author: liuyuan
  * @date: 2025-03-10 21:27:04
  */
-const openForm = (type) => {
-  console.log(type)
+const openForm = (type, strategy, index) => {
   if (equalsIgnoreCase(type, 'create')) {
-    drawerRef.value.open()
+    drawerRef.value.open(type)
+  } else {
+    drawerRef.value.open(type, strategy, index)
   }
 }
 
-const handleEdit = (index, row) => {
-  console.log(index, row)
+const createStrategy = (strategy) => {
+  console.log('createStrategy')
+  strategy['enable'] = true
+  strategy['createTime'] = new Date().toLocaleString()
+  tableData.value.push(strategy)
 }
-const handleDelete = (index, row) => {
-  console.log(index, row)
+
+const updateStrategy = (strategy, index) => {
+  console.log('updateStrategy')
+  tableData.value[index] = strategy
+}
+
+const handleDelete = (index) => {
+  tableData.value.splice(index, 1)
 }
 
 </script>

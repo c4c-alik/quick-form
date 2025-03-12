@@ -55,7 +55,7 @@ const initData = {
 }
 const strategyForm = ref({ ...initData })
 
-const emit = defineEmits(['saveConfig'])
+const emit = defineEmits(['saveConfig', 'editConfig'])
 
 const save = () => {
   if (equals(formType.value, 'create')) {
