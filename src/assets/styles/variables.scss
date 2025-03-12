@@ -58,13 +58,13 @@ $warning-color: #ff6b6b;
 
 
 // 修改提示框的颜色
-.el-popper {
+.el-popper:not(.el-select__popper) {
   background-color: $color-1 !important;
   border-color: $color-1 !important;
   color: $color-6 !important;
 }
 
-.el-popper__arrow::before {
+.el-popper:not(.el-select__popper)>span::before {
   background-color: $color-1 !important;
   border-color: $color-1 !important;
 }

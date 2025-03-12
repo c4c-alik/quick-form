@@ -5,21 +5,22 @@
     </template>
     <template #default>
       <el-table :data="tableData" min-height="300">
-        <el-table-column prop="name" label="Name" width="120" />
-        <el-table-column prop="state" label="State" width="120" />
-        <el-table-column prop="city" label="City" width="120" />
-        <el-table-column prop="address" label="Address" width="600" />
-        <el-table-column prop="zip" label="Zip" width="120" />
+        <el-table-column prop="label" label="Label" width="120" />
+        <el-table-column prop="type" label="Type" width="120" />
+        <el-table-column prop="method" label="Method" width="120" />
         <el-table-column fixed="right" label="Operations" min-width="120">
           <template #default="scope">
+            <el-button link type="primary" size="small" @click.prevent="updateConfig(scope.$index)">
+              Edit
+            </el-button>
             <el-button link type="primary" size="small" @click.prevent="deleteRow(scope.$index)">
               Remove
             </el-button>
           </template>
         </el-table-column>
       </el-table>
-      <el-button class="mt-4" style="width: 100%" @click="onAddItem">
-        Add Item
+      <el-button class="mt-4" style="width: 100%" @click="createConfig">
+        Add Config
       </el-button>
     </template>
     <template #footer>
@@ -30,7 +31,7 @@
     </template>
   </el-drawer>
 
-  <strategy-form ref="formRef"></strategy-form>
+  <strategy-form ref="formRef" @saveConfig="newConfig"></strategy-form>
 </template>
 <script setup>
 import { ElButton, ElDrawer, ElMessage, ElMessageBox, ElTable, ElTableColumn } from "element-plus";
@@ -41,41 +42,42 @@ const formRef = ref(null)
 const dialogVisible = ref(false)
 const tableData = ref([
   {
-    name: 'Tom',
-    state: 'California',
-    city: 'Los Angeles',
-    address: 'No. 189, Grove St, Los Angeles',
-    zip: 'CA 90036',
+    label: 'Name',
+    type: 'name',
+    method: 'merge',
+    element: [['刘', '郭', '谷'], ['源', '姗', '丽'], ['姗', '丹']],
+    expression: '',
   },
   {
-    name: 'Tom',
-    state: 'California',
-    city: 'Los Angeles',
-    address: 'No. 189, Grove St, Los Angeles',
-    zip: 'CA 90036',
+    label: 'Phone',
+    type: 'phone',
+    method: 'random',
+    element: ['17326089964', '18137384802'],
+    expression: '',
   },
   {
-    name: 'Tom',
-    state: 'California',
-    city: 'Los Angeles',
-    address: 'No. 189, Grove St, Los Angeles',
-    zip: 'CA 90036',
-  },
+    label: 'Password',
+    type: 'password',
+    method: 'regex',
+    element: [],
+    expression: '\\d{6}',
+  }
 ])
 
 const deleteRow = (index) => {
   tableData.value.splice(index, 1)
 }
 
-const onAddItem = () => {
-  // tableData.value.push({
-  //   name: 'Tom',
-  //   state: 'California',
-  //   city: 'Los Angeles',
-  //   address: 'No. 189, Grove St, Los Angeles',
-  //   zip: 'CA 90036',
-  // })
-  formRef.value.open()
+const createConfig = () => {
+  formRef.value.open('create')
+}
+
+const updateConfig = (index) => {
+  formRef.value.open('update', tableData.value[index], index)
+}
+
+const newConfig = (config) => {
+  tableData.value.push(config)
 }
 
 const submit = () => {
