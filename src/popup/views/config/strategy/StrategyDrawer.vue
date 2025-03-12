@@ -10,7 +10,7 @@
         <el-table-column prop="method" label="Method" width="120" />
         <el-table-column fixed="right" label="Operations" min-width="120">
           <template #default="scope">
-            <el-button link type="primary" size="small" @click.prevent="updateConfig(scope.$index)">
+            <el-button link type="primary" size="small" @click.prevent="updateRow(scope.$index)">
               Edit
             </el-button>
             <el-button link type="primary" size="small" @click.prevent="deleteRow(scope.$index)">
@@ -31,7 +31,7 @@
     </template>
   </el-drawer>
 
-  <strategy-form ref="formRef" @saveConfig="newConfig"></strategy-form>
+  <strategy-form ref="formRef" @saveConfig="newConfig" @editConfig="editConfig"></strategy-form>
 </template>
 <script setup>
 import { ElButton, ElDrawer, ElMessage, ElMessageBox, ElTable, ElTableColumn } from "element-plus";
@@ -72,12 +72,17 @@ const createConfig = () => {
   formRef.value.open('create')
 }
 
-const updateConfig = (index) => {
+const updateRow = (index) => {
   formRef.value.open('update', tableData.value[index], index)
 }
 
 const newConfig = (config) => {
   tableData.value.push(config)
+}
+
+const editConfig = (config, index) => {
+  console.log(config, index)
+  tableData.value[index] = config
 }
 
 const submit = () => {

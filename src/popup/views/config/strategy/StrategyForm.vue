@@ -42,6 +42,7 @@ import { equals } from '@/utils/StrUtils';
 
 const formType = ref('create')
 const formTitle = ref('Add Config')
+const formIndex = ref(0)
 const dialogVisible = ref(false)
 const formLabelWidth = '120px'
 
@@ -52,7 +53,7 @@ const initData = {
   element: '',
   expression: ''
 }
-const strategyForm = ref(initData)
+const strategyForm = ref({ ...initData })
 
 const emit = defineEmits(['saveConfig'])
 
@@ -60,6 +61,7 @@ const save = () => {
   if (equals(formType.value, 'create')) {
     emit('saveConfig', strategyForm.value)
   } else {
+    emit('editConfig', strategyForm.value, formIndex.value)
   }
   dialogVisible.value = false
 }
@@ -69,10 +71,12 @@ const open = async (type, config, index) => {
 
   if (equals(formType.value, 'create')) {
     formTitle.value = 'Add Config'
-    strategyForm.value = initData
+    strategyForm.value = { ...initData }
+    formIndex.value = 0
   } else {
     formTitle.value = 'Update Config'
-    strategyForm.value = config
+    strategyForm.value = { ...config }
+    formIndex.value = index
   }
   dialogVisible.value = true
 }
