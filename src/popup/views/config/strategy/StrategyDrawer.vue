@@ -23,10 +23,10 @@
           </template>
           <template #default>
             <el-table :data="strategyData.config" min-height="300">
-              <el-table-column prop="label" label="Label" width="120" />
+              <el-table-column prop="label" label="Label" min-width="120" max-width="300" />
               <el-table-column prop="type" label="Type" width="120" />
               <el-table-column prop="method" label="Method" width="120" />
-              <el-table-column fixed="right" label="Operations" min-width="120">
+              <el-table-column fixed="right" label="Operations" width="120">
                 <template #default="scope">
                   <el-button link type="primary" size="small" @click.prevent="updateRow(scope.$index)">
                     Edit
