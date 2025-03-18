@@ -59,6 +59,7 @@ import { ElButton, ElDrawer, ElMessage, ElMessageBox, ElTable, ElTableColumn, El
 import { ref } from "vue";
 import StrategyForm from './StrategyForm.vue'
 import { equals } from "@/utils/StrUtils";
+import { isEmpty } from "@/utils/CollUtils";
 
 const formType = ref('create')
 const formTitle = ref('Add Strategy')
@@ -158,6 +159,7 @@ const open = async (type, strategy, index) => {
     formIndex.value = index
   } else {
     formTitle.value = 'Update Strategy'
+    isEmpty(strategy.config) && (strategy.config = [])
     strategyData.value = { ...strategy, config: [...strategy.config] }
     formIndex.value = index
   }
