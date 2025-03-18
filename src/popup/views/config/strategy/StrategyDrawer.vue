@@ -4,7 +4,7 @@
       <h4>{{ formTitle }}</h4>
     </template>
     <template #default>
-      <el-form v-model="strategyData" width="500" labelPosition="top" :rules="rules" ref="strategyFormRef">
+      <el-form ref="strategyFormRef" :model="strategyData" width="500" labelPosition="top" :rules="rules">
         <el-form-item label-width="120">
           <template #label>
             <span class="text-700">Name</span>
@@ -71,7 +71,7 @@ import StrategyForm from './StrategyForm.vue'
 import { equals } from "@/utils/StrUtils";
 import { isEmpty } from "@/utils/CollUtils";
 
-const strategyFormRef = ref(null)
+const strategyFormRef = ref()
 const formType = ref('create')
 const formTitle = ref('Add Strategy')
 const formIndex = ref(0)
@@ -120,8 +120,8 @@ const emit = defineEmits(['createStrategy', 'updateStrategy'])
 const submit = (formValidate) => {
   console.log(formValidate)
   formValidate.validate((valid) => {
+    console.log(valid)
     if (valid) {
-      console.log(valid)
       if (equals(formType.value, 'create')) {
         emit('createStrategy', strategyData.value)
       } else {
