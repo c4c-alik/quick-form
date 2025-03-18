@@ -22,6 +22,11 @@ const routes = [
                 name: 'Strategy',
                 component: () => import('../views/config/strategy/index.vue')
             },
+            {
+                path: 'labeltype',
+                name: 'LabelType',
+                component: () => import('../views/config/labeltype/index.vue')
+            },
         ]
     },
     {

@@ -19,6 +19,14 @@
           <template #title>Strategy</template>
         </el-menu-item>
       </router-link>
+      <router-link to="/config/labeltype" @click="chooseMenu">
+        <el-menu-item index="3">
+          <el-icon color="#388087">
+            <price-tag />
+          </el-icon>
+          <template #title>Label Type</template>
+        </el-menu-item>
+      </router-link>
     </el-menu>
 
     <div class="content" ref="contentRef">
@@ -33,6 +41,7 @@ import {
   Expand,
   Fold,
   EditPen,
+  PriceTag
 } from '@element-plus/icons-vue'
 import { ElMenu, ElMenuItem, ElIcon } from 'element-plus'
 
