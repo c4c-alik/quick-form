@@ -4,18 +4,18 @@
       <h4>{{ formTitle }}</h4>
     </template>
     <template #default>
-      <el-form v-model="strategyData" width="500" labelPosition="top">
+      <el-form v-model="strategyData" width="500" labelPosition="top" :rules="rules" ref="strategyFormRef">
         <el-form-item label-width="120">
           <template #label>
             <span class="text-700">Name</span>
           </template>
-          <el-input autocomplete="off" v-model="strategyData.name" placeholder="Please input a strategy name" />
+          <el-input autocomplete="off" v-model="strategyData.name" placeholder="Please input a strategy name"/>
         </el-form-item>
         <el-form-item label-width="120">
           <template #label>
             <span class="text-700">Description</span>
           </template>
-          <el-input autocomplete="off" type="textarea" v-model="strategyData.desc" placeholder="Please input" />
+          <el-input autocomplete="off" type="textarea" v-model="strategyData.desc" placeholder="Please input"/>
         </el-form-item>
         <el-form-item label="Config" label-width="120">
           <template #label>
@@ -23,10 +23,10 @@
           </template>
           <template #default>
             <el-table :data="strategyData.config" min-height="300">
-              <el-table-column prop="label" label="Label" width="120" />
-              <el-table-column prop="type" label="Type" width="120" />
-              <el-table-column prop="method" label="Method" width="120" />
-              <el-table-column fixed="right" label="Operations" min-width="120">
+              <el-table-column prop="label" label="Label" min-width="120" max-width="300"/>
+              <el-table-column prop="type" label="Type" width="120"/>
+              <el-table-column prop="method" label="Method" width="120"/>
+              <el-table-column fixed="right" label="Operations" width="120">
                 <template #default="scope">
                   <el-button link type="primary" size="small" @click.prevent="updateRow(scope.$index)">
                     Edit
@@ -47,7 +47,7 @@
     <template #footer>
       <div style="flex: auto">
         <el-button @click="cancel">cancel</el-button>
-        <el-button type="primary" @click="submit">confirm</el-button>
+        <el-button type="primary" @click="submit(strategyFormRef)">confirm</el-button>
       </div>
     </template>
   </el-drawer>
@@ -55,12 +55,23 @@
   <strategy-form ref="formRef" @saveConfig="newConfig" @editConfig="editConfig"></strategy-form>
 </template>
 <script setup>
-import { ElButton, ElDrawer, ElMessage, ElMessageBox, ElTable, ElTableColumn, ElForm, ElFormItem, ElInput } from "element-plus";
-import { ref } from "vue";
+import {
+  ElButton,
+  ElDrawer,
+  ElMessage,
+  ElMessageBox,
+  ElTable,
+  ElTableColumn,
+  ElForm,
+  ElFormItem,
+  ElInput
+} from "element-plus";
+import {reactive, ref} from "vue";
 import StrategyForm from './StrategyForm.vue'
 import { equals } from "@/utils/StrUtils";
 import { isEmpty } from "@/utils/CollUtils";
 
+const strategyFormRef = ref(null)
 const formType = ref('create')
 const formTitle = ref('Add Strategy')
 const formIndex = ref(0)
@@ -100,30 +111,44 @@ const strategyData = ref({
 })
 
 // 策略操作 ------\/
+const rules = reactive({
+  name: [
+    {required: true, message: 'Please input Strategy name', trigger: 'blur'},
+  ],
+})
 const emit = defineEmits(['createStrategy', 'updateStrategy'])
-const submit = () => {
-  if (equals(formType.value, 'create')) {
-    emit('createStrategy', strategyData.value)
-  } else {
-    emit('updateStrategy', strategyData.value, formIndex.value)
-  }
-  dialogVisible.value = false
-  ElMessage({
-    message: 'Create Success',
-    type: 'success',
-    duration: '1500',
-    offset: 80,
+const submit = (formValidate) => {
+  console.log(formValidate)
+  formValidate.validate((valid) => {
+    if (valid) {
+      console.log(valid)
+      if (equals(formType.value, 'create')) {
+        emit('createStrategy', strategyData.value)
+      } else {
+        emit('updateStrategy', strategyData.value, formIndex.value)
+      }
+
+      dialogVisible.value = false
+      ElMessage({
+        message: 'Create Success',
+        type: 'success',
+        duration: '1500',
+        offset: 80,
+      })
+    } else {
+      console.log('error submit!')
+    }
   })
 }
 
 const cancel = () => {
   ElMessageBox.confirm(`Are you sure you want to close this?`)
-    .then(() => {
-      dialogVisible.value = false
-    })
-    .catch(() => {
-      // catch error
-    })
+      .then(() => {
+        dialogVisible.value = false
+      })
+      .catch(() => {
+        // catch error
+      })
 }
 // 策略操作 ------/\
 
@@ -151,11 +176,10 @@ const editConfig = (config, index) => {
 // 配置操作 ------/\
 
 const open = async (type, strategy, index) => {
-  console.log(type, strategy, index)
   formType.value = type
   if (equals(type, 'create')) {
     formTitle.value = 'Add Strategy'
-    strategyData.value = { ...initData }
+    strategyData.value = {...initData}
     formIndex.value = index
   } else {
     formTitle.value = 'Update Strategy'
@@ -166,7 +190,7 @@ const open = async (type, strategy, index) => {
   dialogVisible.value = true
 }
 
-defineExpose({ open })
+defineExpose({open})
 </script>
 
 <style lang="scss" scoped>
