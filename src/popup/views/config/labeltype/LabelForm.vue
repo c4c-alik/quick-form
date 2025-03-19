@@ -37,7 +37,7 @@
                         </el-table-column>
                         <el-table-column fixed="right" label="Operations" width="120" align="center">
                             <template #default="scope">
-                                <el-button text bg type="primary" size="small"
+                                <el-button text bg type="danger" size="small"
                                     @click.prevent="delElement(scope.$index)">
                                     Remove
                                 </el-button>
