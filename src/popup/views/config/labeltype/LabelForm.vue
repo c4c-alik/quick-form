@@ -1,52 +1,61 @@
 <template>
     <el-dialog v-model="dialogVisible" :title="formTitle" width="500">
-        <el-form :model="labelData" label-suffix=":" :rules="rules" ref="formRef">
+        <el-form :model="methodData" label-suffix=":" :rules="rules" ref="formRef" labelPosition="top">
+
             <el-form-item label="method" prop="method" :label-width="formLabelWidth">
-                <el-select autocomplete="off" v-model="labelData.method" placeholder="Please select a build method">
-                    <el-option v-for="item in Object.values(Method)" :key="item" :label="item" :value="item" />
+                <el-select autocomplete="off" v-model="methodData.method" placeholder="Please select a build method"
+                    @change="handleChange">
+                    <el-tooltip v-for="item in methodOptions" :key="item.value" :disabled="item.enable"
+                        :content="item.value + ' exists'" placement="right-start" effect="light">
+                        <el-option :key="item.value" :label="item.value" :value="item.value" :disabled="!item.enable" />
+                    </el-tooltip>
                 </el-select>
             </el-form-item>
 
             <!-- 随机生成 -->
-            <el-form-item v-if="labelData.method === Method.Random" label="Elements" label-width="120">
+            <el-form-item v-if="methodData.method === Method.Random" label="Elements" label-width="120">
                 <template #label>
                     <span class="text-700">Elements</span>
                 </template>
-                <el-input autocomplete="off" type="textarea" v-model="labelData.elements"
+                <el-input autocomplete="off" type="textarea" v-model="methodData.data"
                     placeholder="Multiple elements should be separated by commas in English." />
             </el-form-item>
 
             <!-- 合并生成 -->
-            <el-form-item v-else-if="labelData.method === Method.Merge" label="Elements" label-width="120">
+            <el-form-item v-else-if="methodData.method === Method.Merge" label="Elements" label-width="120">
                 <template #label>
                     <span class="text-700">Elements</span>
                 </template>
                 <template #default>
-                    <el-table :data="labelData.elements" min-height="300">
-                        <el-table-column prop="label" label="Label" min-width="120" max-width="300" />
-                        <el-table-column fixed="right" label="Operations" width="120">
+                    <el-table :data="methodData.data" min-height="300">
+                        <el-table-column type="index" label="serial" width="70" align="center" />
+                        <el-table-column prop="value" label="Element" min-width="120" align="center">
                             <template #default="scope">
-                                <el-button link type="primary" size="small" @click.prevent="updateRow(scope.$index)">
-                                    Edit
-                                </el-button>
-                                <el-button link type="primary" size="small" @click.prevent="deleteRow(scope.$index)">
+                                <el-input autocomplete="off" v-model="scope.row.value" type="textarea"
+                                    placeholder="Please enter a Element." />
+                            </template>
+                        </el-table-column>
+                        <el-table-column fixed="right" label="Operations" width="120" align="center">
+                            <template #default="scope">
+                                <el-button text bg type="primary" size="small"
+                                    @click.prevent="delElement(scope.$index)">
                                     Remove
                                 </el-button>
                             </template>
                         </el-table-column>
                     </el-table>
-                    <el-button class="mt-4" style="width: 100%" @click="createConfig">
+                    <el-button class="mt-4" style="width: 100%" @click="addElement">
                         Add Config
                     </el-button>
                 </template>
             </el-form-item>
 
             <!-- 自定义生成 -->
-            <el-form-item v-else-if="labelData.method === Method.Custom" label="Expression" label-width="120">
+            <el-form-item v-else-if="methodData.method === Method.Custom" label="Expression" label-width="120">
                 <template #label>
                     <span class="text-700">Expression</span>
                 </template>
-                <el-input autocomplete="off" v-model="labelData.elements" placeholder="Please enter an expression." />
+                <el-input autocomplete="off" v-model="methodData.data" placeholder="Please enter an expression." />
             </el-form-item>
         </el-form>
         <template #footer>
@@ -61,7 +70,7 @@
 </template>
 <script setup>
 import { ref, reactive } from 'vue'
-import { ElButton, ElInput, ElDialog, ElForm, ElFormItem, ElSelect, ElOption } from "element-plus";
+import { ElButton, ElInput, ElDialog, ElForm, ElFormItem, ElTable, ElTableColumn, ElSelect, ElOption,ElTooltip } from "element-plus";
 import { equals, isBlank } from '@/utils/StrUtils';
 import { Method } from "@/utils/Constants"
 
@@ -74,13 +83,26 @@ const formLabelWidth = '120px'
 
 const initData = {
     method: '',
-    element: '',
-    expression: ''
+    data: '',
 }
-const labelData = ref({ ...initData })
+const methodData = ref({ ...initData })
+const methodOptions = [
+    {
+        enable: true,
+        value: Method.Random
+    },
+    {
+        enable: true,
+        value: Method.Merge
+    },
+    {
+        enable: true,
+        value: Method.Custom
+    }
+]
 
 const checkExpression = (rule, value, callback) => {
-    if (!equals(labelData.value.method, 'regex')) {
+    if (!equals(methodData.value.method, 'regex')) {
         return callback()
     }
 
@@ -91,16 +113,6 @@ const checkExpression = (rule, value, callback) => {
     }
 }
 const rules = reactive({
-    label: [
-        { required: true, message: 'Please input Label name', trigger: 'blur' },
-    ],
-    type: [
-        {
-            required: true,
-            message: 'Please select Type',
-            trigger: 'blur',
-        },
-    ],
     method: [
         {
             required: true,
@@ -111,16 +123,16 @@ const rules = reactive({
     expression: [{ validator: checkExpression, trigger: 'blur' }],
 })
 
-const emit = defineEmits(['saveConfig', 'editConfig'])
+const emit = defineEmits(['createMethod', 'updateMethod'])
 
 const save = (formValidate) => {
     formValidate.validate((valid) => {
         if (valid) {
-            console.log('submit!')
             if (equals(formType.value, 'create')) {
-                emit('saveConfig', labelData.value)
+                console.log(methodData.value)
+                emit('createMethod', methodData.value)
             } else {
-                emit('editConfig', labelData.value, formIndex.value)
+                emit('updateMethod', methodData.value, formIndex.value)
             }
             dialogVisible.value = false
         } else {
@@ -129,17 +141,36 @@ const save = (formValidate) => {
     })
 }
 
-const open = async (type, config, index) => {
-    formType.value = type
+const handleChange = (value) => {
+    if (equals(value, Method.Merge)) {
+        methodData.value.data = []
+    } else {
+        methodData.value.data = ''
+    }
+}
+
+const addElement = () => {
+    methodData.value.data.push({ serial: '', value: '' })
+}
+
+const delElement = (index) => {
+    methodData.value.data.splice(index, 1)
+}
+
+const open = async (_type, _existMethods, _config, _index) => {
+    formType.value = _type
+    methodOptions.forEach(item => {
+        item.enable = !_existMethods.includes(item.value)
+    })
 
     if (equals(formType.value, 'create')) {
         formTitle.value = 'Add Config'
-        labelData.value = { ...initData }
+        methodData.value = { ...initData }
         formIndex.value = 0
     } else {
         formTitle.value = 'Update Config'
-        labelData.value = { ...config }
-        formIndex.value = index
+        methodData.value = { ..._config }
+        formIndex.value = _index
     }
     dialogVisible.value = true
 }

@@ -58,7 +58,7 @@
     </div>
   </div>
 
-  <label-drawer ref="drawerRef" @saveConfig="newConfig" @editConfig="editConfig"></label-drawer>
+  <label-drawer ref="drawerRef" @createType="createType" @updateType="updateType"></label-drawer>
 </template>
 
 <script setup>
@@ -79,9 +79,22 @@ tableData.value = [
   {
     type: 'name',
     desc: '姓名',
-    method: 'merge',
-    element: [['刘', '郭', '谷'], ['源', '姗', '丽'], ['姗', '丹']],
-    expression: '',
+    config: [
+      {
+        method: 'Random',
+        data: '17326089964'
+      },
+      {
+        method: 'Merge',
+        data: [{
+          value: '17326089964,18137384802'
+        }]
+      },
+      {
+        method: 'Custom',
+        data: ['\\d{6}']
+      }
+    ]
   },
   {
     type: 'phone',
@@ -127,6 +140,14 @@ const updateStrategy = (strategy, index) => {
 
 const handleDelete = (index) => {
   tableData.value.splice(index, 1)
+}
+
+const createType = (type) => {
+  tableData.value.push(type)
+}
+
+const updateType = (type, index) => {
+  tableData.value[index] = type
 }
 
 </script>

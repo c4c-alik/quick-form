@@ -4,38 +4,33 @@
       <h4>{{ formTitle }}</h4>
     </template>
     <template #default>
-      <el-form ref="labelFormRef" :model="labelData" width="500" labelPosition="top" :rules="rules">
-        <el-form-item label-width="120">
-          <template #label>
-            <span class="text-700">Name</span>
-          </template>
-          <el-input autocomplete="off" v-model="labelData.name" placeholder="Please input a strategy name" />
-        </el-form-item>
+      <el-form ref="labelFormRef" :model="typeData" width="500" labelPosition="top" :rules="rules">
         <el-form-item label-width="120">
           <template #label>
             <span class="text-700">Description</span>
           </template>
-          <el-input autocomplete="off" type="textarea" v-model="labelData.desc" placeholder="Please input" />
+          <el-input autocomplete="off" type="textarea" v-model="typeData.desc" placeholder="Please input" />
         </el-form-item>
         <el-form-item label="Type" label-width="120">
           <template #label>
             <span class="text-700">Type</span>
           </template>
-          <el-input autocomplete="off" v-model="labelData.type" placeholder="Please input a strategy name" />
+          <el-input autocomplete="off" v-model="typeData.type" placeholder="Please input a strategy name" />
         </el-form-item>
         <el-form-item label="Methods" label-width="120">
           <template #label>
             <span class="text-700">Methods</span>
           </template>
           <template #default>
-            <el-table :data="labelData.config" min-height="300">
-              <el-table-column prop="method" label="Method" width="120"/>
-              <el-table-column fixed="right" label="Operations" width="120">
+            <el-table :data="typeData.config" min-height="300">
+              <el-table-column v-model="typeData.config.method" prop="method" label="Method" min-width="120"
+                align="center" />
+              <el-table-column fixed="right" label="Operations" width="150" align="center">
                 <template #default="scope">
-                  <el-button link type="primary" size="small" @click.prevent="updateRow(scope.$index)">
+                  <el-button text bg type="primary" size="small" @click.prevent="updateRow(scope.$index)">
                     Edit
                   </el-button>
-                  <el-button link type="primary" size="small" @click.prevent="deleteRow(scope.$index)">
+                  <el-button text bg type="danger" size="small" @click.prevent="deleteRow(scope.$index)">
                     Remove
                   </el-button>
                 </template>
@@ -56,21 +51,18 @@
     </template>
   </el-drawer>
 
-  <label-form ref="formRef" @saveConfig="newConfig" @editConfig="editConfig"></label-form>
+  <label-form ref="formRef" @createMethod="createMethod" @updateMethod="updateMethod"></label-form>
 </template>
 <script setup>
 import {
   ElButton,
-  ElDialog,
   ElDrawer,
   ElMessage,
   ElMessageBox,
-  ElSelect,
-  ElOption,
   ElForm,
   ElFormItem,
+  ElTableColumn,
   ElTable,
-  ELTableColumn,
   ElInput
 } from "element-plus";
 import { reactive, ref } from "vue";
@@ -85,12 +77,11 @@ const formTitle = ref('Add Label Type')
 const formIndex = ref(0)
 const dialogVisible = ref(false)
 const initData = {
-  name: '',
-  desc: '',
   type: '',
+  desc: '',
   config: []
 }
-const labelData = ref(initData)
+const typeData = ref(initData)
 
 // 策略操作 ------\/
 const rules = reactive({
@@ -98,16 +89,15 @@ const rules = reactive({
     { required: true, message: 'Please input Strategy name', trigger: 'blur' },
   ],
 })
-const emit = defineEmits(['createStrategy', 'updateStrategy'])
+const emit = defineEmits(['createType', 'updateType'])
 const submit = (formValidate) => {
   console.log(formValidate)
   formValidate.validate((valid) => {
-    console.log(valid)
     if (valid) {
       if (equals(formType.value, 'create')) {
-        emit('createStrategy', labelData.value)
+        emit('createType', typeData.value)
       } else {
-        emit('updateStrategy', labelData.value, formIndex.value)
+        emit('updateType', typeData.value, formIndex.value)
       }
 
       dialogVisible.value = false
@@ -136,24 +126,34 @@ const cancel = () => {
 
 // 配置操作 ------\/
 const deleteRow = (index) => {
-  labelData.value.config.splice(index, 1)
+  typeData.value.config.splice(index, 1)
 }
 
 const createConfig = () => {
-  formRef.value.open('create')
+  let existMethods = []
+  if (typeData.value.config.length > 0) {
+    existMethods = typeData.value.config.map(item => item.method)
+  }
+
+  formRef.value.open('create', existMethods)
 }
 
 const updateRow = (index) => {
-  formRef.value.open('update', labelData.value.config[index], index)
+  let existMethods = []
+  if (typeData.value.config.length > 0) {
+    existMethods = typeData.value.config.map(item => item.method)
+  }
+
+  formRef.value.open('update', existMethods, typeData.value.config[index], index)
 }
 
-const newConfig = (config) => {
-  labelData.value.config.push(config)
-  console.log(labelData.value.config)
+const createMethod = (config) => {
+  typeData.value.config.push(config)
+  console.log(typeData.value.config)
 }
 
-const editConfig = (config, index) => {
-  labelData.value.config[index] = config
+const updateMethod = (config, index) => {
+  typeData.value.config[index] = config
 }
 // 配置操作 ------/\
 
@@ -162,12 +162,13 @@ const open = async (type, strategy, index) => {
   console.log(type)
   if (equals(type, 'create')) {
     formTitle.value = 'Add Label Type'
-    labelData.value = { ...initData}
+    // typeData.value = { ...initData }
+    console.log(typeData.value)
     formIndex.value = index
   } else {
     formTitle.value = 'Update Label Type'
     isEmpty(strategy.config) && (strategy.config = [])
-    labelData.value = { ...strategy, config: [...strategy.config] }
+    typeData.value = { ...strategy, config: [...strategy.config] }
     formIndex.value = index
   }
   dialogVisible.value = true
