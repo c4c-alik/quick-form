@@ -37,8 +37,7 @@
                         </el-table-column>
                         <el-table-column fixed="right" label="Operations" width="120" align="center">
                             <template #default="scope">
-                                <el-button text bg type="danger" size="small"
-                                    @click.prevent="delElement(scope.$index)">
+                                <el-button text bg type="danger" size="small" @click.prevent="delElement(scope.$index)">
                                     Remove
                                 </el-button>
                             </template>
@@ -70,7 +69,7 @@
 </template>
 <script setup>
 import { ref, reactive } from 'vue'
-import { ElButton, ElInput, ElDialog, ElForm, ElFormItem, ElTable, ElTableColumn, ElSelect, ElOption,ElTooltip } from "element-plus";
+import { ElButton, ElInput, ElDialog, ElForm, ElFormItem, ElTable, ElTableColumn, ElSelect, ElOption, ElTooltip } from "element-plus";
 import { equals, isBlank } from '@/utils/StrUtils';
 import { Method } from "@/utils/Constants"
 

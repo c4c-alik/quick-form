@@ -11,16 +11,16 @@
 
       <el-card shadow="never">
         <el-table :data="tableData" header-align="center" align="center" stripe>
-          <el-table-column min-width="140" prop="type" label="Type" header-align="center" align="center" />
-          <el-table-column min-width="180" prop="desc" label="Description" header-align="center" align="center" />
+          <el-table-column min-width="140" prop="type" label="Type" header-align="center" align="center"/>
+          <el-table-column min-width="180" prop="desc" label="Description" header-align="center" align="center"/>
           <el-table-column width="120" label="Operations" header-align="center" align="center">
             <template #default="scope">
               <el-tooltip content="Edit" placement="top-end">
-                <el-button size="small" circle :icon="Edit" @click="openForm('update', scope.row, scope.$index)" />
+                <el-button size="small" circle :icon="Edit" @click="openForm('update', scope.row, scope.$index)"/>
               </el-tooltip>
               <el-tooltip effect="dark" content="Delete" placement="top-end">
                 <el-button size="small" circle type="danger" :icon="Delete"
-                  @click="handleDelete(scope.$index, scope.row)" />
+                           @click="handleDelete(scope.$index, scope.row)"/>
               </el-tooltip>
             </template>
           </el-table-column>
@@ -30,7 +30,7 @@
 
     <div class="large-show">
       <el-card shadow="never" class="table-search">
-        <el-input v-model="input2" style="width: 240px" placeholder="Please Input" :suffix-icon="Search" />
+        <el-input v-model="input2" style="width: 240px" placeholder="Please Input" :suffix-icon="Search"/>
         <el-button color="#c2edce" @click="openForm('create')" :icon="CirclePlus">
           <span>
             Create
@@ -41,8 +41,8 @@
       <el-card shadow="never">
         <el-table :data="tableData" stripe>
           <el-table-column min-width="200" max-width="300" prop="type" label="Type" header-align="center"
-            align="center" />
-          <el-table-column min-width="380" prop="desc" header-align="center" align="center" label="Description" />
+                           align="center"/>
+          <el-table-column min-width="380" prop="desc" header-align="center" align="center" label="Description"/>
           <el-table-column width="220" label="Operations" header-align="center" align="center">
             <template #default="scope">
               <el-button :icon="Edit" size="small" round @click="openForm('update', scope.row, scope.$index)">
@@ -62,7 +62,7 @@
 </template>
 
 <script setup>
-import { equalsIgnoreCase } from '@/utils/StrUtils'
+import {equalsIgnoreCase} from '@/utils/StrUtils'
 import LabelDrawer from './LabelDrawer.vue'
 import {
   Edit,
@@ -70,12 +70,14 @@ import {
   Search,
   CirclePlus
 } from '@element-plus/icons-vue'
-import { ElCard, ElTable, ElTableColumn, ElSwitch, ElButton, ElTooltip, ElInput } from 'element-plus'
-import { ref } from 'vue'
+import {ElCard, ElTable, ElTableColumn, ElSwitch, ElButton, ElTooltip, ElInput} from 'element-plus'
+import {ref} from 'vue'
 
 const drawerRef = ref(null)
 const tableData = ref([])
-tableData.value = [
+
+const labelList = 'labels'
+/*localStorage.setItem(labelName, JSON.stringify([
   {
     type: 'name',
     desc: '姓名',
@@ -110,7 +112,8 @@ tableData.value = [
     element: [],
     expression: '\\d{6}',
   }
-]
+]))*/
+tableData.value = JSON.parse(localStorage.getItem(labelList)) || []
 
 /**
  * @description: 打开表单
@@ -126,28 +129,19 @@ const openForm = (type, strategy, index) => {
   }
 }
 
-const createStrategy = (strategy) => {
-  console.log('createStrategy')
-  strategy['enable'] = true
-  strategy['createTime'] = new Date().toLocaleString()
-  tableData.value.push(strategy)
-}
-
-const updateStrategy = (strategy, index) => {
-  console.log('updateStrategy')
-  tableData.value[index] = strategy
-}
-
 const handleDelete = (index) => {
   tableData.value.splice(index, 1)
+  localStorage.setItem(labelList, JSON.stringify(tableData.value))
 }
 
 const createType = (type) => {
   tableData.value.push(type)
+  localStorage.setItem(labelList, JSON.stringify(tableData.value))
 }
 
 const updateType = (type, index) => {
   tableData.value[index] = type
+  localStorage.setItem(labelList, JSON.stringify(tableData.value))
 }
 
 </script>
