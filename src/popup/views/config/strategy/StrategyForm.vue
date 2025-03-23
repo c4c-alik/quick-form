@@ -16,9 +16,13 @@
           <el-option label="Custom" value="Custom" />
         </el-select>
       </el-form-item>
-      <el-form-item v-if="equals(labelForm.method, 'regex')" label="expression" prop="data"
+      <el-form-item v-if="equals(labelForm.method, 'Custom')" label="expression" prop="data"
         :label-width="formLabelWidth">
-        <el-input autocomplete="off" v-model="labelForm.data" />
+        <div style="display: flex; gap:20px">
+          <el-input autocomplete="off" v-model="labelForm.data" placeholder="Please enter an expression."
+            style="width: 250px" />
+          <el-button type="success" plain @click="testExpression(labelForm.data)">Test</el-button>
+        </div>
       </el-form-item>
       <el-form-item v-else-if="!isBlank(labelForm.method)" label="element" prop="data" :label-width="formLabelWidth">
         <el-input autocomplete="off" v-model="labelForm.data" />
@@ -36,9 +40,10 @@
 </template>
 <script setup>
 import { ref, computed, reactive, onMounted } from 'vue'
-import { ElButton, ElInput, ElDialog, ElForm, ElFormItem, ElSelect, ElOption } from "element-plus";
+import { ElButton, ElInput, ElDialog, ElForm, ElFormItem, ElSelect, ElOption, ElNotification } from "element-plus";
 import { equals, isBlank } from '@/utils/StrUtils';
 import { Method } from "@/utils/Constants"
+import RandExp from "randexp";
 
 const formRef = ref()
 const formType = ref('create')
@@ -58,6 +63,7 @@ const activeLabel = ref(null)
 
 const choiceLabelType = (value) => {
   activeLabel.value = labelList.value.find(item => equals(item.type, value))
+  choiceMethod(labelForm.value.method)
 }
 
 const choiceMethod = (value) => {
@@ -126,8 +132,28 @@ const save = (formValidate) => {
   })
 }
 
+const testExpression = (expression) => {
+  if (isBlank(expression)) {
+    ElNotification.warning({
+      title: 'Please input the expression',
+    })
+    return
+  }
+
+  const randExp = new RandExp(expression)
+  let samples = ''
+  for (let i = 0; i < 5; i++) {
+    samples = randExp.gen() + ' ' + samples
+  }
+  ElNotification.info({
+    title: 'Test Result',
+    message: samples,
+  })
+}
+
 const labelList = ref([])
 const init = () => {
+  activeLabel.value = null
   labelList.value = JSON.parse(localStorage.getItem("labels")) || []
 }
 onMounted(() => {

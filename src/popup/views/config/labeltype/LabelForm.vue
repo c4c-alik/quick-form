@@ -54,7 +54,11 @@
                 <template #label>
                     <span class="text-700">Expression</span>
                 </template>
-                <el-input autocomplete="off" v-model="methodData.data" placeholder="Please enter an expression." />
+                <div style="display: flex; gap:20px">
+                    <el-input autocomplete="off" v-model="methodData.data" placeholder="Please enter an expression."
+                        style="width: 380px" />
+                    <el-button type="success" plain @click="testExpression(methodData.data)">Test</el-button>
+                </div>
             </el-form-item>
         </el-form>
         <template #footer>
@@ -69,9 +73,10 @@
 </template>
 <script setup>
 import { ref, reactive } from 'vue'
-import { ElButton, ElInput, ElDialog, ElForm, ElFormItem, ElTable, ElTableColumn, ElSelect, ElOption, ElTooltip } from "element-plus";
+import { ElButton, ElInput, ElDialog, ElForm, ElFormItem, ElTable, ElTableColumn, ElSelect, ElOption, ElTooltip, ElNotification } from "element-plus";
 import { equals, isBlank } from '@/utils/StrUtils';
 import { Method } from "@/utils/Constants"
+import RandExp from "randexp";
 
 const formRef = ref()
 const formType = ref('create')
@@ -154,6 +159,25 @@ const addElement = () => {
 
 const delElement = (index) => {
     methodData.value.data.splice(index, 1)
+}
+
+const testExpression = (expression) => {
+    if (isBlank(expression)) {
+        ElNotification.warning({
+            title: 'Please input the expression',
+        })
+        return
+    }
+
+    const randExp = new RandExp(expression)
+    let samples = ''
+    for (let i = 0; i < 5; i++) {
+        samples = randExp.gen() + ' ' + samples
+    }
+    ElNotification.info({
+        title: 'Test Result',
+        message: samples,
+    })
 }
 
 const open = async (_type, _existMethods, _config, _index) => {
