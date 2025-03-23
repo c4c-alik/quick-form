@@ -1,6 +1,6 @@
-import {isNull} from "@/utils/ObjUtils"
-import {getRandomNumber, getRandomString} from "@/utils/RandomUtils";
-import {equals, isBlank} from "@/utils/StrUtils"
+import { isNull } from "@/utils/ObjUtils"
+import { getRandomNumber, getRandomString } from "@/utils/RandomUtils";
+import { equals, isBlank } from "@/utils/StrUtils"
 import RegexObj from '@/utils/Regex'
 import RandExp from "randexp";
 
@@ -16,7 +16,7 @@ function fillText(element, label) {
     doFill(element, label)
 
     // 创建input事件，触发更新
-    element.dispatchEvent(new Event("input", {bubbles: true}));
+    element.dispatchEvent(new Event("input", { bubbles: true }));
 }
 
 function doFill(element, label) {
@@ -73,7 +73,7 @@ function doFill(element, label) {
                     // 组合生成
                     let value = ''
                     if (strategy[labelName].method === 'merge') {
-                        const eleArr = strategy[labelName].element
+                        const eleArr = strategy[labelName].data
                         for (let i = 0; i < eleArr.length; i++) {
                             value += eleArr[i][getRandomNumber(eleArr[i].length)]
                         }
@@ -83,14 +83,14 @@ function doFill(element, label) {
 
                     // 从可选范围中随机选取
                     else if (strategy[labelName].method === 'random') {
-                        const eleArr = strategy[labelName].element
+                        const eleArr = strategy[labelName].data
                         element.value = eleArr[getRandomNumber(eleArr.length)]
                         return
                     }
 
                     // 通过正则生成
                     else if (strategy[labelName].method === 'regex') {
-                        element.value = new RandExp(strategy[labelName].expression).gen()
+                        element.value = new RandExp(strategy[labelName].data).gen()
                         return
                     }
 
