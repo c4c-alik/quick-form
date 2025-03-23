@@ -72,12 +72,13 @@ import {
 } from '@element-plus/icons-vue'
 import {ElCard, ElTable, ElTableColumn, ElSwitch, ElButton, ElTooltip, ElInput} from 'element-plus'
 import {ref} from 'vue'
+import * as LabelStorage from '@/popup/storage/LabelStorage'
 
 const drawerRef = ref(null)
 const tableData = ref([])
 
 const labelList = 'labels'
-tableData.value = JSON.parse(localStorage.getItem(labelList)) || []
+tableData.value = LabelStorage.getItem() || []
 
 /**
  * @description: 打开表单
@@ -95,17 +96,17 @@ const openForm = (type, strategy, index) => {
 
 const handleDelete = (index) => {
   tableData.value.splice(index, 1)
-  localStorage.setItem(labelList, JSON.stringify(tableData.value))
+  LabelStorage.setItem(tableData.value)
 }
 
 const createType = (type) => {
   tableData.value.push(type)
-  localStorage.setItem(labelList, JSON.stringify(tableData.value))
+  LabelStorage.setItem(tableData.value)
 }
 
 const updateType = (type, index) => {
   tableData.value[index] = type
-  localStorage.setItem(labelList, JSON.stringify(tableData.value))
+  LabelStorage.setItem(tableData.value)
 }
 </script>
 

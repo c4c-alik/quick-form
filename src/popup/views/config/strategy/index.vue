@@ -83,11 +83,11 @@ import {
 } from '@element-plus/icons-vue'
 import {ElCard, ElTable, ElTableColumn, ElSwitch, ElButton, ElTooltip, ElInput} from 'element-plus'
 import {ref} from 'vue'
+import * as StrategyStorage from '@/popup/storage/StrategyStorage'
 
 const drawerRef = ref(null)
 const tableData = ref([])
-const strategyList = 'strategies'
-tableData.value = JSON.parse(localStorage.getItem(strategyList)) || []
+tableData.value = StrategyStorage.getItem() || []
 
 /**
  * @description: 打开表单
@@ -107,17 +107,17 @@ const createStrategy = (strategy) => {
   strategy['enable'] = true
   strategy['createTime'] = new Date().toLocaleString()
   tableData.value.push(strategy)
-  localStorage.setItem(strategyList, JSON.stringify(tableData.value))
+  StrategyStorage.setItem(tableData.value)
 }
 
 const updateStrategy = (strategy, index) => {
   tableData.value[index] = strategy
-  localStorage.setItem(strategyList, JSON.stringify(tableData.value))
+  StrategyStorage.setItem(tableData.value)
 }
 
 const handleDelete = (index) => {
   tableData.value.splice(index, 1)
-  localStorage.setItem(strategyList, JSON.stringify(tableData.value))
+  StrategyStorage.setItem(tableData.value)
 }
 
 </script>

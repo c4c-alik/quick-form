@@ -159,7 +159,7 @@ const open = async (type, strategy, index) => {
   formType.value = type
   if (equals(type, 'create')) {
     formTitle.value = 'Add Label Type'
-    // typeData.value = { ...initData }
+    typeData.value = { ...initData }
     formIndex.value = index
   } else {
     formTitle.value = 'Update Label Type'

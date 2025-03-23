@@ -85,7 +85,6 @@ const chooseMenu = () => {
 }
 
 const expandMenuToggle = () => {
-  console.log('helo')
   if (navMenuRef.value.classList.contains('show')) {
     navMenuRef.value.classList.remove('show')
     expand.value = false;
@@ -95,37 +94,8 @@ const expandMenuToggle = () => {
   }
 }
 
-const isCollapse = ref(true)
-const handleOpen = (key, keyPath) => {
-  console.log(key, keyPath)
-}
-const handleClose = (key, keyPath) => {
-  console.log(key, keyPath)
-}
-
 const subscribe = () => {
   chooseMenu()
-  console.log('subscribe')
-}
-
-const handleClick = () => {
-  chrome.tabs.query({active: true}, (tabs) => {
-
-    // 策略
-    const data = {}
-
-    // 发送策略
-    chrome.tabs.sendMessage(tabs[0].id, {
-      action: "greet",
-      data
-    }, (response) => {
-      if (chrome.runtime.lastError) {
-        console.error("[quick-form] message send error:", chrome.runtime.lastError);
-        return;
-      }
-      console.log("[quick-form] recived message from content script:", response);
-    });
-  });
 }
 
 </script>
