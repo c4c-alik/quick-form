@@ -11,7 +11,7 @@
           <span v-else>Fold Menu</span>
         </template>
       </el-menu-item>
-      <router-link to="/config/strategy" @click="chooseMenu">
+      <router-link to="/config/strategy">
         <el-menu-item index="2">
           <el-icon color="#388087">
             <edit-pen />
@@ -19,7 +19,7 @@
           <template #title>Strategy</template>
         </el-menu-item>
       </router-link>
-      <router-link to="/config/labeltype" @click="chooseMenu">
+      <router-link to="/config/labeltype">
         <el-menu-item index="3">
           <el-icon color="#388087">
             <price-tag />
@@ -44,6 +44,9 @@ import {
   PriceTag
 } from '@element-plus/icons-vue'
 import { ElMenu, ElMenuItem, ElIcon } from 'element-plus'
+import { useRoute } from "vue-router";
+const route = useRoute();
+console.log(route.path);
 
 const isCollapse = ref(true)
 const contentRef = ref(null)

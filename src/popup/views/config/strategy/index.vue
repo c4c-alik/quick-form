@@ -85,9 +85,14 @@ import {ElCard, ElTable, ElTableColumn, ElSwitch, ElButton, ElTooltip, ElInput} 
 import {ref} from 'vue'
 import * as StrategyStorage from '@/popup/storage/StrategyStorage'
 
+import { useRoute } from "vue-router";
+const route = useRoute();
+console.log(route.path);
+
 const drawerRef = ref(null)
 const tableData = ref([])
-tableData.value = StrategyStorage.getItem() || []
+tableData.value = await StrategyStorage.getItem() || []
+console.log(tableData.value)
 
 /**
  * @description: 打开表单

@@ -1,3 +1,4 @@
+import { isNull } from "@/utils/ObjUtils"
 
 const key = 'labels'
 let cache = null
@@ -31,6 +32,9 @@ export const getItem = () => {
 
     if (process.env.VUE_APP_CHROME_DEV) {
         cache = localStorage.getItem(key)
+        if (isNull(cache)) {
+            return null
+        }
         return JSON.parse(cache)
     } else {
         return new Promise((resolve, reject) => {
@@ -39,6 +43,9 @@ export const getItem = () => {
                     reject(chrome.runtime.lastError);
                 } else {
                     cache = result[key]
+                    if (isNull(cache)) {
+                        return null;
+                    }
                     resolve(cache);
                 }
             })
