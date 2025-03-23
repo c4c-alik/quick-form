@@ -133,7 +133,6 @@ const save = (formValidate) => {
     formValidate.validate((valid) => {
         if (valid) {
             if (equals(formType.value, 'create')) {
-                console.log(methodData.value)
                 emit('createMethod', methodData.value)
             } else {
                 emit('updateMethod', methodData.value, formIndex.value)

@@ -104,7 +104,6 @@ const openForm = (type, strategy, index) => {
 }
 
 const createStrategy = (strategy) => {
-  console.log('createStrategy')
   strategy['enable'] = true
   strategy['createTime'] = new Date().toLocaleString()
   tableData.value.push(strategy)
@@ -112,7 +111,6 @@ const createStrategy = (strategy) => {
 }
 
 const updateStrategy = (strategy, index) => {
-  console.log('updateStrategy')
   tableData.value[index] = strategy
   localStorage.setItem(strategyList, JSON.stringify(tableData.value))
 }

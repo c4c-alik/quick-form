@@ -77,42 +77,6 @@ const drawerRef = ref(null)
 const tableData = ref([])
 
 const labelList = 'labels'
-/*localStorage.setItem(labelName, JSON.stringify([
-  {
-    type: 'name',
-    desc: '姓名',
-    config: [
-      {
-        method: 'Random',
-        data: '17326089964'
-      },
-      {
-        method: 'Merge',
-        data: [{
-          value: '17326089964,18137384802'
-        }]
-      },
-      {
-        method: 'Custom',
-        data: ['\\d{6}']
-      }
-    ]
-  },
-  {
-    type: 'phone',
-    desc: '手机号',
-    method: 'random',
-    element: ['17326089964', '18137384802'],
-    expression: '',
-  },
-  {
-    type: 'password',
-    desc: '手机号',
-    method: 'regex',
-    element: [],
-    expression: '\\d{6}',
-  }
-]))*/
 tableData.value = JSON.parse(localStorage.getItem(labelList)) || []
 
 /**
@@ -143,7 +107,6 @@ const updateType = (type, index) => {
   tableData.value[index] = type
   localStorage.setItem(labelList, JSON.stringify(tableData.value))
 }
-
 </script>
 
 <style lang="scss" scoped>

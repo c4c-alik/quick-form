@@ -118,9 +118,7 @@ const rules = reactive({
 })
 const emit = defineEmits(['createStrategy', 'updateStrategy'])
 const submit = (formValidate) => {
-  console.log(formValidate)
   formValidate.validate((valid) => {
-    console.log(valid)
     if (valid) {
       if (equals(formType.value, 'create')) {
         emit('createStrategy', strategyData.value)

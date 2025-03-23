@@ -91,7 +91,6 @@ const rules = reactive({
 })
 const emit = defineEmits(['createType', 'updateType'])
 const submit = (formValidate) => {
-  console.log(formValidate)
   formValidate.validate((valid) => {
     if (valid) {
       if (equals(formType.value, 'create')) {
@@ -149,7 +148,6 @@ const updateRow = (index) => {
 
 const createMethod = (config) => {
   typeData.value.config.push(config)
-  console.log(typeData.value.config)
 }
 
 const updateMethod = (config, index) => {
@@ -159,11 +157,9 @@ const updateMethod = (config, index) => {
 
 const open = async (type, strategy, index) => {
   formType.value = type
-  console.log(type)
   if (equals(type, 'create')) {
     formTitle.value = 'Add Label Type'
     // typeData.value = { ...initData }
-    console.log(typeData.value)
     formIndex.value = index
   } else {
     formTitle.value = 'Update Label Type'
