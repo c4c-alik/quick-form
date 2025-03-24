@@ -1,8 +1,8 @@
 import { isNull } from "@/utils/ObjUtils"
 
 const key = 'labels'
-let cache = null
 
+let cache = null
 export const setItem = (value) => {
     if (cache != null && value != null && JSON.stringify(cache) === JSON.stringify(value)) {
         return
@@ -25,9 +25,9 @@ export const setItem = (value) => {
     }
 }
 
-export const getItem = () => {
+export const getItem = (callback) => {
     if (cache != null) {
-        return cache
+        return callback(cache)
     }
 
     if (process.env.VUE_APP_CHROME_DEV) {
@@ -35,20 +35,11 @@ export const getItem = () => {
         if (isNull(cache)) {
             return null
         }
-        return JSON.parse(cache)
+        return callback(JSON.parse(cache))
     } else {
-        return new Promise((resolve, reject) => {
-            chrome.storage.local.get([key], (result) => {
-                if (chrome.runtime.lastError) {
-                    reject(chrome.runtime.lastError);
-                } else {
-                    cache = result[key]
-                    if (isNull(cache)) {
-                        return null;
-                    }
-                    resolve(cache);
-                }
-            })
-        })
+        chrome.storage.local.get([key], (result) => {
+            cache = result[key]
+            callback(cache);
+        });
     }
 }

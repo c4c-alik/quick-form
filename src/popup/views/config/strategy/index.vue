@@ -24,7 +24,7 @@
               </el-tooltip>
               <el-tooltip effect="dark" content="Delete" placement="top-end">
                 <el-button size="small" circle type="danger" :icon="Delete"
-                           @click="handleDelete(scope.$index, scope.row)"/>
+                           @click="handleDelete(scope.$index)"/>
               </el-tooltip>
 
             </template>
@@ -35,7 +35,7 @@
 
     <div class="large-show">
       <el-card shadow="never" class="table-search">
-        <el-input v-model="input2" style="width: 240px" placeholder="Please Input" :suffix-icon="Search"/>
+        <el-input style="width: 240px" placeholder="Please Input" :suffix-icon="Search"/>
         <el-button color="#c2edce" @click="openForm('create')" :icon="CirclePlus">
           <span>
             Create
@@ -59,7 +59,7 @@
               <el-button :icon="Edit" size="small" round @click="openForm('update', scope.row, scope.$index)">
                 Edit
               </el-button>
-              <el-button :icon="Delete" size="small" round type="danger" @click="handleDelete(scope.$index, scope.row)">
+              <el-button :icon="Delete" size="small" round type="danger" @click="handleDelete(scope.$index)">
                 Delete
               </el-button>
             </template>
@@ -84,15 +84,19 @@ import {
 import {ElCard, ElTable, ElTableColumn, ElSwitch, ElButton, ElTooltip, ElInput} from 'element-plus'
 import {ref} from 'vue'
 import * as StrategyStorage from '@/popup/storage/StrategyStorage'
+import {isNull} from "@/utils/ObjUtils";
 
-import { useRoute } from "vue-router";
-const route = useRoute();
-console.log(route.path);
-
-const drawerRef = ref(null)
+const drawerRef = ref({})
 const tableData = ref([])
-tableData.value = await StrategyStorage.getItem() || []
-console.log(tableData.value)
+
+StrategyStorage.getItem((strategies) => {
+  console.log(strategies)
+  if (isNull(strategies)) {
+    tableData.value = []
+  } else {
+    tableData.value = strategies
+  }
+})
 
 /**
  * @description: 打开表单

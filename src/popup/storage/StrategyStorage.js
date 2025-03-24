@@ -1,4 +1,4 @@
-import { isNull } from "@/utils/ObjUtils"
+import {isNull} from "@/utils/ObjUtils"
 
 const key = 'strategies'
 
@@ -15,13 +15,13 @@ export const setItem = (value) => {
     } else {
         return new Promise((resolve, reject) => {
 
-            chrome.storage.local.set({ [key]: value }, () => {
+            chrome.storage.local.set({[key]: value}, () => {
                 if (chrome.runtime.lastError) {
                     reject(chrome.runtime.lastError);
                 } else {
                     cache = value
                     // 策略更新
-                    chrome.tabs.query({ active: true }, (tabs) => {
+                    chrome.tabs.query({active: true}, (tabs) => {
                         chrome.tabs.sendMessage(tabs[0].id, {
                             action: "greet",
                             data: value
@@ -40,9 +40,9 @@ export const setItem = (value) => {
     }
 }
 
-export const getItem = () => {
+export const getItem = (callback) => {
     if (cache != null) {
-        return cache
+        return callback(cache)
     }
 
     if (process.env.VUE_APP_CHROME_DEV) {
@@ -50,20 +50,11 @@ export const getItem = () => {
         if (isNull(cache)) {
             return null
         }
-        return JSON.parse(cache)
+        return callback(JSON.parse(cache))
     } else {
-        return new Promise((resolve, reject) => {
-            chrome.storage.local.get([key], (result) => {
-                if (chrome.runtime.lastError) {
-                    reject(chrome.runtime.lastError);
-                } else {
-                    cache = result[key]
-                    if (isNull(cache)) {
-                        return null;
-                    }
-                    resolve(cache);
-                }
-            })
-        })
+        chrome.storage.local.get([key], (result) => {
+            cache = result[key]
+            callback(cache);
+        });
     }
 }

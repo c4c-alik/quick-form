@@ -44,12 +44,9 @@ import {
   PriceTag
 } from '@element-plus/icons-vue'
 import { ElMenu, ElMenuItem, ElIcon } from 'element-plus'
-import { useRoute } from "vue-router";
-const route = useRoute();
-console.log(route.path);
 
 const isCollapse = ref(true)
-const contentRef = ref(null)
+const contentRef = ref({})
 
 const toggleMenu = () => {
   if (isCollapse.value) {

@@ -20,7 +20,7 @@
               </el-tooltip>
               <el-tooltip effect="dark" content="Delete" placement="top-end">
                 <el-button size="small" circle type="danger" :icon="Delete"
-                           @click="handleDelete(scope.$index, scope.row)"/>
+                           @click="handleDelete(scope.$index)"/>
               </el-tooltip>
             </template>
           </el-table-column>
@@ -30,7 +30,7 @@
 
     <div class="large-show">
       <el-card shadow="never" class="table-search">
-        <el-input v-model="input2" style="width: 240px" placeholder="Please Input" :suffix-icon="Search"/>
+        <el-input style="width: 240px" placeholder="Please Input" :suffix-icon="Search"/>
         <el-button color="#c2edce" @click="openForm('create')" :icon="CirclePlus">
           <span>
             Create
@@ -48,7 +48,7 @@
               <el-button :icon="Edit" size="small" round @click="openForm('update', scope.row, scope.$index)">
                 Edit
               </el-button>
-              <el-button :icon="Delete" size="small" round type="danger" @click="handleDelete(scope.$index, scope.row)">
+              <el-button :icon="Delete" size="small" round type="danger" @click="handleDelete(scope.$index)">
                 Delete
               </el-button>
             </template>
@@ -70,15 +70,21 @@ import {
   Search,
   CirclePlus
 } from '@element-plus/icons-vue'
-import {ElCard, ElTable, ElTableColumn, ElSwitch, ElButton, ElTooltip, ElInput} from 'element-plus'
+import {ElCard, ElTable, ElTableColumn, ElButton, ElTooltip, ElInput} from 'element-plus'
 import {ref} from 'vue'
 import * as LabelStorage from '@/popup/storage/LabelStorage'
+import {isNull} from "@/utils/ObjUtils";
 
-const drawerRef = ref(null)
+const drawerRef = ref({})
 const tableData = ref([])
-
-const labelList = 'labels'
-tableData.value = LabelStorage.getItem() || []
+LabelStorage.getItem((labels) => {
+  console.log(labels)
+  if (isNull(labels)) {
+    tableData.value = []
+  } else {
+    tableData.value = labels
+  }
+})
 
 /**
  * @description: 打开表单
