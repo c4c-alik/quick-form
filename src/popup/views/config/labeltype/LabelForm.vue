@@ -17,7 +17,7 @@
                 <template #label>
                     <span class="text-700">Elements</span>
                 </template>
-                <el-input autocomplete="off" type="textarea" v-model="methodData.data"
+                <el-input autocomplete="off" v-model="methodData.data"
                     placeholder="Multiple elements should be separated by commas in English." />
             </el-form-item>
 
@@ -31,7 +31,7 @@
                         <el-table-column type="index" label="serial" width="70" align="center" />
                         <el-table-column prop="value" label="Element" min-width="120" align="center">
                             <template #default="scope">
-                                <el-input autocomplete="off" v-model="scope.row.value" type="textarea"
+                                <el-input autocomplete="off" v-model="scope.row.value"
                                     placeholder="Please enter a Element." />
                             </template>
                         </el-table-column>

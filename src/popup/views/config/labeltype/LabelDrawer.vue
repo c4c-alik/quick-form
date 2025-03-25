@@ -9,7 +9,7 @@
           <template #label>
             <span class="text-700">Description</span>
           </template>
-          <el-input autocomplete="off" type="textarea" v-model="typeData.desc" placeholder="Please input" />
+          <el-input autocomplete="off" v-model="typeData.desc" placeholder="Please input" />
         </el-form-item>
         <el-form-item label="Type" label-width="120">
           <template #label>

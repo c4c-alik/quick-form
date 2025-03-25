@@ -1,5 +1,5 @@
 <template>
-  <el-drawer v-model="dialogVisible" direction="rtl">
+  <el-drawer v-model="dialogVisible">
     <template #header>
       <h4>{{ formTitle }}</h4>
     </template>
@@ -9,23 +9,23 @@
           <template #label>
             <span class="text-700">Name</span>
           </template>
-          <el-input autocomplete="off" v-model="strategyData.name" placeholder="Please input a strategy name"/>
+          <el-input autocomplete="off" v-model="strategyData.name" placeholder="Please input a strategy name" />
         </el-form-item>
         <el-form-item label-width="120">
           <template #label>
             <span class="text-700">Description</span>
           </template>
-          <el-input autocomplete="off" type="textarea" v-model="strategyData.desc" placeholder="Please input"/>
+          <textarea v-model="strategyData.desc" class="desc_input" autocomplete="off" placeholder="Please input"></textarea>
         </el-form-item>
         <el-form-item label="Config" label-width="120">
           <template #label>
             <span class="text-700">Config</span>
           </template>
           <template #default>
-            <el-table :data="strategyData.config" min-height="300">
-              <el-table-column prop="label" label="Label" min-width="120" max-width="300"/>
-              <el-table-column prop="type" label="Type" width="120"/>
-              <el-table-column prop="method" label="Method" width="120"/>
+            <el-table :data="strategyData.config" min-height="300" width="520">
+              <el-table-column prop="label" label="Label" width="160" />
+              <el-table-column prop="type" label="Type" width="120" />
+              <el-table-column prop="method" label="Method" width="120" />
               <el-table-column fixed="right" label="Operations" width="120">
                 <template #default="scope">
                   <el-button link type="primary" size="small" @click.prevent="updateRow(scope.$index)">
@@ -37,7 +37,7 @@
                 </template>
               </el-table-column>
             </el-table>
-            <el-button class="mt-4" style="width: 100%" @click="createConfig">
+            <el-button class="mt-4" style="width: 520px" @click="createConfig">
               Add Config
             </el-button>
           </template>
@@ -66,7 +66,7 @@ import {
   ElFormItem,
   ElInput
 } from "element-plus";
-import {reactive, ref} from "vue";
+import { reactive, ref } from "vue";
 import StrategyForm from './StrategyForm.vue'
 import { equals } from "@/utils/StrUtils";
 import { isEmpty } from "@/utils/CollUtils";
@@ -113,7 +113,7 @@ const strategyData = ref({
 // 策略操作 ------\/
 const rules = reactive({
   name: [
-    {required: true, message: 'Please input Strategy name', trigger: 'blur'},
+    { required: true, message: 'Please input Strategy name', trigger: 'blur' },
   ],
 })
 const emit = defineEmits(['createStrategy', 'updateStrategy'])
@@ -141,12 +141,12 @@ const submit = (formValidate) => {
 
 const cancel = () => {
   ElMessageBox.confirm(`Are you sure you want to close this?`)
-      .then(() => {
-        dialogVisible.value = false
-      })
-      .catch(() => {
-        // catch error
-      })
+    .then(() => {
+      dialogVisible.value = false
+    })
+    .catch(() => {
+      // catch error
+    })
 }
 // 策略操作 ------/\
 
@@ -177,7 +177,7 @@ const open = async (type, strategy, index) => {
   formType.value = type
   if (equals(type, 'create')) {
     formTitle.value = 'Add Strategy'
-    strategyData.value = {...initData}
+    strategyData.value = { ...initData }
     formIndex.value = index
   } else {
     formTitle.value = 'Update Strategy'
@@ -188,7 +188,7 @@ const open = async (type, strategy, index) => {
   dialogVisible.value = true
 }
 
-defineExpose({open})
+defineExpose({ open })
 </script>
 
 <style lang="scss" scoped>
