@@ -43,7 +43,9 @@ import { ref, reactive, onMounted } from 'vue'
 import { ElButton, ElInput, ElDialog, ElForm, ElFormItem, ElSelect, ElOption, ElNotification } from "element-plus";
 import { equals, isBlank } from '@/utils/StrUtils';
 import { Method } from "@/utils/Constants"
+import * as LabelStorage from '@/popup/storage/LabelStorage'
 import RandExp from "randexp";
+import {isNull} from "@/utils/ObjUtils";
 
 const formRef = ref()
 const formType = ref('create')
@@ -154,7 +156,14 @@ const testExpression = (expression) => {
 const labelList = ref([])
 const init = () => {
   activeLabel.value = null
-  labelList.value = JSON.parse(localStorage.getItem("labels")) || []
+  LabelStorage.getItem((labels) => {
+    console.log(labels)
+    if (isNull(labels)) {
+      labelList.value = []
+    } else {
+      labelList.value = labels
+    }
+  })
 }
 onMounted(() => {
   init()
