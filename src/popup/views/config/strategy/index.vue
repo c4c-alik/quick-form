@@ -11,20 +11,19 @@
 
       <el-card shadow="never">
         <el-table :data="tableData" header-align="center" align="center" stripe>
-          <el-table-column min-width="180" prop="name" label="Name" header-align="center" align="center"/>
+          <el-table-column min-width="180" prop="name" label="Name" header-align="center" align="center" />
           <el-table-column width="80" prop="enable" label="Enable" header-align="center" align="center">
             <template #default="scope">
-              <el-switch v-model="scope.row.enable" active-color="#13ce66" size="small"/>
+              <el-switch v-model="scope.row.enable" active-color="#13ce66" size="small" />
             </template>
           </el-table-column>
           <el-table-column width="120" label="Operations" header-align="center" align="center">
             <template #default="scope">
               <el-tooltip content="Edit" placement="top-end">
-                <el-button size="small" circle :icon="Edit" @click="openForm('update', scope.row, scope.$index)"/>
+                <el-button size="small" circle :icon="Edit" @click="openForm('update', scope.row, scope.$index)" />
               </el-tooltip>
               <el-tooltip effect="dark" content="Delete" placement="top-end">
-                <el-button size="small" circle type="danger" :icon="Delete"
-                           @click="handleDelete(scope.$index)"/>
+                <el-button size="small" circle type="danger" :icon="Delete" @click="handleDelete(scope.$index)" />
               </el-tooltip>
 
             </template>
@@ -35,7 +34,7 @@
 
     <div class="large-show">
       <el-card shadow="never" class="table-search">
-        <el-input style="width: 240px" placeholder="Please Input" :suffix-icon="Search"/>
+        <el-input style="width: 240px" placeholder="Please Input" :suffix-icon="Search" />
         <el-button color="#c2edce" @click="openForm('create')" :icon="CirclePlus">
           <span>
             Create
@@ -46,14 +45,14 @@
       <el-card shadow="never">
         <el-table :data="tableData" stripe>
           <el-table-column min-width="200" max-width="300" prop="name" label="Name" header-align="center"
-                           align="center"/>
+            align="center" />
           <el-table-column width="80" prop="enable" label="Enable" header-align="center" align="center">
             <template #default="scope">
-              <el-switch v-model="scope.row.enable" active-color="#13ce66" size="small"/>
+              <el-switch v-model="scope.row.enable" active-color="#13ce66" size="small" />
             </template>
           </el-table-column>
-          <el-table-column min-width="380" prop="desc" header-align="center" align="center" label="Description"/>
-          <el-table-column width="180" prop="createTime" header-align="center" align="center" label="CreateTime"/>
+          <el-table-column min-width="380" prop="desc" header-align="center" align="center" label="Description" />
+          <el-table-column width="180" prop="createTime" header-align="center" align="center" label="CreateTime" />
           <el-table-column width="220" label="Operations" header-align="center" align="center">
             <template #default="scope">
               <el-button :icon="Edit" size="small" round @click="openForm('update', scope.row, scope.$index)">
@@ -73,7 +72,7 @@
 </template>
 
 <script setup>
-import {equalsIgnoreCase} from '@/utils/StrUtils'
+import { equalsIgnoreCase } from '@/utils/StrUtils'
 import StrategyDrawer from "./StrategyDrawer.vue";
 import {
   Edit,
@@ -81,10 +80,10 @@ import {
   Search,
   CirclePlus
 } from '@element-plus/icons-vue'
-import {ElCard, ElTable, ElTableColumn, ElSwitch, ElButton, ElTooltip, ElInput} from 'element-plus'
-import {ref} from 'vue'
+import { ElCard, ElTable, ElTableColumn, ElSwitch, ElButton, ElTooltip, ElInput } from 'element-plus'
+import { ref, toRaw } from 'vue'
 import * as StrategyStorage from '@/popup/storage/StrategyStorage'
-import {isNull} from "@/utils/ObjUtils";
+import { isNull } from "@/utils/ObjUtils";
 
 const drawerRef = ref({})
 const tableData = ref([])
@@ -116,17 +115,17 @@ const createStrategy = (strategy) => {
   strategy['enable'] = true
   strategy['createTime'] = new Date().toLocaleString()
   tableData.value.push(strategy)
-  StrategyStorage.setItem(tableData.value)
+  StrategyStorage.setItem(toRaw(tableData.value))
 }
 
 const updateStrategy = (strategy, index) => {
   tableData.value[index] = strategy
-  StrategyStorage.setItem(tableData.value)
+  StrategyStorage.setItem(toRaw(tableData.value))
 }
 
 const handleDelete = (index) => {
   tableData.value.splice(index, 1)
-  StrategyStorage.setItem(tableData.value)
+  StrategyStorage.setItem(toRaw(tableData.value))
 }
 
 </script>

@@ -15,7 +15,8 @@
           <template #label>
             <span class="text-700">Description</span>
           </template>
-          <textarea v-model="strategyData.desc" class="desc_input" autocomplete="off" placeholder="Please input"></textarea>
+          <textarea v-model="strategyData.desc" class="desc_input" autocomplete="off"
+            placeholder="Please input"></textarea>
         </el-form-item>
         <el-form-item label="Config" label-width="120">
           <template #label>
