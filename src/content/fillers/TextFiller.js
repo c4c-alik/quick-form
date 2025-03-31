@@ -1,6 +1,7 @@
-import { isNull } from "@/utils/ObjUtils"
-import { getRandomNumber, getRandomString } from "@/utils/RandomUtils";
-import { equals, isBlank } from "@/utils/StrUtils"
+import {isNull} from "@/utils/ObjUtils"
+import {getRandomNumber, getRandomString} from "@/utils/RandomUtils";
+import {equals, isBlank} from "@/utils/StrUtils"
+import {getItem} from "@/popup/storage/StrategyStorage";
 import RegexObj from '@/utils/Regex'
 import RandExp from "randexp";
 
@@ -12,50 +13,23 @@ import RandExp from "randexp";
  * @date 2025年2月5日14:45:13
  */
 function fillText(element, label) {
-    // 填充
-    doFill(element, label)
+    getItem((strategyArr) => {
+        // 填充
+        doFill(element, label, strategyArr)
 
-    // 创建input事件，触发更新
-    element.dispatchEvent(new Event("input", { bubbles: true }));
+        // 创建input事件，触发更新
+        element.dispatchEvent(new Event("input", {bubbles: true}));
+    })
 }
 
-function doFill(element, label) {
+function doFill(element, label, strategyArr) {
     // 如果是下拉框，则不处理
     const haspopup = element.getAttribute('aria-haspopup');
     if (haspopup && equals(haspopup, 'listbox')) {
         return;
     }
 
-    const strategyArr = [
-        {
-            "人": {
-                type: "name",
-                method: "merge",
-                element: [
-                    ["刘", "王", "郭", "谢", "侯"],
-                    ["佳", "姗", "超", "幸", "雅", "源"],
-                    ["玲", "姗", "姗", "凡", "佳"],
-                ]
-            },
-            "邮箱": {
-                type: "email",
-                method: "merge",
-                element: [
-                    ["173", "181", "196", "191", "139"],
-                    ["56472896", '26547896', '13448272'],
-                ]
-            },
-            "备注": {
-                type: "other",
-                method: "regex",
-                expression: '[a-z]{6}'
-            },
-            "联系方式": {
-                type: "phone",
-                method: "default",
-            },
-        }
-    ]
+    console.log(label, strategyArr)
 
     // 1.先根据label中的内容匹配填充策略，如果匹配成功就直接返回
     if (!isNull(label) && !isBlank(label.innerText)) {
@@ -63,40 +37,49 @@ function doFill(element, label) {
 
         for (let strategy of strategyArr) {
 
+            if (!strategy.enable) {
+                continue
+            }
+
             // 匹配策略
-            for (let labelName in strategy) {
-                if (!labelContent.includes(labelName)) {
+            for (let rule of strategy.config) {
+                console.log(strategy.config, rule)
+                console.log(labelContent, rule.label)
+                if (!labelContent.includes(rule.label)) {
                     continue;
                 }
 
                 try {
                     // 组合生成
                     let value = ''
-                    if (strategy[labelName].method === 'merge') {
-                        const eleArr = strategy[labelName].data
+                    if (rule.method === 'Merge') {
+                        const eleArr = rule.data.split(',')
                         for (let i = 0; i < eleArr.length; i++) {
-                            value += eleArr[i][getRandomNumber(eleArr[i].length)]
+                            if (isBlank(eleArr[i])) {
+                                continue
+                            }
+                            value += eleArr[i].split(',')[getRandomNumber(eleArr[i].length)]
                         }
                         element.value = value
                         return
                     }
 
                     // 从可选范围中随机选取
-                    else if (strategy[labelName].method === 'random') {
-                        const eleArr = strategy[labelName].data
+                    else if (rule.method === 'Random') {
+                        const eleArr = rule.data.split(',')
                         element.value = eleArr[getRandomNumber(eleArr.length)]
                         return
                     }
 
                     // 通过正则生成
-                    else if (strategy[labelName].method === 'regex') {
-                        element.value = new RandExp(strategy[labelName].data).gen()
+                    else if (rule.method === 'Custom') {
+                        element.value = new RandExp(rule.data).gen()
                         return
                     }
 
                     // 通过正则生成
-                    else if (strategy[labelName].method === 'default') {
-                        const regexType = RegexObj[strategy[labelName].type]
+                    else {
+                        const regexType = RegexObj[rule.type.toLowerCase()]
                         if (regexType) {
                             element.value = new RandExp(regexType).gen()
                             return

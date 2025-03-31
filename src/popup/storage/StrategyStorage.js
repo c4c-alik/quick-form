@@ -14,25 +14,26 @@ export const setItem = (value) => {
         cache = value
     } else {
         return new Promise((resolve, reject) => {
-
             chrome.storage.local.set({[key]: value}, () => {
                 if (chrome.runtime.lastError) {
                     reject(chrome.runtime.lastError);
                 } else {
                     cache = value
-                    // 策略更新
-                    chrome.tabs.query({active: true}, (tabs) => {
-                        chrome.tabs.sendMessage(tabs[0].id, {
-                            action: "greet",
-                            data: value
-                        }, (response) => {
-                            if (chrome.runtime.lastError) {
-                                console.error("[quick-form] message send error:", chrome.runtime.lastError);
-                                return;
-                            }
-                            console.log("[quick-form] recived message from content script:", response);
-                        });
-                    });
+
+                    // 向content.js 发送消息
+                    // chrome.tabs.query({active: true}, (tabs) => {
+                    //     console.log(tabs[0])
+                    //     chrome.tabs.sendMessage(tabs[0].id, {
+                    //         action: "greet",
+                    //         data: cache
+                    //     }, (response) => {
+                    //         if (chrome.runtime.lastError) {
+                    //             console.error("[quick-form] message send error:", chrome.runtime.lastError);
+                    //             return;
+                    //         }
+                    //         console.log("[quick-form] recived message from content script:", response);
+                    //     });
+                    // });
                     resolve();
                 }
             });

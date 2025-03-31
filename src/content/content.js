@@ -52,10 +52,11 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         }
     }
 
-    if (request.action === "greet") {
-        console.log("收到消息", request.data);
-        sendResponse({ status: "success" }); // 可选响应
-    }
+    // if (request.action === "greet") {
+    //     console.log("收到消息", request.data);
+    //
+    //     sendResponse({ status: "success" }); // 可选响应
+    // }
 });
 
 /** 

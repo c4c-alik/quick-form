@@ -93,7 +93,7 @@ StrategyStorage.getItem((strategies) => {
   if (isNull(strategies)) {
     tableData.value = []
   } else {
-    tableData.value = strategies
+    tableData.value = JSON.parse(JSON.stringify(strategies))
   }
 })
 
@@ -120,6 +120,7 @@ const createStrategy = (strategy) => {
 
 const updateStrategy = (strategy, index) => {
   tableData.value[index] = strategy
+  console.log(toRaw(tableData.value))
   StrategyStorage.setItem(toRaw(tableData.value))
 }
 

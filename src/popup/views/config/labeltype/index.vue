@@ -81,7 +81,7 @@ LabelStorage.getItem((labels) => {
   if (isNull(labels)) {
     tableData.value = []
   } else {
-    tableData.value = labels
+    tableData.value = JSON.parse(JSON.stringify(labels))
   }
 })
 
