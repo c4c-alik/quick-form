@@ -78,37 +78,10 @@ const formTitle = ref('Add Strategy')
 const formIndex = ref(0)
 const formRef = ref(null)
 const dialogVisible = ref(false)
-const initData = {
-  name: '',
-  desc: '',
-  config: []
-}
 const strategyData = ref({
   name: '',
   desc: '',
-  config: [
-    {
-      label: 'Name',
-      type: 'name',
-      method: 'merge',
-      element: [['刘', '郭', '谷'], ['源', '姗', '丽'], ['姗', '丹']],
-      expression: '',
-    },
-    {
-      label: 'Phone',
-      type: 'phone',
-      method: 'random',
-      element: ['17326089964', '18137384802'],
-      expression: '',
-    },
-    {
-      label: 'Password',
-      type: 'password',
-      method: 'regex',
-      element: [],
-      expression: '\\d{6}',
-    }
-  ]
+  config: []
 })
 
 // 策略操作 ------\/
@@ -178,7 +151,11 @@ const open = async (type, strategy, index) => {
   formType.value = type
   if (equals(type, 'create')) {
     formTitle.value = 'Add Strategy'
-    strategyData.value = { ...initData }
+    strategyData.value = {
+      name: '',
+      desc: '',
+      config: []
+    }
     formIndex.value = index
   } else {
     formTitle.value = 'Update Strategy'

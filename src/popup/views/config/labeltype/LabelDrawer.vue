@@ -155,10 +155,17 @@ const updateMethod = (config, index) => {
 // 配置操作 ------/\
 
 const open = async (type, strategy, index) => {
+  console.log(type, strategy, index)
+  console.log(typeData.value)
   formType.value = type
   if (equals(type, 'create')) {
     formTitle.value = 'Add Label Type'
     formIndex.value = index
+    typeData.value = {
+      type: '',
+      desc: '',
+      config: []
+    }
   } else {
     formTitle.value = 'Update Label Type'
     isEmpty(strategy.config) && (strategy.config = [])
