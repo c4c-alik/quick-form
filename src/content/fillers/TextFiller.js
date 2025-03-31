@@ -29,8 +29,6 @@ function doFill(element, label, strategyArr) {
         return;
     }
 
-    console.log(label, strategyArr)
-
     // 1.先根据label中的内容匹配填充策略，如果匹配成功就直接返回
     if (!isNull(label) && !isBlank(label.innerText)) {
         const labelContent = label.innerText
@@ -43,8 +41,6 @@ function doFill(element, label, strategyArr) {
 
             // 匹配策略
             for (let rule of strategy.config) {
-                console.log(strategy.config, rule)
-                console.log(labelContent, rule.label)
                 if (!labelContent.includes(rule.label)) {
                     continue;
                 }

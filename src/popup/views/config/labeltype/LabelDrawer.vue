@@ -76,12 +76,11 @@ const formType = ref('create')
 const formTitle = ref('Add Label Type')
 const formIndex = ref(0)
 const dialogVisible = ref(false)
-const initData = {
+const typeData = ref({
   type: '',
   desc: '',
   config: []
-}
-const typeData = ref(initData)
+})
 
 // 策略操作 ------\/
 const rules = reactive({
@@ -159,7 +158,6 @@ const open = async (type, strategy, index) => {
   formType.value = type
   if (equals(type, 'create')) {
     formTitle.value = 'Add Label Type'
-    typeData.value = { ...initData }
     formIndex.value = index
   } else {
     formTitle.value = 'Update Label Type'
