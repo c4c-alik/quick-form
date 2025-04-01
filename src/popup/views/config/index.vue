@@ -7,8 +7,8 @@
           <fold v-else />
         </el-icon>
         <template #title>
-          <span v-if="isCollapse">Expand Menu</span>
-          <span v-else>Fold Menu</span>
+          <span v-if="isCollapse">{{ i18n('Expand') + ' ' + i18n('Menu')}}</span>
+          <span v-else>{{ i18n('Fold') + ' ' + i18n('Menu')}}</span>
         </template>
       </el-menu-item>
       <router-link to="/config/strategy">
@@ -16,7 +16,7 @@
           <el-icon color="#388087">
             <edit-pen />
           </el-icon>
-          <template #title>Strategy</template>
+          <template #title>{{ i18n('Strategy') }}</template>
         </el-menu-item>
       </router-link>
       <router-link to="/config/labeltype">
@@ -24,7 +24,7 @@
           <el-icon color="#388087">
             <price-tag />
           </el-icon>
-          <template #title>Label Type</template>
+          <template #title>{{ i18n('Label') + ' ' + i18n('Type')}}</template>
         </el-menu-item>
       </router-link>
     </el-menu>
@@ -44,6 +44,7 @@ import {
   PriceTag
 } from '@element-plus/icons-vue'
 import { ElMenu, ElMenuItem, ElIcon } from 'element-plus'
+import { i18n } from '@/i18n/index.js'
 
 const isCollapse = ref(true)
 const contentRef = ref({})
