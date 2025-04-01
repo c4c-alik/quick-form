@@ -2,7 +2,7 @@
     <el-dialog v-model="dialogVisible" :title="formTitle" width="500">
         <el-form :model="methodData" label-suffix=":" :rules="rules" ref="formRef" labelPosition="top">
 
-            <el-form-item label="method" prop="method" :label-width="formLabelWidth">
+            <el-form-item :label="i18n('Method')" prop="method" :label-width="formLabelWidth">
                 <el-select autocomplete="off" v-model="methodData.method" placeholder="Please select a build method"
                     @change="handleChange">
                     <el-tooltip v-for="item in methodOptions" :key="item.value" :disabled="item.enable"
@@ -77,6 +77,7 @@ import { ElButton, ElInput, ElDialog, ElForm, ElFormItem, ElTable, ElTableColumn
 import { equals, isBlank } from '@/utils/StrUtils';
 import { Method } from "@/utils/Constants"
 import RandExp from "randexp";
+import { i18n } from '@/i18n/index.js'
 
 const formRef = ref()
 const formType = ref('create')

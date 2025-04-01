@@ -36,4 +36,6 @@ export default {
     Merge: 'Merge',
     Random: 'Random',
     Custom: 'Custom',
+    SeparatedByEnglishCommas: 'separated by English commas',
+    MultipleElementsAreSeparatedByEnglishCommas: 'Multiple elements are separated by English commas',
 }
