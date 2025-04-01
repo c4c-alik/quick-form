@@ -51,15 +51,15 @@
               <el-switch v-model="scope.row.enable" active-color="#13ce66" size="small"/>
             </template>
           </el-table-column>
-          <el-table-column min-width="380" prop="desc" header-align="center" align="center" label="Description"/>
-          <el-table-column width="180" prop="createTime" header-align="center" align="center" label="CreateTime"/>
-          <el-table-column width="220" label="Operations" header-align="center" align="center">
+          <el-table-column min-width="380" prop="desc" header-align="center" align="center" :label="i18n('Description')"/>
+          <el-table-column width="180" prop="createTime" header-align="center" align="center" :label="i18n('Create') + ' ' + i18n('Time')"/>
+          <el-table-column width="220" :label="i18n('Operations')" header-align="center" align="center">
             <template #default="scope">
               <el-button :icon="Edit" size="small" round @click="openForm('update', scope.row, scope.$index)">
-                Edit
+                {{ i18n('Edit') }}
               </el-button>
               <el-button :icon="Delete" size="small" round type="danger" @click="handleDelete(scope.$index)">
-                Delete
+                {{ i18n('Delete') }}
               </el-button>
             </template>
           </el-table-column>
