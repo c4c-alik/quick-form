@@ -2,15 +2,18 @@
   <el-dialog v-model="dialogVisible" :title="formTitle" width="500">
     <el-form :model="labelForm" label-suffix=":" :rules="rules" ref="formRef">
       <el-form-item :label="i18n('Label')" prop="label" :label-width="formLabelWidth">
-        <el-input autocomplete="off" v-model="labelForm.label"/>
+        <el-input autocomplete="off" v-model="labelForm.label"
+                  :placeholder="i18n('PleaseEnter') + i18n('A') + i18n('Label')"/>
       </el-form-item>
       <el-form-item :label="i18n('Type')" prop="type" :label-width="formLabelWidth">
-        <el-select :placeholder="i18n('PleaseSelect') + i18n('A') + i18n('Type')" :no-data-text="i18n('NoData')" v-model="labelForm.type" @change="choiceLabelType">
+        <el-select :placeholder="i18n('PleaseSelectA') + i18n('Type')" :no-data-text="i18n('NoData')"
+                   v-model="labelForm.type" @change="choiceLabelType">
           <el-option v-for="item in labelList" :key="item.type" :label="item.type" :value="item.type"/>
         </el-select>
       </el-form-item>
       <el-form-item :label="i18n('Method')" prop="method" :label-width="formLabelWidth">
-        <el-select :placeholder="i18n('PleaseSelect') + i18n('A') + i18n('Method')" :no-data-text="i18n('NoData')" v-model="labelForm.method" @change="choiceMethod">
+        <el-select :placeholder="i18n('PleaseSelectA') + i18n('Method')" :no-data-text="i18n('NoData')"
+                   v-model="labelForm.method" @change="choiceMethod">
           <el-option :label="i18n('Merge')" value="Merge"/>
           <el-option :label="i18n('Random')" value="Random"/>
           <el-option :label="i18n('Custom')" value="Custom"/>
@@ -20,12 +23,13 @@
                     :label-width="formLabelWidth">
         <div style="display: flex; gap:20px">
           <el-input autocomplete="off" v-model="labelForm.data"
-                    :placeholder="i18n('PleaseEnter') + i18n('An') + i18n('Expression')"
+                    :placeholder="i18n('PleaseEnterAn') + i18n('Expression')"
                     style="width: 250px"/>
           <el-button type="success" plain @click="testExpression(labelForm.data)">Test</el-button>
         </div>
       </el-form-item>
-      <el-form-item v-else-if="!isBlank(labelForm.method)" :label="i18n('Element')" prop="data" :label-width="formLabelWidth">
+      <el-form-item v-else-if="!isBlank(labelForm.method)" :label="i18n('Element')" prop="data"
+                    :label-width="formLabelWidth">
         <el-input autocomplete="off" v-model="labelForm.data"/>
       </el-form-item>
     </el-form>
@@ -92,26 +96,26 @@ const checkExpression = (rule, value, callback) => {
   }
 
   if (isBlank(value)) {
-    return callback(new Error('Please input the expression'))
+    return callback(new Error(i18n('PleaseEnterAn') + i18n('Expression')))
   } else {
     callback()
   }
 }
 const rules = reactive({
   label: [
-    {required: true, message: 'Please input Label name', trigger: 'blur'},
+    {required: true, message: i18n('PleaseEnterA') + i18n('LabelName'), trigger: 'blur'},
   ],
   type: [
     {
       required: true,
-      message: 'Please select Type',
+      message: i18n('PleaseSelectA') + i18n('Type'),
       trigger: 'blur',
     },
   ],
   method: [
     {
       required: true,
-      message: 'Please select fill method',
+      message: i18n('PleaseSelectA') + i18n('Method'),
       trigger: 'blur',
     },
   ],
@@ -139,7 +143,7 @@ const save = (formValidate) => {
 const testExpression = (expression) => {
   if (isBlank(expression)) {
     ElNotification.warning({
-      title: 'Please input the expression',
+      title: i18n('PleaseEnterAn') + i18n('Expression'),
     })
     return
   }

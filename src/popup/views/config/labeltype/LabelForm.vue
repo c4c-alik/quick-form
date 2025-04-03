@@ -3,7 +3,7 @@
         <el-form :model="methodData" label-suffix=":" :rules="rules" ref="formRef" labelPosition="top">
 
             <el-form-item :label="i18n('Method')" prop="method" :label-width="formLabelWidth">
-                <el-select autocomplete="off" :no-data-text="i18n('NoData')" v-model="methodData.method" placeholder="Please select a build method"
+                <el-select autocomplete="off" :no-data-text="i18n('NoData')" v-model="methodData.method" :placeholder="i18n('PleaseSelectA') + i18n('Method')"
                     @change="handleChange">
                     <el-tooltip v-for="item in methodOptions" :key="item.value" :disabled="item.enable"
                         :content="item.value + ' exists'" placement="right-start" effect="light">
@@ -27,8 +27,8 @@
                     <span class="text-700">{{ i18n('Elements') }}</span>
                 </template>
                 <template #default>
-                    <el-table :data="methodData.data" min-height="300">
-                        <el-table-column type="index" label="serial" width="70" align="center" />
+                    <el-table :data="methodData.data" :empty-text="i18n('NoData')" min-height="300">
+                        <el-table-column type="index" :label="i18n('Serial')" width="70" align="center" />
                         <el-table-column prop="value" :label="i18n('Element')" min-width="120" align="center">
                             <template #default="scope">
                                 <el-input autocomplete="off" v-model="scope.row.value"
@@ -63,9 +63,9 @@
         </el-form>
         <template #footer>
             <div class="dialog-footer">
-                <el-button @click="dialogVisible = false">Cancel</el-button>
+                <el-button @click="dialogVisible = false">{{ i18n('Cancel') }}</el-button>
                 <el-button type="primary" @click="save(formRef)">
-                    Confirm
+                    {{ i18n('Confirm') }}
                 </el-button>
             </div>
         </template>
@@ -81,7 +81,7 @@ import { i18n } from '@/i18n/index.js'
 
 const formRef = ref()
 const formType = ref('create')
-const formTitle = ref('Add Config')
+const formTitle = ref(i18n('Add') + i18n('EnBlank') + i18n('Config'))
 const formIndex = ref(0)
 const dialogVisible = ref(false)
 const formLabelWidth = '120px'
@@ -112,7 +112,7 @@ const checkExpression = (rule, value, callback) => {
     }
 
     if (isBlank(value)) {
-        return callback(new Error('Please input the expression'))
+        return callback(new Error(i18n('PleaseEnterAn') + i18n('Expression')))
     } else {
         callback()
     }
@@ -121,7 +121,7 @@ const rules = reactive({
     method: [
         {
             required: true,
-            message: 'Please select fill method',
+            message: i18n('PleaseSelectA') + i18n('Method'),
             trigger: 'blur',
         },
     ],
@@ -164,7 +164,7 @@ const delElement = (index) => {
 const testExpression = (expression) => {
     if (isBlank(expression)) {
         ElNotification.warning({
-            title: 'Please input the expression',
+            title: i18n('PleaseEnterAn') + i18n('Expression'),
         })
         return
     }
@@ -187,11 +187,11 @@ const open = async (_type, _existMethods, _config, _index) => {
     })
 
     if (equals(formType.value, 'create')) {
-        formTitle.value = 'Add Config'
+        formTitle.value = i18n('Add') + i18n('EnBlank') + i18n('Config')
         methodData.value = { ...initData }
         formIndex.value = 0
     } else {
-        formTitle.value = 'Update Config'
+        formTitle.value = i18n('Update') + i18n('EnBlank') + i18n('Config')
         methodData.value = { ..._config }
         formIndex.value = _index
     }

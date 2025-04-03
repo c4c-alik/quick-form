@@ -15,7 +15,7 @@
           <template #label>
             <span class="text-700">{{ i18n('Type') }}</span>
           </template>
-          <el-input autocomplete="off" v-model="typeData.type" :placeholder="i18n('PleaseEnterAStrategyName')"/>
+          <el-input autocomplete="off" v-model="typeData.type" :placeholder="i18n('PleaseEnterAn') + i18n('StrategyName')"/>
         </el-form-item>
         <el-form-item :label="i18n('Method')" label-width="120">
           <template #label>
@@ -37,7 +37,7 @@
               </el-table-column>
             </el-table>
             <el-button class="mt-4" style="width: 100%" @click="createConfig">
-              {{ i18n('Add') + i18n('EnBlank') + i18n('Config') }}
+              {{ i18n('Add') + i18n('EnBlank') + i18n('Method') }}
             </el-button>
           </template>
         </el-form-item>
@@ -45,8 +45,8 @@
     </template>
     <template #footer>
       <div style="flex: auto">
-        <el-button @click="cancel">cancel</el-button>
-        <el-button type="primary" @click="submit(labelFormRef)">confirm</el-button>
+        <el-button @click="cancel">{{ i18n('Cancel') }}</el-button>
+        <el-button type="primary" @click="submit(labelFormRef)">{{ i18n('Confirm') }}</el-button>
       </div>
     </template>
   </el-drawer>
@@ -74,7 +74,7 @@ import {i18n} from "@/i18n";
 const formRef = ref()
 const labelFormRef = ref()
 const formType = ref('create')
-const formTitle = ref('Add Label Type')
+const formTitle = ref(i18n('Add') + i18n('EnBlank') + i18n('LabelType'))
 const formIndex = ref(0)
 const dialogVisible = ref(false)
 const typeData = ref({
@@ -86,7 +86,7 @@ const typeData = ref({
 // 策略操作 ------\/
 const rules = reactive({
   name: [
-    {required: true, message: 'Please input Strategy name', trigger: 'blur'},
+    {required: true, message: i18n('PleaseEnterA') + i18n('LabelName'), trigger: 'blur'},
   ],
 })
 const emit = defineEmits(['createType', 'updateType'])
@@ -101,7 +101,7 @@ const submit = (formValidate) => {
 
       dialogVisible.value = false
       ElMessage({
-        message: 'Create Success',
+        message: (equals(formType.value, 'create') ? i18n('Create') : i18n('Update')) + i18n('EnBlank') + i18n('Success'),
         type: 'success',
         duration: '1500',
         offset: 80,
@@ -160,7 +160,7 @@ const open = async (type, strategy, index) => {
   console.log(typeData.value)
   formType.value = type
   if (equals(type, 'create')) {
-    formTitle.value = 'Add Label Type'
+    formTitle.value = i18n('Add') + i18n('EnBlank') + i18n('LabelType')
     formIndex.value = index
     typeData.value = {
       type: '',
@@ -168,7 +168,7 @@ const open = async (type, strategy, index) => {
       config: []
     }
   } else {
-    formTitle.value = 'Update Label Type'
+    formTitle.value = i18n('Update') + i18n('EnBlank') + i18n('LabelType')
     isEmpty(strategy.config) && (strategy.config = [])
     typeData.value = {...strategy, config: [...strategy.config]}
     formIndex.value = index
