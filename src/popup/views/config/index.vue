@@ -16,7 +16,7 @@
           <el-icon color="#388087">
             <edit-pen />
           </el-icon>
-          <template #title>{{ i18n('Strategy') }}</template>
+          <template #title>{{ i18n('Fill') + i18n('EnBlank') + i18n('Strategy') }}</template>
         </el-menu-item>
       </router-link>
       <router-link to="/config/labeltype">
