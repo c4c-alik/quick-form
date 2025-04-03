@@ -7,8 +7,8 @@
           <fold v-else />
         </el-icon>
         <template #title>
-          <span v-if="isCollapse">{{ i18n('Expand') + ' ' + i18n('Menu')}}</span>
-          <span v-else>{{ i18n('Fold') + ' ' + i18n('Menu')}}</span>
+          <span v-if="isCollapse">{{ i18n('Expand') + i18n('EnBlank') + i18n('Menu')}}</span>
+          <span v-else>{{ i18n('Fold') + i18n('EnBlank') + i18n('Menu')}}</span>
         </template>
       </el-menu-item>
       <router-link to="/config/strategy">
@@ -24,7 +24,7 @@
           <el-icon color="#388087">
             <price-tag />
           </el-icon>
-          <template #title>{{ i18n('Label') + ' ' + i18n('Type')}}</template>
+          <template #title>{{ i18n('Label') + i18n('EnBlank') + i18n('Type')}}</template>
         </el-menu-item>
       </router-link>
     </el-menu>

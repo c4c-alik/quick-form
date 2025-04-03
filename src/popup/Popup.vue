@@ -21,7 +21,7 @@
                   d="M512 674.133333c-89.6 0-162.133333-72.533333-162.133333-162.133333 0-89.6 72.533333-162.133333 162.133333-162.133333 89.6 0 162.133333 72.533333 162.133333 162.133333 0 89.6-72.533333 162.133333-162.133333 162.133333z m0-256c-51.2 0-93.866667 42.666667-93.866667 93.866667 0 51.2 42.666667 93.866667 93.866667 93.866667 51.2 0 93.866667-42.666667 93.866667-93.866667 0-51.2-42.666667-93.866667-93.866667-93.866667z"
                   fill="#388087" p-id="4247"></path>
             </svg>
-            Config
+            {{ i18n('Config') }}
           </router-link>
           <router-link class="link" to="/about" @click="chooseMenu">
             <svg t="1741071593354" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"
@@ -35,7 +35,7 @@
                   fill="#388087" p-id="3510" data-darkreader-inline-fill=""
                   style="--darkreader-inline-fill: var(--darkreader-background-388087, #677074);"></path>
             </svg>
-            About
+            {{ i18n('About') }}
           </router-link>
           <a class="link" @click="subscribe">
             <svg t="1741071857571" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"
@@ -45,7 +45,7 @@
                   p-id="6189" fill="#388087" data-darkreader-inline-fill=""
                   style="--darkreader-inline-fill: var(--darkreader-background-388087, #677074);"></path>
             </svg>
-            Login
+            {{ i18n('Login') }}
           </a>
         </div>
 
@@ -74,6 +74,7 @@
 
 <script setup>
 import {ref} from 'vue'
+import { i18n } from '@/i18n/index.js'
 
 const navMenuRef = ref(null)
 const expand = ref(false)

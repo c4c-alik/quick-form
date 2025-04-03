@@ -10,14 +10,14 @@
       </el-card>
 
       <el-card shadow="never">
-        <el-table :data="tableData" header-align="center" align="center" stripe>
+        <el-table :data="tableData" :empty-text="i18n('NoData')" header-align="center" align="center" stripe>
           <el-table-column min-width="180" prop="name" :label="i18n('Name')" header-align="center" align="center" />
           <el-table-column width="80" prop="enable" :label="i18n('Enable')" header-align="center" align="center">
             <template #default="scope">
               <el-switch v-model="scope.row.enable" active-color="#13ce66" size="small" />
             </template>
           </el-table-column>
-          <el-table-column width="120" :label="i18n('Operations')" header-align="center" align="center">
+          <el-table-column width="120" :label="i18n('Operation')" header-align="center" align="center">
             <template #default="scope">
               <el-tooltip content="Edit" placement="top-end">
                 <el-button size="small" circle :icon="Edit" @click="openForm('update', scope.row, scope.$index)" />
@@ -37,13 +37,13 @@
         <el-input style="width: 240px" :placeholder="i18n('PleaseEnter')" :suffix-icon="Search" />
         <el-button color="#c2edce" @click="openForm('create')" :icon="CirclePlus">
           <span>
-            i18n('Create')
+            {{ i18n('Create') }}
           </span>
         </el-button>
       </el-card>
 
       <el-card shadow="never">
-        <el-table :data="tableData" stripe>
+        <el-table :data="tableData" :empty-text="i18n('NoData')" stripe>
           <el-table-column min-width="200" max-width="300" prop="name" :label="i18n('Name')" header-align="center"
             align="center" />
           <el-table-column width="80" prop="enable" :label="i18n('Enable')" header-align="center" align="center">
@@ -54,8 +54,8 @@
           <el-table-column min-width="380" prop="desc" header-align="center" align="center"
             :label="i18n('Description')" />
           <el-table-column width="180" prop="createTime" header-align="center" align="center"
-            :label="i18n('Create') + ' ' + i18n('Time')" />
-          <el-table-column width="220" :label="i18n('Operations')" header-align="center" align="center">
+            :label="i18n('Create') + i18n('EnBlank') + i18n('Time')" />
+          <el-table-column width="220" :label="i18n('Operation')" header-align="center" align="center">
             <template #default="scope">
               <el-button :icon="Edit" size="small" round @click="openForm('update', scope.row, scope.$index)">
                 {{ i18n('Edit') }}
@@ -92,7 +92,6 @@ const drawerRef = ref({})
 const tableData = ref([])
 
 StrategyStorage.getItem((strategies) => {
-  console.log(strategies)
   if (isNull(strategies)) {
     tableData.value = []
   } else {
@@ -123,7 +122,6 @@ const createStrategy = (strategy) => {
 
 const updateStrategy = (strategy, index) => {
   tableData.value[index] = strategy
-  console.log(toRaw(tableData.value))
   StrategyStorage.setItem(toRaw(tableData.value))
 }
 

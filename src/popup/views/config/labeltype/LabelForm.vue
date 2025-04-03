@@ -3,59 +3,59 @@
         <el-form :model="methodData" label-suffix=":" :rules="rules" ref="formRef" labelPosition="top">
 
             <el-form-item :label="i18n('Method')" prop="method" :label-width="formLabelWidth">
-                <el-select autocomplete="off" v-model="methodData.method" placeholder="Please select a build method"
+                <el-select autocomplete="off" :no-data-text="i18n('NoData')" v-model="methodData.method" placeholder="Please select a build method"
                     @change="handleChange">
                     <el-tooltip v-for="item in methodOptions" :key="item.value" :disabled="item.enable"
                         :content="item.value + ' exists'" placement="right-start" effect="light">
-                        <el-option :key="item.value" :label="item.value" :value="item.value" :disabled="!item.enable" />
+                        <el-option :key="item.value" :label="i18n(item.value)" :value="item.value" :disabled="!item.enable" />
                     </el-tooltip>
                 </el-select>
             </el-form-item>
 
             <!-- 随机生成 -->
-            <el-form-item v-if="methodData.method === Method.Random" label="Elements" label-width="120">
+            <el-form-item v-if="methodData.method === Method.Random" :label="i18n('Elements')" label-width="120">
                 <template #label>
-                    <span class="text-700">Elements</span>
+                    <span class="text-700">{{ i18n('Elements') }}</span>
                 </template>
                 <el-input autocomplete="off" v-model="methodData.data"
-                    placeholder="Multiple elements should be separated by commas in English." />
+                    :placeholder="i18n('MultipleElementsAreSeparatedByEnglishCommas')" />
             </el-form-item>
 
             <!-- 合并生成 -->
-            <el-form-item v-else-if="methodData.method === Method.Merge" label="Elements" label-width="120">
+            <el-form-item v-else-if="methodData.method === Method.Merge" :label="i18n('Elements')" label-width="120">
                 <template #label>
-                    <span class="text-700">Elements</span>
+                    <span class="text-700">{{ i18n('Elements') }}</span>
                 </template>
                 <template #default>
                     <el-table :data="methodData.data" min-height="300">
                         <el-table-column type="index" label="serial" width="70" align="center" />
-                        <el-table-column prop="value" label="Element" min-width="120" align="center">
+                        <el-table-column prop="value" :label="i18n('Element')" min-width="120" align="center">
                             <template #default="scope">
                                 <el-input autocomplete="off" v-model="scope.row.value"
-                                    placeholder="Please enter a Element." />
+                                          :placeholder="i18n('PleaseEnter') + i18n('An') + i18n('Element')" />
                             </template>
                         </el-table-column>
-                        <el-table-column fixed="right" label="Operations" width="120" align="center">
+                        <el-table-column fixed="right" :label="i18n('Operation')" width="120" align="center">
                             <template #default="scope">
                                 <el-button text bg type="danger" size="small" @click.prevent="delElement(scope.$index)">
-                                    Remove
+                                    {{ i18n('Delete') }}
                                 </el-button>
                             </template>
                         </el-table-column>
                     </el-table>
                     <el-button class="mt-4" style="width: 100%" @click="addElement">
-                        Add Config
+                      {{ i18n('Add') + i18n('EnBlank') + i18n('Config') }}
                     </el-button>
                 </template>
             </el-form-item>
 
             <!-- 自定义生成 -->
-            <el-form-item v-else-if="methodData.method === Method.Custom" label="Expression" label-width="120">
+            <el-form-item v-else-if="methodData.method === Method.Custom" :label="i18n('Expression')" label-width="120">
                 <template #label>
-                    <span class="text-700">Expression</span>
+                    <span class="text-700">{{ i18n('Expression') }}</span>
                 </template>
                 <div style="display: flex; gap:20px">
-                    <el-input autocomplete="off" v-model="methodData.data" placeholder="Please enter an expression."
+                    <el-input autocomplete="off" v-model="methodData.data" :placeholder="i18n('PleaseEnter') + i18n('An') + i18n('Expression')"
                         style="width: 380px" />
                     <el-button type="success" plain @click="testExpression(methodData.data)">Test</el-button>
                 </div>

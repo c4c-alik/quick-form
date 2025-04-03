@@ -7,39 +7,39 @@
       <el-form ref="strategyFormRef" :model="strategyData" width="500" labelPosition="top" :rules="rules">
         <el-form-item label-width="120">
           <template #label>
-            <span class="text-700">Name</span>
+            <span class="text-700">{{ i18n('Name') }}</span>
           </template>
-          <el-input autocomplete="off" v-model="strategyData.name" placeholder="Please input a strategy name" />
+          <el-input autocomplete="off" v-model="strategyData.name" :placeholder="i18n('PleaseEnterAStrategyName')" />
         </el-form-item>
         <el-form-item label-width="120">
           <template #label>
-            <span class="text-700">Description</span>
+            <span class="text-700">{{ i18n('Description') }}</span>
           </template>
           <textarea v-model="strategyData.desc" class="desc_input" autocomplete="off"
-            placeholder="Please input"></textarea>
+                    :placeholder="i18n('PleaseEnter') + i18n('Description')"></textarea>
         </el-form-item>
-        <el-form-item label="Config" label-width="120">
+        <el-form-item :label="i18n('Config')" label-width="120">
           <template #label>
-            <span class="text-700">Config</span>
+            <span class="text-700">{{ i18n('Config') }}</span>
           </template>
           <template #default>
-            <el-table :data="strategyData.config" min-height="300" width="520">
-              <el-table-column prop="label" label="Label" width="160" />
-              <el-table-column prop="type" label="Type" width="120" />
-              <el-table-column prop="method" label="Method" width="120" />
-              <el-table-column fixed="right" label="Operations" width="120">
+            <el-table :data="strategyData.config" :empty-text="i18n('NoData')" min-height="300" min-width="520">
+              <el-table-column prop="label" :label="i18n('Label')" min-width="160" />
+              <el-table-column prop="type" :label="i18n('Type')" width="120" />
+              <el-table-column prop="method" :label="i18n('Method')" width="120" />
+              <el-table-column fixed="right" :label="i18n('Operation')" width="120">
                 <template #default="scope">
                   <el-button link type="primary" size="small" @click.prevent="updateRow(scope.$index)">
-                    Edit
+                    {{ i18n('Edit') }}
                   </el-button>
                   <el-button link type="primary" size="small" @click.prevent="deleteRow(scope.$index)">
-                    Remove
+                    {{ i18n('Delete') }}
                   </el-button>
                 </template>
               </el-table-column>
             </el-table>
-            <el-button class="mt-4" style="width: 520px" @click="createConfig">
-              Add Config
+            <el-button class="mt-4" style="width: 100%" @click="createConfig">
+              {{ i18n('Add') + i18n('EnBlank') + i18n('Config') }}
             </el-button>
           </template>
         </el-form-item>
@@ -47,8 +47,8 @@
     </template>
     <template #footer>
       <div style="flex: auto">
-        <el-button @click="cancel">cancel</el-button>
-        <el-button type="primary" @click="submit(strategyFormRef)">confirm</el-button>
+        <el-button @click="cancel">{{ i18n('Cancel') }}</el-button>
+        <el-button type="primary" @click="submit(strategyFormRef)">{{ i18n('Confirm') }}</el-button>
       </div>
     </template>
   </el-drawer>
@@ -71,10 +71,11 @@ import { reactive, ref } from "vue";
 import StrategyForm from './StrategyForm.vue'
 import { equals } from "@/utils/StrUtils";
 import { isEmpty } from "@/utils/CollUtils";
+import {i18n} from "@/i18n";
 
 const strategyFormRef = ref()
 const formType = ref('create')
-const formTitle = ref('Add Strategy')
+const formTitle = ref(i18n('Add') + i18n('EnBlank') + i18n('Strategy'))
 const formIndex = ref(0)
 const formRef = ref(null)
 const dialogVisible = ref(false)
@@ -150,7 +151,7 @@ const editConfig = (config, index) => {
 const open = async (type, strategy, index) => {
   formType.value = type
   if (equals(type, 'create')) {
-    formTitle.value = 'Add Strategy'
+    formTitle.value = i18n('Add') + i18n('EnBlank') + i18n('Strategy')
     strategyData.value = {
       name: '',
       desc: '',
@@ -158,7 +159,7 @@ const open = async (type, strategy, index) => {
     }
     formIndex.value = index
   } else {
-    formTitle.value = 'Update Strategy'
+    formTitle.value = i18n('Update') + i18n('EnBlank') + i18n('Strategy')
     isEmpty(strategy.config) && (strategy.config = [])
     strategyData.value = { ...strategy, config: [...strategy.config] }
     formIndex.value = index

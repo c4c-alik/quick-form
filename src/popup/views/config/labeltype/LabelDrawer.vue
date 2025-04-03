@@ -5,27 +5,27 @@
     </template>
     <template #default>
       <el-form ref="labelFormRef" :model="typeData" width="500" labelPosition="top" :rules="rules">
-        <el-form-item label-width="120">
+        <el-form-item :label="i18n('Description')" label-width="120">
           <template #label>
-            <span class="text-700">Description</span>
+            <span class="text-700">{{ i18n('Description') }}</span>
           </template>
-          <el-input autocomplete="off" v-model="typeData.desc" placeholder="Please input" />
+          <el-input autocomplete="off" v-model="typeData.desc" :placeholder="i18n('PleaseEnter')"/>
         </el-form-item>
-        <el-form-item label="Type" label-width="120">
+        <el-form-item :label="i18n('Type')" label-width="120">
           <template #label>
-            <span class="text-700">Type</span>
+            <span class="text-700">{{ i18n('Type') }}</span>
           </template>
-          <el-input autocomplete="off" v-model="typeData.type" placeholder="Please input a strategy name" />
+          <el-input autocomplete="off" v-model="typeData.type" :placeholder="i18n('PleaseEnterAStrategyName')"/>
         </el-form-item>
-        <el-form-item label="Methods" label-width="120">
+        <el-form-item :label="i18n('Method')" label-width="120">
           <template #label>
-            <span class="text-700">Methods</span>
+            <span class="text-700">{{ i18n('Method') }}</span>
           </template>
           <template #default>
-            <el-table :data="typeData.config" min-height="300">
-              <el-table-column v-model="typeData.config.method" prop="method" label="Method" min-width="120"
-                align="center" />
-              <el-table-column fixed="right" label="Operations" width="150" align="center">
+            <el-table :data="typeData.config" :empty-text="i18n('NoData')" min-height="300">
+              <el-table-column v-model="typeData.config.method" prop="method" :label="i18n('Method')" min-width="120"
+                               align="center"/>
+              <el-table-column fixed="right" :label="i18n('Operation')" width="150" align="center">
                 <template #default="scope">
                   <el-button text bg type="primary" size="small" @click.prevent="updateRow(scope.$index)">
                     Edit
@@ -37,7 +37,7 @@
               </el-table-column>
             </el-table>
             <el-button class="mt-4" style="width: 100%" @click="createConfig">
-              Add Config
+              {{ i18n('Add') + i18n('EnBlank') + i18n('Config') }}
             </el-button>
           </template>
         </el-form-item>
@@ -65,10 +65,11 @@ import {
   ElTable,
   ElInput
 } from "element-plus";
-import { reactive, ref } from "vue";
-import { equals } from "@/utils/StrUtils";
-import { isEmpty } from "@/utils/CollUtils";
+import {reactive, ref} from "vue";
+import {equals} from "@/utils/StrUtils";
+import {isEmpty} from "@/utils/CollUtils";
 import LabelForm from './LabelForm.vue'
+import {i18n} from "@/i18n";
 
 const formRef = ref()
 const labelFormRef = ref()
@@ -85,7 +86,7 @@ const typeData = ref({
 // 策略操作 ------\/
 const rules = reactive({
   name: [
-    { required: true, message: 'Please input Strategy name', trigger: 'blur' },
+    {required: true, message: 'Please input Strategy name', trigger: 'blur'},
   ],
 })
 const emit = defineEmits(['createType', 'updateType'])
@@ -113,12 +114,12 @@ const submit = (formValidate) => {
 
 const cancel = () => {
   ElMessageBox.confirm(`Are you sure you want to close this?`)
-    .then(() => {
-      dialogVisible.value = false
-    })
-    .catch(() => {
-      // catch error
-    })
+      .then(() => {
+        dialogVisible.value = false
+      })
+      .catch(() => {
+        // catch error
+      })
 }
 // 策略操作 ------/\
 
@@ -169,13 +170,13 @@ const open = async (type, strategy, index) => {
   } else {
     formTitle.value = 'Update Label Type'
     isEmpty(strategy.config) && (strategy.config = [])
-    typeData.value = { ...strategy, config: [...strategy.config] }
+    typeData.value = {...strategy, config: [...strategy.config]}
     formIndex.value = index
   }
   dialogVisible.value = true
 }
 
-defineExpose({ open })
+defineExpose({open})
 </script>
 
 <style lang="scss" scoped>

@@ -1,9 +1,12 @@
 export default {
-    A: '个',
-    An: '个',
+    A: '一个',
+    An: '一个',
     Add: '添加',
+    EnBlank: '',
+    CnBlank: ' ',
     Delete: '删除',
     Edit: '编辑',
+    Update: '更新',
     Save: '保存',
     Create: '创建',
     Cancel: '取消',
@@ -36,4 +39,10 @@ export default {
     Merge: '合并',
     Random: '随机',
     Custom: '自定义',
+    Element: '元素',
+    Elements: '元素',
+    SeparatedByEnglishCommas: '英文逗号分隔',
+    MultipleElementsAreSeparatedByEnglishCommas: '多个元素之间用英文逗号分隔',
+    PleaseEnterAStrategyName: '请输入一个策略名',
+    Expression: '表达式'
 }

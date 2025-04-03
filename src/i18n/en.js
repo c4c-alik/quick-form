@@ -2,8 +2,11 @@ export default {
     A: 'a',
     An: 'an',
     Add: 'Add',
+    EnBlank: ' ',
+    CnBlank: '',
     Delete: 'Delete',
     Edit: 'Edit',
+    Update: 'Update',
     Save: 'Save',
     Create: 'Create',
     Cancel: 'Cancel',
@@ -36,6 +39,10 @@ export default {
     Merge: 'Merge',
     Random: 'Random',
     Custom: 'Custom',
+    Element: 'Element',
+    Elements: 'Elements',
     SeparatedByEnglishCommas: 'separated by English commas',
     MultipleElementsAreSeparatedByEnglishCommas: 'Multiple elements are separated by English commas',
+    PleaseEnterAStrategyName: 'Please enter a strategy name',
+    Expression: 'Expression'
 }
