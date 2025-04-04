@@ -11,6 +11,11 @@
       <div class="nav-bar">
 
         <div class="other-menu">
+          <div class="other-menu-item" @click="openOptionsPage">
+            <div class="item-label">
+              <img src="../assets/svg/expand.svg" :alt="expand" />
+            </div>
+          </div>
           <div class="other-menu-item" @click="showLanguage">
             <div class="item-label">
               <img :src="languageIcon" :alt="language" />
@@ -97,7 +102,9 @@ import { ref, computed } from 'vue'
 import { i18n, getLocal, setLocal } from '@/i18n/index.js'
 import { onMounted } from 'vue'
 import { isBlank } from '@/utils/StrUtils'
+import { useRouter } from 'vue-router'
 
+const router = useRouter()
 const navMenuRef = ref(null)
 const languageListRef = ref(null)
 const expand = ref(false)
@@ -160,6 +167,24 @@ const expandMenuToggle = () => {
   } else {
     navMenuRef.value.classList.add('show')
     expand.value = true;
+  }
+}
+
+const openOptionsPage = () => {
+
+  // 创建媒体查询检测器（完全对应 CSS 的 max-width: 560px）
+  const mediaQuery = window.matchMedia('(max-width: 560px)');
+
+  // 立即判断当前状态
+  if (mediaQuery.matches) {
+    if (process.env.VUE_APP_CHROME_DEV) {
+      router.push('/options.html')
+    } else {
+      // 获取 Options 页面的完整 URL
+      const optionsUrl = chrome.runtime.getURL('options.html');
+      // 在新标签页中打开
+      chrome.tabs.create({ url: optionsUrl });
+    }
   }
 }
 
@@ -245,7 +270,7 @@ onMounted(() => {
       .other-menu {
         margin-right: 6px;
         display: flex;
-        gap: 6px;
+        gap: 2px;
 
         .other-menu-item {
           cursor: pointer;
