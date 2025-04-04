@@ -19,3 +19,11 @@ export function equalsIgnoreCase(str1, str2) {
 
     return str1.toLowerCase() === str2.toLowerCase()
 }
+
+export function contains(str, subStr) {
+    if (isNull(str) || isNull(subStr)) {
+        return false
+    }
+
+    return str.includes(subStr)
+}

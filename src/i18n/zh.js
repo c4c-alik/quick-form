@@ -9,6 +9,8 @@ export default {
     Update: '更新',
     Save: '保存',
     Create: '创建',
+    Test: '测试',
+    TestResult: '测试结果',
     Cancel: '取消',
     Confirm: '确认',
     ConfirmDelete: '确认删除？',

@@ -16,7 +16,7 @@
             <span class="text-700">{{ i18n('Description') }}</span>
           </template>
           <textarea v-model="strategyData.desc" class="desc_input" autocomplete="off"
-                    :placeholder="i18n('PleaseEnter') + i18n('Description')"></textarea>
+                    :placeholder="i18n('PleaseEnterA') + i18n('Description')"></textarea>
         </el-form-item>
         <el-form-item :label="i18n('Label')" label-width="120">
           <template #label>

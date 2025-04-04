@@ -3,7 +3,7 @@
     <el-form :model="labelForm" label-suffix=":" :rules="rules" ref="formRef">
       <el-form-item :label="i18n('Label')" prop="label" :label-width="formLabelWidth">
         <el-input autocomplete="off" v-model="labelForm.label"
-                  :placeholder="i18n('PleaseEnter') + i18n('A') + i18n('Label')"/>
+                  :placeholder="i18n('PleaseEnterA') + i18n('Label')"/>
       </el-form-item>
       <el-form-item :label="i18n('Type')" prop="type" :label-width="formLabelWidth">
         <el-select :placeholder="i18n('PleaseSelectA') + i18n('Type')" :no-data-text="i18n('NoData')"
@@ -25,7 +25,7 @@
           <el-input autocomplete="off" v-model="labelForm.data"
                     :placeholder="i18n('PleaseEnterAn') + i18n('Expression')"
                     style="width: 250px"/>
-          <el-button type="success" plain @click="testExpression(labelForm.data)">Test</el-button>
+          <el-button type="success" plain @click="testExpression(labelForm.data)">{{ i18n('Test') }}</el-button>
         </div>
       </el-form-item>
       <el-form-item v-else-if="!isBlank(labelForm.method)" :label="i18n('Element')" prop="data"
@@ -154,7 +154,7 @@ const testExpression = (expression) => {
     samples = randExp.gen() + ' ' + samples
   }
   ElNotification.info({
-    title: 'Test Result',
+    title: i18n('TestResult'),
     message: samples,
   })
 }

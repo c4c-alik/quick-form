@@ -32,7 +32,7 @@
                         <el-table-column prop="value" :label="i18n('Element')" min-width="120" align="center">
                             <template #default="scope">
                                 <el-input autocomplete="off" v-model="scope.row.value"
-                                          :placeholder="i18n('PleaseEnter') + i18n('An') + i18n('Element')" />
+                                          :placeholder="i18n('PleaseEnterAn') + i18n('Element')" />
                             </template>
                         </el-table-column>
                         <el-table-column fixed="right" :label="i18n('Operation')" width="120" align="center">
@@ -55,9 +55,9 @@
                     <span class="text-700">{{ i18n('Expression') }}</span>
                 </template>
                 <div style="display: flex; gap:20px">
-                    <el-input autocomplete="off" v-model="methodData.data" :placeholder="i18n('PleaseEnter') + i18n('An') + i18n('Expression')"
+                    <el-input autocomplete="off" v-model="methodData.data" :placeholder="i18n('PleaseEnterAn') + i18n('Expression')"
                         style="width: 380px" />
-                    <el-button type="success" plain @click="testExpression(methodData.data)">Test</el-button>
+                    <el-button type="success" plain @click="testExpression(methodData.data)">{{ i18n('Test') }}</el-button>
                 </div>
             </el-form-item>
         </el-form>
@@ -175,7 +175,7 @@ const testExpression = (expression) => {
         samples = randExp.gen() + ' ' + samples
     }
     ElNotification.info({
-        title: 'Test Result',
+        title: i18n('TestResult'),
         message: samples,
     })
 }

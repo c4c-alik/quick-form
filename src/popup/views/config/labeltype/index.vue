@@ -4,7 +4,7 @@
       <el-card shadow="never" class="table-search">
         <el-button @click="openForm('create')" :icon="CirclePlus">
           <span>
-            Click Me To Create New One!
+            {{ i18n('ClickMeToCreateNewOne') }}
           </span>
         </el-button>
       </el-card>
