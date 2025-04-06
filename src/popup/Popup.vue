@@ -35,7 +35,7 @@
         </div>
 
         <div class="menu" ref="navMenuRef">
-          <router-link class="link" to="/config" @click="chooseMenu">
+          <!-- <router-link class="link" to="/config" @click="chooseMenu">
             <svg t="1741094811375" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"
               p-id="4244" width="20" height="20">
               <path d="M0 0h1024v1024H0z" fill="#388087" fill-opacity=".01" p-id="4245"></path>
@@ -48,7 +48,7 @@
             </svg>
             {{ i18n('Config') }}
           </router-link>
-          <router-link class="link" to="/about" @click="chooseMenu">
+          <a class="link" @click="subscribe">
             <svg t="1741071593354" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"
               p-id="3508" data-darkreader-inline-fill="" width="20" height="20">
               <path
@@ -61,8 +61,22 @@
                 style="--darkreader-inline-fill: var(--darkreader-background-388087, #677074);"></path>
             </svg>
             {{ i18n('About') }}
-          </router-link>
-          <a class="link" @click="subscribe">
+          </a> -->
+          <!-- <router-link class="link" to="/about" @click="chooseMenu">
+            <svg t="1741071593354" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"
+              p-id="3508" data-darkreader-inline-fill="" width="20" height="20">
+              <path
+                d="M511.2 920.8c225.6 0 409.1-183.5 409.1-409.1S736.8 102.6 511.2 102.6C285.5 102.6 102 286.1 102 511.7s183.5 409.1 409.2 409.1m0 96.3C232 1017.1 5.8 790.8 5.8 511.7 5.8 232.5 232 6.3 511.2 6.3c279.1 0 505.4 226.3 505.4 505.4s-226.3 505.4-505.4 505.4z"
+                fill="#388087" p-id="3509" data-darkreader-inline-fill=""
+                style="--darkreader-inline-fill: var(--darkreader-background-388087, #677074);"></path>
+              <path
+                d="M570.3 222.6c35.7 2 63.1 34.2 61.1 71.7-1.9 37.6-32.5 66.3-68.2 64.3s-63.1-34.1-61.1-71.7c1.9-37.6 32.5-66.3 68.2-64.3zM409.5 514.8S535 418.1 576.1 437c41 18.8-14.5 138-18.5 155.6-4.1 17.6-30.1 152.6 55.5 77.8 0 0 42.8-29.8-18.5 38.9s-138.8 90.6-148.1 38.9c-7-38.9 29.7-180.2 37-233.4 2.4-17.4-18.5 0-18.5 0s-60.2 44.4-74 19.5c-2.2-4 12.6-16.2 18.5-19.5z"
+                fill="#388087" p-id="3510" data-darkreader-inline-fill=""
+                style="--darkreader-inline-fill: var(--darkreader-background-388087, #677074);"></path>
+            </svg>
+            {{ i18n('About') }}
+          </router-link> -->
+          <!-- <a class="link" @click="subscribe">
             <svg t="1741071857571" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"
               p-id="6188" data-darkreader-inline-fill="" width="20" height="20">
               <path
@@ -71,10 +85,10 @@
                 style="--darkreader-inline-fill: var(--darkreader-background-388087, #677074);"></path>
             </svg>
             {{ i18n('Login') }}
-          </a>
+          </a> -->
         </div>
 
-        <div class="expand-menu" @click="expandMenuToggle">
+        <!-- <div class="expand-menu" @click="expandMenuToggle">
           <svg v-if="!expand" t="1739884575352" class="icon" viewBox="0 0 1024 1024" version="1.1"
             xmlns="http://www.w3.org/2000/svg" p-id="4192" width="32" height="32"
             xmlns:xlink="http://www.w3.org/1999/xlink">
@@ -88,7 +102,7 @@
               d="M512 451.669333l225.834667-225.834666a42.666667 42.666667 0 0 1 60.330666 60.330666l-512 512a42.666667 42.666667 0 1 1-60.330666-60.330666L451.669333 512 225.834667 286.165333a42.666667 42.666667 0 0 1 60.330666-60.330666L512 451.669333z m76.501333 197.162667a42.666667 42.666667 0 0 1 60.330667-60.330667l149.333333 149.333334a42.666667 42.666667 0 0 1-60.330666 60.330666l-149.333334-149.333333z"
               p-id="2861" fill="#bfbfbf"></path>
           </svg>
-        </div>
+        </div> -->
       </div>
     </div>
     <div class="main">
