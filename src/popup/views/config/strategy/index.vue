@@ -127,6 +127,7 @@ const updateStrategy = (strategy, index) => {
 
 const handleDelete = (index) => {
   tableData.value.splice(index, 1)
+  console.log('handleDelete', toRaw(tableData.value))
   StrategyStorage.setItem(toRaw(tableData.value))
 }
 

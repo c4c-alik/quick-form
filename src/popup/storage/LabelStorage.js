@@ -19,7 +19,7 @@ export const setItem = (value) => {
                 if (chrome.runtime.lastError) {
                     reject(chrome.runtime.lastError);
                 } else {
-                    cache = value
+                    cache = JSON.parse(JSON.stringify(value))
                     resolve();
                 }
             });

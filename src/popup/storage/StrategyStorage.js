@@ -7,10 +7,10 @@ const key = 'strategies'
 let cache = null
 
 export const setItem = (value) => {
+    console.log('storage setItem', JSON.stringify(cache), JSON.stringify(value), JSON.stringify(cache) === JSON.stringify(value))
     if (cache != null && value != null && JSON.stringify(cache) === JSON.stringify(value)) {
         return
     }
-    console.log('storage setItem', value)
 
     if (process.env.VUE_APP_CHROME_DEV) {
         localStorage.setItem(key, JSON.stringify(value))
@@ -21,8 +21,7 @@ export const setItem = (value) => {
                 if (chrome.runtime.lastError) {
                     reject(chrome.runtime.lastError);
                 } else {
-                    cache = value
-
+                    cache = JSON.parse(JSON.stringify(value))
                     // 向content.js 发送消息
                     // chrome.tabs.query({active: true}, (tabs) => {
                     //     console.log(tabs[0])
