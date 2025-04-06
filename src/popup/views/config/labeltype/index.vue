@@ -11,7 +11,7 @@
 
       <el-card shadow="never">
         <el-table :data="tableData" header-align="center" :empty-text="i18n('NoData')" align="center" stripe>
-          <el-table-column min-width="140" prop="type" :label="i18n('Type')" header-align="center" align="center"/>
+          <el-table-column min-width="140" prop="type" :label="i18n('LabelType')" header-align="center" align="center"/>
           <el-table-column min-width="180" prop="desc" :label="i18n('Description')" header-align="center"
                            align="center"/>
           <el-table-column width="120" :label="i18n('Operation')" header-align="center" align="center">
@@ -40,7 +40,7 @@
 
       <el-card shadow="never">
         <el-table :data="tableData" :empty-text="i18n('NoData')" stripe>
-          <el-table-column min-width="200" max-width="300" prop="type" :label="i18n('Type')" header-align="center"
+          <el-table-column min-width="200" max-width="300" prop="type" :label="i18n('LabelType')" header-align="center"
                            align="center"/>
           <el-table-column min-width="380" prop="desc" header-align="center" align="center"
                            :label="i18n('Description')"/>

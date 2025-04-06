@@ -11,7 +11,7 @@
 
       <el-card shadow="never">
         <el-table :data="tableData" :empty-text="i18n('NoData')" header-align="center" align="center" stripe>
-          <el-table-column min-width="180" prop="name" :label="i18n('Name')" header-align="center" align="center" />
+          <el-table-column min-width="180" prop="name" :label="i18n('StrategyName')" header-align="center" align="center" />
           <el-table-column width="80" prop="enable" :label="i18n('Enable')" header-align="center" align="center">
             <template #default="scope">
               <el-switch v-model="scope.row.enable" active-color="#13ce66" size="small" />
@@ -44,7 +44,7 @@
 
       <el-card shadow="never">
         <el-table :data="tableData" :empty-text="i18n('NoData')" stripe>
-          <el-table-column min-width="200" max-width="300" prop="name" :label="i18n('Name')" header-align="center"
+          <el-table-column min-width="200" max-width="300" prop="name" :label="i18n('StrategyName')" header-align="center"
             align="center" />
           <el-table-column width="80" prop="enable" :label="i18n('Enable')" header-align="center" align="center">
             <template #default="scope">
