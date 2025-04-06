@@ -56,4 +56,13 @@ export default {
     PleaseEnterAn: '请输入一个',
     PleaseSelectA: '请选择一个',
     PleaseSelectAn: '请选择一个',
+    PersonalInfo: '个人信息',
+    PersonalInfoDesc: '个人信息填充模板',
+
+    // LabelType
+    Email: '邮箱',
+    Id: '身份证',
+    Phone: '手机号',
+    CnName: '中文名',
+    EnName: '英文名',
 }

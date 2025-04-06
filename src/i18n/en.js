@@ -58,4 +58,13 @@ export default {
     PleaseEnterAnExpress: 'Please enter an express',
     PleaseSelectA: 'Please select a ',
     PleaseSelectAn: 'Please select an ',
+    PersonalInfo: 'Personal Info',
+    PersonalInfoDesc: 'Fill the template with personal information',
+
+    // LabelType
+    Email: 'Email',
+    Id: 'Id',
+    Phone: 'Phone',
+    CnName: 'CnName',
+    EnName: 'EnName',
 }

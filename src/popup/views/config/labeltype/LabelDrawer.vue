@@ -9,13 +9,14 @@
           <template #label>
             <span class="text-700">{{ i18n('Description') }}</span>
           </template>
-          <el-input autocomplete="off" v-model="typeData.desc" :placeholder="i18n('PleaseEnter')"/>
+          <el-input autocomplete="off" v-model="typeData.desc" :placeholder="i18n('PleaseEnter')" />
         </el-form-item>
         <el-form-item :label="i18n('Type')" label-width="120">
           <template #label>
             <span class="text-700">{{ i18n('Type') }}</span>
           </template>
-          <el-input autocomplete="off" v-model="typeData.type" :placeholder="i18n('PleaseEnterAn') + i18n('StrategyName')"/>
+          <el-input autocomplete="off" v-model="typeData.type"
+            :placeholder="i18n('PleaseEnterAn') + i18n('StrategyName')" />
         </el-form-item>
         <el-form-item :label="i18n('Method')" label-width="120">
           <template #label>
@@ -24,7 +25,11 @@
           <template #default>
             <el-table :data="typeData.config" :empty-text="i18n('NoData')" min-height="300">
               <el-table-column v-model="typeData.config.method" prop="method" :label="i18n('Method')" min-width="120"
-                               align="center"/>
+                align="center">
+                <template #default="scope">
+                  {{ i18n(scope.row.method) }}
+                </template>
+              </el-table-column>
               <el-table-column fixed="right" :label="i18n('Operation')" width="150" align="center">
                 <template #default="scope">
                   <el-button text bg type="primary" size="small" @click.prevent="updateRow(scope.$index)">
@@ -65,11 +70,11 @@ import {
   ElTable,
   ElInput
 } from "element-plus";
-import {reactive, ref} from "vue";
-import {equals} from "@/utils/StrUtils";
-import {isEmpty} from "@/utils/CollUtils";
+import { reactive, ref } from "vue";
+import { equals } from "@/utils/StrUtils";
+import { isEmpty } from "@/utils/CollUtils";
 import LabelForm from './LabelForm.vue'
-import {i18n} from "@/i18n";
+import { i18n } from "@/i18n";
 
 const formRef = ref()
 const labelFormRef = ref()
@@ -86,7 +91,7 @@ const typeData = ref({
 // 策略操作 ------\/
 const rules = reactive({
   name: [
-    {required: true, message: i18n('PleaseEnterA') + i18n('LabelName'), trigger: 'blur'},
+    { required: true, message: i18n('PleaseEnterA') + i18n('LabelName'), trigger: 'blur' },
   ],
 })
 const emit = defineEmits(['createType', 'updateType'])
@@ -114,12 +119,12 @@ const submit = (formValidate) => {
 
 const cancel = () => {
   ElMessageBox.confirm(`Are you sure you want to close this?`)
-      .then(() => {
-        dialogVisible.value = false
-      })
-      .catch(() => {
-        // catch error
-      })
+    .then(() => {
+      dialogVisible.value = false
+    })
+    .catch(() => {
+      // catch error
+    })
 }
 // 策略操作 ------/\
 
@@ -170,13 +175,13 @@ const open = async (type, strategy, index) => {
   } else {
     formTitle.value = i18n('Update') + i18n('EnBlank') + i18n('LabelType')
     isEmpty(strategy.config) && (strategy.config = [])
-    typeData.value = {...strategy, config: [...strategy.config]}
+    typeData.value = { ...strategy, config: [...strategy.config] }
     formIndex.value = index
   }
   dialogVisible.value = true
 }
 
-defineExpose({open})
+defineExpose({ open })
 </script>
 
 <style lang="scss" scoped>

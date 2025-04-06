@@ -31,7 +31,7 @@ export const getLocal = (callback) => {
         callback(local)
         return;
     }
-    
+
     if (process.env.VUE_APP_CHROME_DEV) {
         local = localStorage.getItem(key)
         if (isNull(local)) {
@@ -53,12 +53,27 @@ export const getLocal = (callback) => {
     }
 }
 
-export const i18n = (key) => {
+const translate = (_key) => {
+    let result
     if (local === 'zh-cn') {
-        return zh[key]
+        result = zh[_key]
+        if (isNull(result)) {
+            return _key
+        } else {
+            return result
+        }
     } else if (local === 'en-us') {
-        return en[key]
+        result = en[_key]
+        if (isNull(result)) {
+            return _key
+        } else {
+            return result
+        }
     } else {
-        return key
+        return _key
     }
+}
+
+export const i18n = (_key) => {
+    return translate(_key)
 }

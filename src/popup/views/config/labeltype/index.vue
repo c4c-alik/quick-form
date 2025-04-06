@@ -11,16 +11,16 @@
 
       <el-card shadow="never">
         <el-table :data="tableData" header-align="center" :empty-text="i18n('NoData')" align="center" stripe>
-          <el-table-column min-width="140" prop="type" :label="i18n('LabelType')" header-align="center" align="center"/>
+          <el-table-column min-width="140" prop="type" :label="i18n('LabelType')" header-align="center" align="center" />
           <el-table-column min-width="180" prop="desc" :label="i18n('Description')" header-align="center"
-                           align="center"/>
+            align="center" />
           <el-table-column width="120" :label="i18n('Operation')" header-align="center" align="center">
             <template #default="scope">
               <el-tooltip content="Edit" placement="top-end">
-                <el-button size="small" circle :icon="Edit" @click="openForm('update', scope.row, scope.$index)"/>
+                <el-button size="small" circle :icon="Edit" @click="openForm('update', scope.row, scope.$index)" />
               </el-tooltip>
               <el-tooltip effect="dark" content="Delete" placement="top-end">
-                <el-button size="small" circle type="danger" :icon="Delete" @click="handleDelete(scope.$index)"/>
+                <el-button size="small" circle type="danger" :icon="Delete" @click="handleDelete(scope.$index)" />
               </el-tooltip>
             </template>
           </el-table-column>
@@ -30,7 +30,7 @@
 
     <div class="large-show">
       <el-card shadow="never" class="table-search">
-        <el-input style="width: 240px" :placeholder="i18n('PleaseEnter')" :suffix-icon="Search"/>
+        <el-input style="width: 240px" :placeholder="i18n('PleaseEnter')" :suffix-icon="Search" />
         <el-button color="#c2edce" @click="openForm('create')" :icon="CirclePlus">
           <span>
             {{ i18n('Create') }}
@@ -41,9 +41,9 @@
       <el-card shadow="never">
         <el-table :data="tableData" :empty-text="i18n('NoData')" stripe>
           <el-table-column min-width="200" max-width="300" prop="type" :label="i18n('LabelType')" header-align="center"
-                           align="center"/>
+            align="center" />
           <el-table-column min-width="380" prop="desc" header-align="center" align="center"
-                           :label="i18n('Description')"/>
+            :label="i18n('Description')" />
           <el-table-column width="220" :label="i18n('Operation')" header-align="center" align="center">
             <template #default="scope">
               <el-button :icon="Edit" size="small" round @click="openForm('update', scope.row, scope.$index)">
@@ -63,7 +63,7 @@
 </template>
 
 <script setup>
-import {equalsIgnoreCase} from '@/utils/StrUtils'
+import { equalsIgnoreCase } from '@/utils/StrUtils'
 import LabelDrawer from './LabelDrawer.vue'
 import {
   Edit,
@@ -71,16 +71,15 @@ import {
   Search,
   CirclePlus
 } from '@element-plus/icons-vue'
-import {ElCard, ElTable, ElTableColumn, ElButton, ElTooltip, ElInput} from 'element-plus'
-import {ref, toRaw} from 'vue'
+import { ElCard, ElTable, ElTableColumn, ElButton, ElTooltip, ElInput } from 'element-plus'
+import { ref, toRaw } from 'vue'
 import * as LabelStorage from '@/popup/storage/LabelStorage'
-import {isNull} from "@/utils/ObjUtils";
-import {i18n} from "@/i18n";
+import { isNull } from "@/utils/ObjUtils";
+import { i18n } from "@/i18n";
 
 const drawerRef = ref({})
 const tableData = ref([])
 LabelStorage.getItem((labels) => {
-  console.log(labels)
   if (isNull(labels)) {
     tableData.value = []
   } else {

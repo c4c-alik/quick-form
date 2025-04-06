@@ -163,7 +163,6 @@ const labelList = ref([])
 const init = () => {
   activeLabel.value = null
   LabelStorage.getItem((labels) => {
-    console.log(labels)
     if (isNull(labels)) {
       labelList.value = []
     } else {

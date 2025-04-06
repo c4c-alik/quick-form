@@ -19,7 +19,7 @@ document.addEventListener('contextmenu', function (event) {
     // 记录打开contextMenu时的鼠标坐标
     openContextMenuX = event.clientX;
     openContextMenuY = event.clientY;
-    const element = document.elementFromPoint(openContextMenuX, openContextMenuY);
+    // const element = document.elementFromPoint(openContextMenuX, openContextMenuY);
 },);
 
 
@@ -34,7 +34,6 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 
         // 1.定位要处理的form
         const form = findForm()
-        console.log(openContextMenuX, openContextMenuY, form)
 
         // 2.如果找到form，就填充
         if (!isNull(form)) {
