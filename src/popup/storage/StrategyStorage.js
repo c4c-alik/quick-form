@@ -5,6 +5,7 @@ import { i18n } from "@/i18n/index"
 const key = 'strategies'
 
 let cache = null
+let update = false
 
 export const setItem = (value) => {
     console.log('storage setItem', JSON.stringify(cache), JSON.stringify(value), JSON.stringify(cache) === JSON.stringify(value))
@@ -17,7 +18,7 @@ export const setItem = (value) => {
         cache = value
     } else {
         return new Promise((resolve, reject) => {
-            chrome.storage.local.set({ [key]: value }, () => {
+            chrome.storage.local.set({ [key]: JSON.parse(JSON.stringify(value)) }, () => {
                 if (chrome.runtime.lastError) {
                     reject(chrome.runtime.lastError);
                 } else {
@@ -44,10 +45,6 @@ export const setItem = (value) => {
 }
 
 export const getItem = (callback) => {
-    if (cache != null) {
-        return callback(cache)
-    }
-
     if (process.env.VUE_APP_CHROME_DEV) {
         cache = localStorage.getItem(key)
         if (isNull(cache)) {

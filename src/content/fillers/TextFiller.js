@@ -15,6 +15,7 @@ import RandExp from "randexp";
 function fillText(element, label) {
     getItem((strategyArr) => {
         // 填充
+        console.log(strategyArr)
         doFill(element, label, strategyArr)
 
         // 创建input事件，触发更新
