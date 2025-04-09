@@ -27,3 +27,17 @@ export function contains(str, subStr) {
 
     return str.includes(subStr)
 }
+
+export function equalsAnyIgnoreCase(str, ...strs) {
+    if (isNull(str) || strs.length === 0) {
+        return false
+    }
+
+    for (let i = 0; i < strs.length; i++) {
+        if (equalsIgnoreCase(str, strs[i])) {
+            return true
+        }
+    }
+
+    return false
+}

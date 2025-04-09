@@ -1,7 +1,7 @@
 import { FORM, getClosestAncestor, getClosestDescendant } from "@/utils/DomUtils";
-import { doFill } from "./service";
+import { doFill, doFillInput } from "./service";
 import { isNull } from "@/utils/ObjUtils";
-import { equalsIgnoreCase } from "@/utils/StrUtils";
+import { equalsAnyIgnoreCase, equalsIgnoreCase } from "@/utils/StrUtils";
 import { isEmpty } from "@/utils/CollUtils";
 
 // chrome.storage.local.get("myParams").then((result) => {
@@ -43,11 +43,22 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 
         // 3.如果没找到，则填充所有form
         const forms = Array.from(document.forms);
-        if (isEmpty(forms)) {
+        if (!isEmpty(forms)) {
+            for (const form of forms) {
+                console.log(form)
+                doFill(form)
+            }
             return;
         }
-        for (const form of forms) {
-            doFill(form)
+
+        // 4.没找到form，那么就找所有的input框
+        const inputs = Array.from(document.querySelectorAll('input'));
+        if (!isEmpty(inputs)) {
+            for (const input of inputs) {
+                // doFill(input)
+                console.log(input)
+                doFillInput(input)
+            }
         }
     }
 

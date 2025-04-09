@@ -22,68 +22,95 @@ export function doFill(form) {
                 }
             }
         }
+        console.log(labelMap)
 
         // 2.开始循环处理字段
         const radioMap = new Map()
         for (const element of form.elements) {
-            if (equalsIgnoreCase(element.tagName, DomType.INPUT)) {
-                switch (element.type) {
-                    case DomType.TEXT:
-                        Filler.fillText(element, labelMap.get(element.id))
-                        break;
-                    case DomType.PASSWORD:
-                        Filler.fillPassword(element, labelMap.get(element.id))
-                        break;
-                    case DomType.NUMBER:
-                        Filler.fillNumber(element, labelMap.get(element.id))
-                        break;
-                    case DomType.EMAIL:
-                        Filler.fillEmail(element, labelMap.get(element.id))
-                        break;
-                    case DomType.DATE:
-                        Filler.fillDate(element, labelMap.get(element.id))
-                        break;
-                    case DomType.TIME:
-                        Filler.fillTime(element, labelMap.get(element.id))
-                        break;
-                    case DomType.DATETIME_LOCAL:
-                        Filler.fillDatetimeLocal(element, labelMap.get(element.id))
-                        break;
-                    case DomType.MONTH:
-                        Filler.fillMonth(element, labelMap.get(element.id))
-                        break;
-                    case DomType.WEEK:
-                        Filler.fillWeek(element, labelMap.get(element.id))
-                        break;
-                    case DomType.COLOR:
-                        Filler.fillColor(element, labelMap.get(element.id))
-                        break;
-                    // case DomType.FILE:
-                    //     Filler.fillFile(, labelMap.get(element.id))
-                    //     break;
-                    case DomType.CHECKBOX:
-                        Filler.fillCheckbox(element, labelMap.get(element.id))
-                        break;
-                    case DomType.RADIO: {
+            try {
+
+                // 2.1 初始输入框
+                if (equalsIgnoreCase(element.tagName, DomType.INPUT)) {
+
+                    // radio则单独处理
+                    if (element.type === DomType.RADIO) {
                         const radioList = getIfAbsent(radioMap, element.name, new Array)
-                        radioList.push(element, labelMap.get(element.id))
+                        radioList.push(element, label)
                         break;
                     }
-                    default:
-                        console.log(element.tagName)
+
+                    doFillInput(element, labelMap.get(element.id))
                 }
-            } else if (equalsIgnoreCase(element.tagName, DomType.TEXTAREA)) {
-                Filler.fillTextarea(element, labelMap.get(element.id))
-            } else {
-                console.log(element.tagName)
+
+                // 2.2 处理文本域
+                else if (equalsIgnoreCase(element.tagName, DomType.TEXTAREA)) {
+                    Filler.fillTextarea(element, labelMap.get(element.id))
+                }
+
+                // 2.3 其他类型
+                else {
+                    console.log(element.tagName)
+                }
+            } catch (e) {
+                console.error('Abnormal form data filling', e, element)
             }
         }
 
         // 3.单独处理radio
         for (const value of radioMap.values()) {
-            Filler.fillRadio(value)
+            try {
+                Filler.fillRadio(value)
+            } catch (e) {
+                console.error('Abnormal form data filling', e, value)
+            }
         }
     } catch (e) {
         console.error('Abnormal form data filling', e)
+    }
+}
+
+export function doFillInput(element, label) {
+    switch (element.type) {
+        case DomType.TEXT:
+        case DomType.STRING:
+            Filler.fillText(element, label)
+            break;
+        case DomType.PASSWORD:
+            Filler.fillPassword(element, label)
+            break;
+        case DomType.NUMBER:
+            Filler.fillNumber(element, label)
+            break;
+        case DomType.EMAIL:
+            Filler.fillEmail(element, label)
+            break;
+        case DomType.DATE:
+            Filler.fillDate(element, label)
+            break;
+        case DomType.TIME:
+            Filler.fillTime(element, label)
+            break;
+        case DomType.DATETIME_LOCAL:
+            Filler.fillDatetimeLocal(element, label)
+            break;
+        case DomType.MONTH:
+            Filler.fillMonth(element, label)
+            break;
+        case DomType.WEEK:
+            Filler.fillWeek(element, label)
+            break;
+        case DomType.COLOR:
+            Filler.fillColor(element, label)
+            break;
+        // case DomType.FILE:
+        //     Filler.fillFile(, label)
+        //     break;
+        case DomType.CHECKBOX:
+            Filler.fillCheckbox(element, label)
+            break;
+        default: {
+            console.log('unhandled input type ', element.type)
+            Filler.fillText(element, label)
+        }
     }
 }

@@ -3,6 +3,7 @@ import { equals, equalsIgnoreCase } from "./StrUtils";
 export const LABEL = 'label'
 export const INPUT = 'input'
 export const TEXT = 'text'
+export const STRING = 'string'
 export const PASSWORD = 'password'
 export const NUMBER = 'number'
 export const EMAIL = 'email'
