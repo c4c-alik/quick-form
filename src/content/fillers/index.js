@@ -12,7 +12,7 @@ import fillWeek from "./WeekFiller.js";
 import fillColor from "./ColorFiller.js";
 import fillFile from "./FileFiller.js";
 import fillCheckbox from "./CheckboxFiller.js";
-
+import {fillRadio} from "@/content/fillers/RadioFiller";
 
 
 export {
@@ -29,4 +29,5 @@ export {
     fillColor,
     fillFile,
     fillCheckbox,
+    fillRadio
 }
