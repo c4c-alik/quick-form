@@ -7,6 +7,7 @@ export const FORM_FRAMEWORKS = {
         detect: () => document.querySelector('.el-form-item__content'),
         // 结构映射
         selectors: {
+            form: '.el-form',                   // 表单容器
             container: '.el-form-item',         // 表单项容器
             label: '.el-form-item__label label', // 标签元素
             input: '.el-input__inner',           // 输入控件
