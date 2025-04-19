@@ -1,7 +1,8 @@
 import { FORM, getClosestAncestor, getClosestDescendant } from "@/utils/DomUtils";
 import { doFill, doFillInput } from "./service";
+import { parserForm } from "./parser/index";
 import { isNull } from "@/utils/ObjUtils";
-import { equalsAnyIgnoreCase, equalsIgnoreCase } from "@/utils/StrUtils";
+import { equalsIgnoreCase } from "@/utils/StrUtils";
 import { isEmpty } from "@/utils/CollUtils";
 
 // chrome.storage.local.get("myParams").then((result) => {
@@ -31,6 +32,8 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
      * @date: 2025-02-07 21:18:06
      */
     if (request.action === "fillForm") {
+
+        parserForm()
 
         // 1.定位要处理的form
         const form = findForm()
