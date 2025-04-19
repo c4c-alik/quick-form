@@ -7,7 +7,7 @@ const FRAMEWORK_FEATURES = {
             {type: 'component', selector: '.el-form-item'},     // 组件级特征
             {type: 'attribute', selector: '[elementtiming^="el-"]'}
         ],
-        weight: 10  // 匹配权重
+        weight: 1  // 匹配权重
     },
 
     // Ant Design 特征库
@@ -17,7 +17,7 @@ const FRAMEWORK_FEATURES = {
             {type: 'component', selector: '.ant-form-item'},
             {type: 'dom', structure: '.ant-row > .ant-col'}
         ],
-        weight: 9
+        weight: 1
     },
 
     // Bootstrap 特征库
@@ -27,7 +27,7 @@ const FRAMEWORK_FEATURES = {
             {type: 'dom', structure: '.row > .col'},
             {type: 'component', selector: '.input-group'}
         ],
-        weight: 7
+        weight: 1
     },
 
     // Vuetify 特征库
@@ -36,7 +36,7 @@ const FRAMEWORK_FEATURES = {
             {type: 'class', value: /^v-(btn|input|chip)/},
             {type: 'attribute', selector: '[vuetify-version]'}
         ],
-        weight: 8
+        weight: 1
     }
 };
 
@@ -100,6 +100,8 @@ export class FrameworkDetector {
     }
 
     // 类名匹配计数器
+    // 首先遍历所有元素，然后检查每个元素的类名列表是否匹配正则表达式
+    // 然后返回匹配的元素数量
     _countElementsByClass(regex) {
         return Array.from(document.body.getElementsByTagName('*'))
             .filter(el => Array.from(el.classList).some(c => regex.test(c)))
@@ -107,6 +109,8 @@ export class FrameworkDetector {
     }
 
     // DOM结构验证
+    // 首先尝试解析选择器，然后遍历所有父元素，检查是否存在子元素匹配选择器
+    // 如果存在，则返回匹配的元素数量
     _checkDOMStructure(selector) {
         try {
             const [parent, child] = selector.split(' > ');
