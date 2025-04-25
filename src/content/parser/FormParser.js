@@ -1,0 +1,184 @@
+export class FormParser {
+    constructor() {
+        this.frameworks = {
+            antd: {
+                form: '.ant-form',
+                label: '.ant-form-item-label label',
+                value: '.ant-form-item-control-input input, .ant-select',
+                wrapper: '.ant-form-item',
+                priority: 2
+            },
+            element: {
+                form: '.el-form',
+                label: '.el-form-item__label',
+                value: '.el-form-item__content input, .el-select',
+                wrapper: '.el-form-item',
+                priority: 2
+            },
+            bootstrap: {
+                form: '.form-horizontal',
+                label: '.control-label',
+                value: '.form-control',
+                wrapper: '.form-group',
+                priority: 1
+            },
+            default: {
+                form: 'form',
+                label: 'label',
+                value: 'input, textarea, select',
+                wrapper: null,
+                priority: 0
+            }
+        };
+    }
+
+    // 主入口方法
+    getAllFormMappings() {
+        const forms = this._findAllForms();
+        return forms.map(form => ({
+            framework: form.framework,
+            formElement: form.element,
+            mappings: this._parseForm(form)
+        }));
+    }
+
+    // 查找所有表单并识别框架
+    _findAllForms() {
+        const formElements = [];
+
+        // 收集所有可能的表单容器
+        Object.values(this.frameworks).forEach(config => {
+            document.querySelectorAll(config.form).forEach(form => {
+                if (!formElements.includes(form)) {
+                    formElements.push(form);
+                }
+            });
+        });
+
+        // 为每个表单识别框架
+        return formElements.map(form => ({
+            element: form,
+            framework: this._detectFrameworkForForm(form)
+        }));
+    }
+
+    // 为单个表单检测框架
+    _detectFrameworkForForm(formElement) {
+        const candidates = [];
+
+        // 检查所有框架特征
+        Object.entries(this.frameworks).forEach(([name, config]) => {
+            const isFormMatch = formElement.matches(config.form);
+            const hasFrameworkLabel = formElement.querySelector(config.label);
+
+            if (isFormMatch || hasFrameworkLabel) {
+                candidates.push({
+                    name,
+                    score: this._calculateFrameworkScore(formElement, config)
+                });
+            }
+        });
+
+        // 按分数和优先级排序
+        const sorted = candidates.sort((a, b) =>
+            b.score - a.score ||
+            this.frameworks[b.name].priority - this.frameworks[a.name].priority
+        );
+
+        return sorted[0]?.name || 'default';
+    }
+
+    // 计算框架匹配分数
+    _calculateFrameworkScore(formElement, config) {
+        let score = 0;
+
+        // 表单容器匹配
+        if (formElement.matches(config.form)) score += 3;
+
+        // 包含框架特有元素
+        if (formElement.querySelector(config.label)) score += 2;
+        if (formElement.querySelector(config.value)) score += 1;
+
+        // 包裹容器检测
+        if (config.wrapper && formElement.querySelector(config.wrapper)) score += 1;
+
+        return score;
+    }
+
+    // 解析单个表单
+    _parseForm(formInfo) {
+        const config = this.frameworks[formInfo.framework];
+        const mappings = {};
+
+        formInfo.element.querySelectorAll(config.label).forEach(label => {
+            const control = this._findControlElement(label, config);
+            if (!control) return;
+
+            mappings[label.textContent.trim()] = {
+                value: this._getElementValue(control),
+                element: control,
+                framework: formInfo.framework
+            };
+        });
+
+        return mappings;
+    }
+
+    // 控件查找逻辑（支持多框架）
+    _findControlElement(label, config) {
+        const strategies = [
+            // 策略1: 使用for属性
+            () => label.htmlFor && document.getElementById(label.htmlFor),
+
+            // 策略2: 框架包裹容器查找
+            () => config.wrapper && label.closest(config.wrapper)?.querySelector(config.value),
+
+            // 策略3: 父容器查找
+            () => label.parentElement.querySelector(config.value),
+
+            // 策略4: 同级元素查找
+            () => {
+                let sibling = label.nextElementSibling;
+                for (let i = 0; i < 3; i++) {
+                    if (sibling?.matches?.(config.value)) return sibling;
+                    sibling = sibling?.nextElementSibling;
+                }
+                return null;
+            }
+        ];
+
+        for (const strategy of strategies) {
+            const control = strategy();
+            if (control) return control;
+        }
+
+        return null;
+    }
+
+    // 值获取方法（同前）
+    _getElementValue(element) {
+        // 保持原有实现
+        // ...
+    }
+}
+//
+// /* 使用示例 --------------------------------------------------- */
+// const parser = new FormParser();
+//
+// // 混合框架页面示例
+// /*
+// <!-- Ant Design 表单 -->
+// <form class="ant-form">...</form>
+//
+// <!-- Element UI 表单 -->
+// <div class="el-form">...</div>
+//
+// <!-- Bootstrap 表单 -->
+// <form class="form-horizontal">...</form>
+//
+// <!-- 默认HTML表单 -->
+// <form>...</form>
+// */
+//
+// const results = parser.getAllFormMappings();
+// console.log('多框架表单映射结果：', results);

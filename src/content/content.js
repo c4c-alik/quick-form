@@ -33,7 +33,9 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
      */
     if (request.action === "fillForm") {
 
-        parserForm()
+        const formMap = parserForm()
+
+        return;
 
         // 1.定位要处理的form
         const form = findForm()

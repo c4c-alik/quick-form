@@ -1,20 +1,11 @@
-import { FrameworkDetector } from "./frameworkFeatures";
+import {FormParser} from "./FormParser";
 
 export function parserForm() {
 
     /* 使用示例 */
-    const detector = new FrameworkDetector();
+    const formParser = new FormParser()
 
     // 执行检测
-    const results = detector.detect();
+    const results = formParser.getAllFormMappings()
     console.log('检测结果:', results);
-
-    return [
-        {
-            label: '',
-            labelDom: '',
-            placeholder: '',
-            inputDom: '',
-        }
-    ]
 }

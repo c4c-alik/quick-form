@@ -22,7 +22,6 @@ export function doFill(form) {
                 }
             }
         }
-        console.log(labelMap)
 
         // 2.开始循环处理字段
         const radioMap = new Map()
