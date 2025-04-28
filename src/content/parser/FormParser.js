@@ -4,14 +4,14 @@ export class FormParser {
             antd: {
                 form: '.ant-form',
                 label: '.ant-form-item-label label',
-                value: '.ant-form-item-control-input input, .ant-select',
+                value: '.ant-form-item-control-input input',
                 wrapper: '.ant-form-item',
                 priority: 2
             },
             element: {
                 form: '.el-form',
                 label: '.el-form-item__label',
-                value: '.el-form-item__content input, .el-select',
+                value: '.el-form-item__content > .el-input input',
                 wrapper: '.el-form-item',
                 priority: 2
             },
@@ -116,6 +116,7 @@ export class FormParser {
 
             mappings[label.textContent.trim()] = {
                 value: this._getElementValue(control),
+                valueType: control.type,
                 element: control,
                 framework: formInfo.framework
             };

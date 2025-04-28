@@ -6,6 +6,5 @@ export function parserForm() {
     const formParser = new FormParser()
 
     // 执行检测
-    const results = formParser.getAllFormMappings()
-    console.log('检测结果:', results);
+    return formParser.getAllFormMappings()
 }
