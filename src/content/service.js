@@ -1,8 +1,73 @@
-import { isEmpty } from "@/utils/CollUtils.js";
-import { getIfAbsent } from "@/utils/MapUtils.js";
+import {isEmpty} from "@/utils/CollUtils.js";
+import {getIfAbsent} from "@/utils/MapUtils.js";
 import * as Filler from "./fillers/index.js"
-import { equalsIgnoreCase, isBlank } from "@/utils/StrUtils.js";
+import {equalsIgnoreCase, isBlank} from "@/utils/StrUtils.js";
 import * as DomType from "@/utils/DomUtils.js";
+import {isNull} from "@/utils/ObjUtils";
+
+// /**
+//  * 填充浏览器中的所有表单数据
+//  * @author liuyuan
+//  * @date 2025年2月5日14:22:05
+//  */
+// export function doFill(form) {
+//     try {
+//
+//         // 1.收集所有的label标签
+//         const labels = form.querySelectorAll(DomType.LABEL)
+//         const labelMap = new Map()
+//         if (!isEmpty(labels)) {
+//             for (const label of labels) {
+//                 if (!isBlank(label.htmlFor)) {
+//                     labelMap.set(label.htmlFor, label)
+//                 }
+//             }
+//         }
+//
+//         // 2.开始循环处理字段
+//         const radioMap = new Map()
+//         for (const element of form.elements) {
+//             try {
+//
+//                 // 2.1 初始输入框
+//                 if (equalsIgnoreCase(element.tagName, DomType.INPUT)) {
+//
+//                     // radio则单独处理
+//                     if (element.type === DomType.RADIO) {
+//                         const radioList = getIfAbsent(radioMap, element.name, new Array)
+//                         radioList.push(element, label)
+//                         break;
+//                     }
+//
+//                     doFillInput(element, labelMap.get(element.id))
+//                 }
+//
+//                 // 2.2 处理文本域
+//                 else if (equalsIgnoreCase(element.tagName, DomType.TEXTAREA)) {
+//                     Filler.fillTextarea(element, labelMap.get(element.id))
+//                 }
+//
+//                 // 2.3 其他类型
+//                 else {
+//                     console.log(element.tagName)
+//                 }
+//             } catch (e) {
+//                 console.error('Abnormal form data filling', e, element)
+//             }
+//         }
+//
+//         // 3.单独处理radio
+//         for (const value of radioMap.values()) {
+//             try {
+//                 Filler.fillRadio(value)
+//             } catch (e) {
+//                 console.error('Abnormal form data filling', e, value)
+//             }
+//         }
+//     } catch (e) {
+//         console.error('Abnormal form data filling', e)
+//     }
+// }
 
 /**
  * 填充浏览器中的所有表单数据
@@ -11,21 +76,17 @@ import * as DomType from "@/utils/DomUtils.js";
  */
 export function doFill(form) {
     try {
-
-        // 1.收集所有的label标签
-        const labels = form.querySelectorAll(DomType.LABEL)
-        const labelMap = new Map()
-        if (!isEmpty(labels)) {
-            for (const label of labels) {
-                if (!isBlank(label.htmlFor)) {
-                    labelMap.set(label.htmlFor, label)
-                }
-            }
+        if (isNull(form)) {
+            return
         }
 
-        // 2.开始循环处理字段
-        const radioMap = new Map()
-        for (const element of form.elements) {
+        Object.keys(form.mappings).forEach(label => {
+            const mapping = form.mappings[label];
+            if (isNull(mapping) && isNull(mapping.element)) {
+                return
+            }
+            const element = mapping.element;
+
             try {
 
                 // 2.1 初始输入框
@@ -33,17 +94,17 @@ export function doFill(form) {
 
                     // radio则单独处理
                     if (element.type === DomType.RADIO) {
-                        const radioList = getIfAbsent(radioMap, element.name, new Array)
-                        radioList.push(element, label)
-                        break;
+                        // const radioList = getIfAbsent(radioMap, element.name, new Array)
+                        // radioList.push(element, label)
+                        return
                     }
 
-                    doFillInput(element, labelMap.get(element.id))
+                    doFillInput(element, label)
                 }
 
                 // 2.2 处理文本域
                 else if (equalsIgnoreCase(element.tagName, DomType.TEXTAREA)) {
-                    Filler.fillTextarea(element, labelMap.get(element.id))
+                    Filler.fillTextarea(element, label)
                 }
 
                 // 2.3 其他类型
@@ -53,16 +114,7 @@ export function doFill(form) {
             } catch (e) {
                 console.error('Abnormal form data filling', e, element)
             }
-        }
-
-        // 3.单独处理radio
-        for (const value of radioMap.values()) {
-            try {
-                Filler.fillRadio(value)
-            } catch (e) {
-                console.error('Abnormal form data filling', e, value)
-            }
-        }
+        });
     } catch (e) {
         console.error('Abnormal form data filling', e)
     }

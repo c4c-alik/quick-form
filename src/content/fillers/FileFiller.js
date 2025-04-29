@@ -6,7 +6,6 @@
  * @date 2025年2月6日19:55:50
  */
 function fillFile(element, label) {
-    console.log(element)
     element.value = "hello.world"
 }
 

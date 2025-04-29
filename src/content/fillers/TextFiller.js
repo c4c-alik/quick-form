@@ -15,7 +15,7 @@ import RandExp from "randexp";
 function fillText(element, label) {
     getItem((strategyArr) => {
         // 填充
-        console.log(strategyArr)
+        // console.log(strategyArr)
         doFill(element, label, strategyArr)
 
         // 创建input事件，触发更新
@@ -31,8 +31,8 @@ function doFill(element, label, strategyArr) {
     }
 
     // 1.先根据label中的内容匹配填充策略，如果匹配成功就直接返回
-    if (!isNull(label) && !isBlank(label.innerText)) {
-        const value = getMatchValue(strategyArr, label.innerText)
+    if (!isBlank(label)) {
+        const value = getMatchValue(strategyArr, label)
         if (!isBlank(value)) {
             element.value = value
             return

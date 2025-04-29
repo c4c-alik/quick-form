@@ -37,17 +37,9 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         const formMap = parserForm()
         console.log(formMap);
 
-        // 提取所有的输入框信息
+        // 填充对应的form
         formMap.forEach(form => {
-            if (form.mappings) {
-                Object.keys(form.mappings).forEach(label => {
-                    const mapping = form.mappings[label];
-                    if (mapping.element) {
-                        mapping.element.value = label
-                        mapping.element.dispatchEvent(new Event("input", { bubbles: true }));
-                    }
-                });
-            }
+            doFill(form)
         })
 
         // // 1.定位要处理的form

@@ -10,9 +10,9 @@ import { isBlank } from "@/utils/StrUtils"
  */
 function fillTextarea(element, label) {
     // 1.先找对应的label
-    if (!isNull(label) && !isBlank(label.innerText)) {
+    if (!isBlank(label)) {
         // label裁剪
-        element.value = label.innerText
+        element.value = label
             .replace(/[:\uFF1A]$/, '')
             .replace('名称', '')
             .replace('类型', '') + '-' + getRandomString(32);
