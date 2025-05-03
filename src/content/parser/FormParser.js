@@ -2,10 +2,10 @@ export class FormParser {
     constructor() {
         this.frameworks = {
             antd: {
-                form: '.ant-form',
-                label: '.ant-form-item-label label',
-                value: '.ant-form-item-control-input input',
-                wrapper: '.ant-form-item',
+                form: '.beian-render',
+                label: '.form-item-label label',
+                value: '.ant-input',
+                wrapper: '.ant-row',
                 priority: 2
             },
             element: {
