@@ -8,7 +8,7 @@ let cache = null
 let update = false
 
 export const setItem = (value) => {
-    console.log('storage setItem', JSON.stringify(cache), JSON.stringify(value), JSON.stringify(cache) === JSON.stringify(value))
+    // console.log('storage setItem', JSON.stringify(cache), JSON.stringify(value), JSON.stringify(cache) === JSON.stringify(value))
     if (cache != null && value != null && JSON.stringify(cache) === JSON.stringify(value)) {
         return
     }
@@ -97,6 +97,12 @@ const initStrategy = () => {
                             "type": i18n('Phone'),
                             "method": "Custom",
                             "data": "1[3-9]\\d{9}"
+                        },
+                        {
+                            "label": 'IP',
+                            "type": 'IP',
+                            "method": "Custom",
+                            "data": "(25[0-5]|2[0-4]\\d|1\\d{2}|[1-9]?\\d)(\\.(25[0-5]|2[0-4]\\d|1\\d{2}|[1-9]?\\d)){3}"
                         }
                     ],
                     "enable": true,

@@ -140,7 +140,7 @@ const save = (formValidate) => {
             }
             dialogVisible.value = false
         } else {
-            console.log('error submit!')
+            console.error('error submit!')
         }
     })
 }

@@ -31,7 +31,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 
         // 解析form
         const formMap = parserForm()
-        console.log(formMap);
+        console.log(formMap)
 
         // 填充对应的form
         formMap.forEach(form => {

@@ -112,7 +112,7 @@ const submit = (formValidate) => {
         offset: 80,
       })
     } else {
-      console.log('error submit!')
+      console.error('error submit!')
     }
   })
 }
@@ -161,8 +161,8 @@ const updateMethod = (config, index) => {
 // 配置操作 ------/\
 
 const open = async (type, strategy, index) => {
-  console.log(type, strategy, index)
-  console.log(typeData.value)
+  // console.log(type, strategy, index)
+  // console.log(typeData.value)
   formType.value = type
   if (equals(type, 'create')) {
     formTitle.value = i18n('Add') + i18n('EnBlank') + i18n('LabelType')

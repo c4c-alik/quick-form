@@ -114,7 +114,7 @@ const submit = (formValidate) => {
         offset: 80,
       })
     } else {
-      console.log('error submit!')
+      console.error('error submit!')
     }
   })
 }
