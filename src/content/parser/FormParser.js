@@ -114,6 +114,29 @@ export class FormParser {
             const control = this._findControlElement(label, config);
             if (!control) return;
 
+            // 如果有同名的字段，则调整为数组
+            if (mappings[label.textContent.trim()]) {
+                const labelArr = [mappings[label.textContent.trim()], {
+                    value: this._getElementValue(control),
+                    valueType: control.type,
+                    element: control,
+                    framework: formInfo.framework
+                }];
+                mappings[label.textContent.trim()] = labelArr;
+                return;
+            }
+
+            // 如果为数组，则添加元素
+            if (Array.isArray(mappings[label.textContent.trim()])) {
+                mappings[label.textContent.trim()].push({
+                    value: this._getElementValue(control),
+                    valueType: control.type,
+                    element: control,
+                    framework: formInfo.framework
+                });
+                return;
+            }
+
             mappings[label.textContent.trim()] = {
                 value: this._getElementValue(control),
                 valueType: control.type,
@@ -162,6 +185,7 @@ export class FormParser {
         // ...
     }
 }
+
 //
 // /* 使用示例 --------------------------------------------------- */
 // const parser = new FormParser();

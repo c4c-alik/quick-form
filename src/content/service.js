@@ -19,41 +19,57 @@ export function doFill(form) {
 
             // validate
             const mapping = form.mappings[label];
-            if (isNull(mapping) || isNull(mapping.element)) {
+            if (isNull(mapping)) {
                 return
             }
-            const element = mapping.element;
 
-            try {
-
-                // 2.1 初始输入框
-                if (equalsIgnoreCase(element.tagName, DomType.INPUT)) {
-
-                    // radio则单独处理
-                    if (element.type === DomType.RADIO) {
-                        // const radioList = getIfAbsent(radioMap, element.name, new Array)
-                        // radioList.push(element, label)
-                        return
+            if (Array.isArray(mapping)) {
+                mapping.forEach(item => {
+                    try {
+                        fillField(item.element, label)
+                    } catch (e) {
+                        console.error('Abnormal form data filling', e, item.element)
                     }
-
-                    doFillInput(element, label)
+                })
+            } else {
+                try {
+                    fillField(mapping.element, label)
+                } catch (e) {
+                    console.error('Abnormal form data filling', e, mapping.element)
                 }
-
-                // 2.2 处理文本域
-                else if (equalsIgnoreCase(element.tagName, DomType.TEXTAREA)) {
-                    Filler.fillTextarea(element, label)
-                }
-
-                // 2.3 其他类型
-                else {
-                    console.log(element.tagName)
-                }
-            } catch (e) {
-                console.error('Abnormal form data filling', e, element)
             }
         });
     } catch (e) {
         console.error('Abnormal form data filling', e)
+    }
+}
+
+function fillField(element, label) {
+    if (isNull(element)) {
+        return
+    }
+
+    // 初始输入框
+    if (equalsIgnoreCase(element.tagName, DomType.INPUT)) {
+
+        // radio则单独处理
+        if (element.type === DomType.RADIO) {
+            // const radioList = getIfAbsent(radioMap, element.name, new Array)
+            // radioList.push(element, label)
+            return
+        }
+
+        doFillInput(element, label)
+    }
+
+    // 处理文本域
+    else if (equalsIgnoreCase(element.tagName, DomType.TEXTAREA)) {
+        Filler.fillTextarea(element, label)
+    }
+
+    // 其他类型
+    else {
+        console.log(element.tagName)
     }
 }
 
