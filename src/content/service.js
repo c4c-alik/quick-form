@@ -26,14 +26,14 @@ export function doFill(form) {
             if (Array.isArray(mapping)) {
                 mapping.forEach(item => {
                     try {
-                        fillField(item.element, label)
+                        fillField(item, label)
                     } catch (e) {
                         console.error('Abnormal form data filling', e, item.element)
                     }
                 })
             } else {
                 try {
-                    fillField(mapping.element, label)
+                    fillField(mapping, label)
                 } catch (e) {
                     console.error('Abnormal form data filling', e, mapping.element)
                 }
@@ -44,77 +44,79 @@ export function doFill(form) {
     }
 }
 
-function fillField(element, label) {
-    if (isNull(element)) {
+function fillField(item, label) {
+    if (isNull(item) || isNull(item.element)) {
         return
     }
 
     // 初始输入框
-    if (equalsIgnoreCase(element.tagName, DomType.INPUT)) {
+    if (equalsIgnoreCase(item.type, DomType.TEXT)) {
+        doFillInput(item, label)
+    }
 
-        // radio则单独处理
-        if (element.type === DomType.RADIO) {
-            // const radioList = getIfAbsent(radioMap, element.name, new Array)
-            // radioList.push(element, label)
-            return
-        }
-
-        doFillInput(element, label)
+    // 单选
+    else if (item.type === DomType.RADIO) {
+        // const radioList = getIfAbsent(radioMap, element.name, new Array)
+        // radioList.push(element, label)
+        return
     }
 
     // 处理文本域
-    else if (equalsIgnoreCase(element.tagName, DomType.TEXTAREA)) {
-        Filler.fillTextarea(element, label)
+    else if (equalsIgnoreCase(item.type, DomType.TEXTAREA)) {
+        Filler.fillTextarea(item.element, label)
     }
 
     // 其他类型
     else {
-        console.log(element.tagName)
+        console.log(item.type)
     }
 }
 
-export function doFillInput(element, label) {
-    switch (element.type) {
+export function doFillInput(item, label) {
+    switch (item.type) {
         case DomType.TEXT:
         case DomType.STRING:
-            Filler.fillText(element, label)
+            Filler.fillText(item.element, label)
+            break;
+        case DomType.SELECT:
+            Filler.fillSelect(item.element, label)
             break;
         case DomType.PASSWORD:
-            Filler.fillPassword(element, label)
+            Filler.fillPassword(item.element, label)
             break;
         case DomType.NUMBER:
-            Filler.fillNumber(element, label)
+            Filler.fillNumber(item.element, label)
             break;
         case DomType.EMAIL:
-            Filler.fillEmail(element, label)
+            Filler.fillEmail(item.element, label)
             break;
         case DomType.DATE:
-            Filler.fillDate(element, label)
+            Filler.fillDate(item.element, label)
             break;
         case DomType.TIME:
-            Filler.fillTime(element, label)
+            Filler.fillTime(item.element, label)
             break;
         case DomType.DATETIME_LOCAL:
-            Filler.fillDatetimeLocal(element, label)
+            Filler.fillDatetimeLocal(item.element, label)
             break;
         case DomType.MONTH:
-            Filler.fillMonth(element, label)
+            Filler.fillMonth(item.element, label)
             break;
         case DomType.WEEK:
-            Filler.fillWeek(element, label)
+            Filler.fillWeek(item.element, label)
             break;
         case DomType.COLOR:
-            Filler.fillColor(element, label)
+            Filler.fillColor(item.element, label)
             break;
         // case DomType.FILE:
         //     Filler.fillFile(, label)
         //     break;
         case DomType.CHECKBOX:
-            Filler.fillCheckbox(element, label)
+            Filler.fillCheckbox(item.element, label)
             break;
         default: {
-            console.log('unhandled input type ', element.type)
-            Filler.fillText(element, label)
+            console.log('unhandled input type ', item.type)
+            Filler.fillText(item.element, label)
         }
     }
 }

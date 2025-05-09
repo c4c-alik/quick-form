@@ -1,3 +1,5 @@
+import * as DomType from "@/utils/DomUtils.js";
+
 export class FormParser {
     constructor() {
         this.frameworks = {
@@ -6,7 +8,7 @@ export class FormParser {
                 label: '.form-item-label label',
                 value: [
                     {
-                        type: 'text',
+                        type: DomType.TEXT,
                         css: '.ant-input'
                     }
                 ],
@@ -18,11 +20,11 @@ export class FormParser {
                 label: '.el-form-item__label',
                 value: [
                     {
-                        type: 'text',
+                        type: DomType.TEXT,
                         css: '.el-form-item__content > .el-input .el-input__wrapper .el-input__inner',
                     },
                     {
-                        type: 'select',
+                        type: DomType.SELECT,
                         css: '.el-form-item__content > .el-select .el-input__wrapper .el-input__inner',
                     }
                 ],
@@ -34,7 +36,7 @@ export class FormParser {
                 label: '.control-label',
                 value: [
                     {
-                        type: 'text',
+                        type: DomType.TEXT,
                         css: '.form-control'
                     }
                 ],
@@ -46,15 +48,15 @@ export class FormParser {
                 label: 'label',
                 value: [
                     {
-                        type: 'text',
+                        type: DomType.TEXT,
                         css: 'input'
                     },
                     {
-                        type: 'select',
+                        type: DomType.SELECT,
                         css: 'select'
                     },
                     {
-                        type: 'textarea',
+                        type: DomType.TEXTAREA,
                         css: 'textarea'
                     }
                 ],

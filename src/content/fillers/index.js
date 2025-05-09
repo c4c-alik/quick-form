@@ -5,12 +5,12 @@ import fillNumber from "./NumberFiller.js";
 import fillEmail from "./EmailFiller.js";
 import fillDate from "./DateFiller.js";
 import fillTime from "./TimeFiller.js";
-// 定义一个函数，用于填充邮箱地址
 import fillDatetimeLocal from "./DatetimeLocalFiller.js";
 import fillMonth from "./MonthFiller.js";
 import fillWeek from "./WeekFiller.js";
 import fillColor from "./ColorFiller.js";
 import fillFile from "./FileFiller.js";
+import fillSelect from "./SelectFiller.js";
 import fillCheckbox from "./CheckboxFiller.js";
 import {fillRadio} from "@/content/fillers/RadioFiller";
 
@@ -29,5 +29,6 @@ export {
     fillColor,
     fillFile,
     fillCheckbox,
-    fillRadio
+    fillRadio,
+    fillSelect
 }
