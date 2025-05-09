@@ -49,27 +49,7 @@ function fillField(item, label) {
         return
     }
 
-    // 初始输入框
-    if (equalsIgnoreCase(item.type, DomType.TEXT)) {
-        doFillInput(item, label)
-    }
-
-    // 单选
-    else if (item.type === DomType.RADIO) {
-        // const radioList = getIfAbsent(radioMap, element.name, new Array)
-        // radioList.push(element, label)
-        return
-    }
-
-    // 处理文本域
-    else if (equalsIgnoreCase(item.type, DomType.TEXTAREA)) {
-        Filler.fillTextarea(item.element, label)
-    }
-
-    // 其他类型
-    else {
-        console.log(item.type)
-    }
+    doFillInput(item, label)
 }
 
 export function doFillInput(item, label) {
@@ -80,6 +60,9 @@ export function doFillInput(item, label) {
             break;
         case DomType.SELECT:
             Filler.fillSelect(item.element, label)
+            break;
+        case DomType.TEXTAREA:
+            Filler.fillTextarea(item.element, label)
             break;
         case DomType.PASSWORD:
             Filler.fillPassword(item.element, label)

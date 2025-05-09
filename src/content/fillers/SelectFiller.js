@@ -23,7 +23,7 @@ function fillSelect(element, label) {
 
 function doFill(element, label, strategyArr) {
     // 1. 通过 aria-controls 找到下拉菜单容器
-    const selectAriaControls = "el-id-7938-124";
+    const selectAriaControls = element.getAttribute('aria-controls');
     const dropdown = document.getElementById(selectAriaControls);
 
     // 2. 获取所有选项元素（根据 Element-Plus 的 DOM 结构）
