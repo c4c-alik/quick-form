@@ -4,28 +4,60 @@ export class FormParser {
             antd: {
                 form: '.beian-render',
                 label: '.form-item-label label',
-                value: '.ant-input',
+                value: [
+                    {
+                        type: 'text',
+                        css: '.ant-input'
+                    }
+                ],
                 wrapper: '.ant-row',
                 priority: 2
             },
             element: {
                 form: '.el-form',
                 label: '.el-form-item__label',
-                value: '.el-form-item__content > .el-input input',
+                value: [
+                    {
+                        type: 'text',
+                        css: '.el-form-item__content > .el-input .el-input__wrapper .el-input__inner',
+                    },
+                    {
+                        type: 'select',
+                        css: '.el-form-item__content > .el-select .el-input__wrapper .el-input__inner',
+                    }
+                ],
                 wrapper: '.el-form-item',
                 priority: 2
             },
             bootstrap: {
                 form: '.form-horizontal',
                 label: '.control-label',
-                value: '.form-control',
+                value: [
+                    {
+                        type: 'text',
+                        css: '.form-control'
+                    }
+                ],
                 wrapper: '.form-group',
                 priority: 1
             },
             default: {
                 form: 'form',
                 label: 'label',
-                value: 'input, textarea, select',
+                value: [
+                    {
+                        type: 'text',
+                        css: 'input'
+                    },
+                    {
+                        type: 'select',
+                        css: 'select'
+                    },
+                    {
+                        type: 'textarea',
+                        css: 'textarea'
+                    }
+                ],
                 wrapper: null,
                 priority: 0
             }
@@ -97,7 +129,7 @@ export class FormParser {
 
         // 包含框架特有元素
         if (formElement.querySelector(config.label)) score += 2;
-        if (formElement.querySelector(config.value)) score += 1;
+        // if (formElement.querySelector(config.value)) score += 1;
 
         // 包裹容器检测
         if (config.wrapper && formElement.querySelector(config.wrapper)) score += 1;
@@ -111,15 +143,13 @@ export class FormParser {
         const mappings = {};
 
         formInfo.element.querySelectorAll(config.label).forEach(label => {
-            const control = this._findControlElement(label, config);
+            const control = this._findControlElement(formInfo, label, config);
             if (!control) return;
 
             // 如果有同名的字段，则调整为数组
             if (mappings[label.textContent.trim()]) {
                 const labelArr = [mappings[label.textContent.trim()], {
-                    value: this._getElementValue(control),
-                    valueType: control.type,
-                    element: control,
+                    ...this._getElementValue(control),
                     framework: formInfo.framework
                 }];
                 mappings[label.textContent.trim()] = labelArr;
@@ -129,18 +159,14 @@ export class FormParser {
             // 如果为数组，则添加元素
             if (Array.isArray(mappings[label.textContent.trim()])) {
                 mappings[label.textContent.trim()].push({
-                    value: this._getElementValue(control),
-                    valueType: control.type,
-                    element: control,
+                    ...this._getElementValue(control),
                     framework: formInfo.framework
                 });
                 return;
             }
 
             mappings[label.textContent.trim()] = {
-                value: this._getElementValue(control),
-                valueType: control.type,
-                element: control,
+                ...this._getElementValue(control),
                 framework: formInfo.framework
             };
         });
@@ -148,23 +174,66 @@ export class FormParser {
         return mappings;
     }
 
+    _matchElement(element, config) {
+        for (let elementFeature of config.value) {
+            if (element.matches(elementFeature.css)) {
+                return {
+                    type: elementFeature.type,
+                    element
+                }
+            }
+        }
+    }
+
     // 控件查找逻辑（支持多框架）
-    _findControlElement(label, config) {
+    _findControlElement(formInfo, label, config) {
         const strategies = [
             // 策略1: 使用for属性
-            () => label.htmlFor && document.getElementById(label.htmlFor),
+            () => {
+                const element = label.htmlFor && document.getElementById(label.htmlFor)
+                if (element) {
+                    return this._matchElement(element, config)
+                }
+            },
 
             // 策略2: 框架包裹容器查找
-            () => config.wrapper && label.closest(config.wrapper)?.querySelector(config.value),
+            () => {
+
+                for (let elementFeature of config.value) {
+                    const element = config.wrapper && label.closest(config.wrapper)?.querySelector(elementFeature.css)
+                    if (element) {
+                        return {
+                            type: elementFeature.type,
+                            element
+                        }
+                    }
+                }
+            },
 
             // 策略3: 父容器查找
-            () => label.parentElement.querySelector(config.value),
+            () => {
+                for (let elementFeature of config.value) {
+                    const element = label.parentElement.querySelector(elementFeature.css)
+                    if (element) {
+                        return {
+                            type: elementFeature.type,
+                            element
+                        }
+                    }
+                }
+
+            },
 
             // 策略4: 同级元素查找
             () => {
                 let sibling = label.nextElementSibling;
                 for (let i = 0; i < 3; i++) {
-                    if (sibling?.matches?.(config.value)) return sibling;
+                    if (sibling) {
+                        const retElement = this._matchElement(sibling, config)
+                        if (retElement) {
+                            return
+                        }
+                    }
                     sibling = sibling?.nextElementSibling;
                 }
                 return null;
@@ -181,8 +250,12 @@ export class FormParser {
 
     // 值获取方法（同前）
     _getElementValue(element) {
-        // 保持原有实现
-        // ...
+        if (element.type) {
+            return element
+        }
+
+        element.type = element.value.type
+        return element
     }
 }
 
