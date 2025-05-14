@@ -1,5 +1,6 @@
-import {doFill} from "./service";
+import {doFill, doFillSelect} from "./service";
 import {parserForm} from "./parser/index";
+import {isEmpty} from "@/utils/CollUtils";
 
 // chrome.storage.local.get("myParams").then((result) => {
 //     const params = result.myParams;
@@ -30,10 +31,19 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     if (request.action === "fillForm") {
 
         // 解析form
-        const formMap = parserForm()
+        let formMap = parserForm()
+        if (isEmpty(formMap)) {
+            return
+        }
         console.log(formMap)
 
-        // 填充对应的form
+        // 填充对应的form中的选项框
+        formMap.forEach(form => {
+            doFillSelect(form)
+        })
+
+        // 再重新扫描form
+        formMap = parserForm(formMap)
         formMap.forEach(form => {
             doFill(form)
         })

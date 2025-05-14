@@ -1,5 +1,4 @@
 import * as Filler from "./fillers/index.js"
-import {equalsIgnoreCase} from "@/utils/StrUtils.js";
 import * as DomType from "@/utils/DomUtils.js";
 import {isNull} from "@/utils/ObjUtils";
 
@@ -33,6 +32,55 @@ export function doFill(form) {
                 })
             } else {
                 try {
+                    fillField(mapping, label)
+                } catch (e) {
+                    console.error('Abnormal form data filling', e, mapping.element)
+                }
+            }
+        });
+    } catch (e) {
+        console.error('Abnormal form data filling', e)
+    }
+}
+
+/**
+ * 填充浏览器中的所有表单中的select框
+ * @author liuyuan
+ * @date 2025年2月5日14:22:05
+ */
+export function doFillSelect(form) {
+    try {
+        if (isNull(form)) {
+            return
+        }
+
+        // 循环填充表单中的数据
+        Object.keys(form.mappings).forEach(label => {
+
+            // validate
+            const mapping = form.mappings[label];
+            if (isNull(mapping)) {
+                return
+            }
+
+            if (Array.isArray(mapping)) {
+                mapping.forEach(item => {
+                    try {
+                        if (item.type !== DomType.SELECT) {
+                            return
+                        }
+
+                        fillField(item, label)
+                    } catch (e) {
+                        console.error('Abnormal form data filling', e, item.element)
+                    }
+                })
+            } else {
+                try {
+                    if (mapping.type !== DomType.SELECT) {
+                        return
+                    }
+
                     fillField(mapping, label)
                 } catch (e) {
                     console.error('Abnormal form data filling', e, mapping.element)
