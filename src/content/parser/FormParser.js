@@ -20,13 +20,17 @@ export class FormParser {
                 label: '.el-form-item__label',
                 value: [
                     {
+                        type: DomType.SELECT,
+                        css: '.el-form-item__content > .el-select .el-input__wrapper .el-input__inner',
+                    },
+                    {
+                        type: DomType.TEXTAREA,
+                        css: '.el-form-item__content > .el-textarea textarea',
+                    },
+                    {
                         type: DomType.TEXT,
                         css: '.el-form-item__content > .el-input .el-input__wrapper .el-input__inner',
                     },
-                    {
-                        type: DomType.SELECT,
-                        css: '.el-form-item__content > .el-select .el-input__wrapper .el-input__inner',
-                    }
                 ],
                 wrapper: '.el-form-item',
                 priority: 2
@@ -48,17 +52,17 @@ export class FormParser {
                 label: 'label',
                 value: [
                     {
-                        type: DomType.TEXT,
-                        css: 'input'
-                    },
-                    {
                         type: DomType.SELECT,
                         css: 'select'
                     },
                     {
                         type: DomType.TEXTAREA,
                         css: 'textarea'
-                    }
+                    },
+                    {
+                        type: DomType.TEXT,
+                        css: 'input'
+                    },
                 ],
                 wrapper: null,
                 priority: 0
