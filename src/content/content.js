@@ -1,6 +1,7 @@
 import {doFill, doFillSelect} from "./service";
 import {parserForm} from "./parser/index";
-import {isEmpty} from "@/utils/CollUtils";
+import {isEmpty} from "@/utils/MapUtils";
+import * as CollUtils from "@/utils/CollUtils";
 
 // chrome.storage.local.get("myParams").then((result) => {
 //     const params = result.myParams;
@@ -31,27 +32,35 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     if (request.action === "fillForm") {
 
         // 解析form
-        let formMap = parserForm()
-        if (isEmpty(formMap)) {
+        let forms = parserForm()
+        if (isEmpty(forms)) {
             return
         }
-        console.log(formMap)
+        console.log('first map formMap:', forms)
 
         // 填充对应的form中的选项框
-        formMap.forEach(form => {
+        forms.forEach(form => {
             doFillSelect(form)
         })
 
-        // 再重新扫描form
-        formMap = parserForm(formMap)
-        formMap.forEach(form => {
-            doFill(form)
-        })
-    }
+        // 如果表单发生了变化，那么就重新扫描一遍，然后填充
+        const observer = new MutationObserver((mutations, observer) => {
+            if (mutations.length > 0) {
+                const forms = parserForm([mutations[0].target])
+                forms.forEach(form => {
+                    doFill(form)
+                })
+            }
+        });
 
-    // if (request.action === "greet") {
-    //     console.log("收到消息", request.data);
-    //
-    //     sendResponse({ status: "success" }); // 可选响应
-    // }
+        // 启动监听
+        forms.forEach(form => {
+            observer.observe(form.formElement, {
+                childList: true,
+                subtree: true,
+                attributes: false,
+                characterData: false
+            });
+        });
+    }
 });

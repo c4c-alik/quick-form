@@ -25,6 +25,11 @@ export function doFill(form) {
             if (Array.isArray(mapping)) {
                 mapping.forEach(item => {
                     try {
+
+                        if (item.type === DomType.SELECT) {
+                            return
+                        }
+
                         fillField(item, label)
                     } catch (e) {
                         console.error('Abnormal form data filling', e, item.element)
@@ -32,6 +37,11 @@ export function doFill(form) {
                 })
             } else {
                 try {
+
+                    if (mapping.type === DomType.SELECT) {
+                        return
+                    }
+
                     fillField(mapping, label)
                 } catch (e) {
                     console.error('Abnormal form data filling', e, mapping.element)

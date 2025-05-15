@@ -13,3 +13,26 @@ export function getIfAbsent(map, key, defaultValue) {
         return defaultValue
     }
 }
+
+/**
+ * 检查Map是否为空（支持Map对象、普通对象、null/undefined）
+ * @param {Map|Object} map - 待检查的对象
+ * @returns {boolean} true表示空或无效输入
+ */
+export function isEmpty(map) {
+    // 处理null/undefined
+    if (map == null) return true;
+
+    // 处理Map实例
+    if (map instanceof Map) {
+        return map.size === 0;
+    }
+
+    // 处理普通对象
+    if (typeof map === 'object') {
+        return Object.keys(map).length === 0;
+    }
+
+    // 其他类型视为无效输入
+    return true;
+}

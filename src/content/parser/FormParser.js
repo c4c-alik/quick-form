@@ -1,4 +1,5 @@
 import * as DomType from "@/utils/DomUtils.js";
+import {isEmpty} from "@/utils/CollUtils";
 
 export class FormParser {
     constructor() {
@@ -71,17 +72,27 @@ export class FormParser {
     }
 
     // 主入口方法
-    getAllFormMappings() {
-        const forms = this._findAllForms();
-        return forms.map(form => ({
-            framework: form.framework,
-            formElement: form.element,
-            mappings: this._parseForm(form)
-        }));
+    getAllFormMappings(forms) {
+        const _forms = this._findAllForms(forms);
+        if (_forms.length > 0) {
+            return _forms.map(form => ({
+                framework: form.framework,
+                formElement: form.element,
+                mappings: this._parseForm(form)
+            }));
+        }
     }
 
     // 查找所有表单并识别框架
-    _findAllForms() {
+    _findAllForms(forms) {
+        if (!isEmpty(forms)) {
+            // 为每个表单识别框架
+            return forms.map(form => ({
+                element: form,
+                framework: this._detectFrameworkForForm(form)
+            }));
+        }
+
         const formElements = [];
 
         // 收集所有可能的表单容器
@@ -148,6 +159,9 @@ export class FormParser {
         const config = this.frameworks[formInfo.framework];
         const mappings = {};
 
+        console.log(formInfo, config)
+
+        console.log(formInfo.element.querySelectorAll(config.label).length)
         formInfo.element.querySelectorAll(config.label).forEach(label => {
             const control = this._findControlElement(formInfo, label, config);
             if (!control) return;
@@ -177,6 +191,7 @@ export class FormParser {
             };
         });
 
+        console.log('mappings', mappings)
         return mappings;
     }
 
