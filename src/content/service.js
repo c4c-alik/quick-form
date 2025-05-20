@@ -7,7 +7,7 @@ import {isNull} from "@/utils/ObjUtils";
  * @author liuyuan
  * @date 2025年2月5日14:22:05
  */
-export function doFill(form) {
+export function doFillTextItem(form) {
     try {
         if (isNull(form)) {
             return
@@ -58,7 +58,7 @@ export function doFill(form) {
  * @author liuyuan
  * @date 2025年2月5日14:22:05
  */
-export function doFillSelect(form) {
+export function doFillOptionItem(form) {
     try {
         if (isNull(form)) {
             return

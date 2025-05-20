@@ -1,7 +1,6 @@
-import {doFill, doFillSelect} from "./service";
-import {parserForm} from "./parser/index";
+import {doFillOptionItem, doFillTextItem} from "./service";
 import {isEmpty} from "@/utils/MapUtils";
-import * as CollUtils from "@/utils/CollUtils";
+import {parserAllForms, parserFormExcludeLabels} from "@/content/parser";
 
 // chrome.storage.local.get("myParams").then((result) => {
 //     const params = result.myParams;
@@ -21,6 +20,36 @@ document.addEventListener('contextmenu', function (event) {
     // const element = document.elementFromPoint(openContextMenuX, openContextMenuY);
 },);
 
+/**
+ * @param form 待处理form
+ */
+const handleForm = (form) => {
+    const labels = form?.mappings ? Object.keys(form.mappings) : [];
+
+    new MutationObserver((mutations, observer) => {
+        if (mutations.length <= 0) {
+            return;
+        }
+
+        // 获取到新增的表单
+        handleForm(parserFormExcludeLabels([mutations[0].target], labels))
+
+        // 关闭监控
+        observer.disconnect()
+    }).observe(form.formElement, {
+        childList: true,
+        subtree: true,
+        attributes: false,
+        characterData: false
+    });
+
+    // 首先填充form中的选项字段，因为选完之后可能会弹出新的表单项
+    doFillOptionItem(form)
+
+    // 填充非选项字段
+    doFillTextItem(form)
+}
+
 
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 
@@ -32,35 +61,15 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     if (request.action === "fillForm") {
 
         // 解析form
-        let forms = parserForm()
+        let forms = parserAllForms()
         if (isEmpty(forms)) {
             return
         }
-        console.log('first map formMap:', forms)
+        console.log('formMap:', forms)
 
-        // 填充对应的form中的选项框
+        // 处理form
         forms.forEach(form => {
-            doFillSelect(form)
-        })
-
-        // 如果表单发生了变化，那么就重新扫描一遍，然后填充
-        const observer = new MutationObserver((mutations, observer) => {
-            if (mutations.length > 0) {
-                const forms = parserForm([mutations[0].target])
-                forms.forEach(form => {
-                    doFill(form)
-                })
-            }
-        });
-
-        // 启动监听
-        forms.forEach(form => {
-            observer.observe(form.formElement, {
-                childList: true,
-                subtree: true,
-                attributes: false,
-                characterData: false
-            });
+            handleForm(form)
         });
     }
 });

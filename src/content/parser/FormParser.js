@@ -1,5 +1,6 @@
 import * as DomType from "@/utils/DomUtils.js";
-import {isEmpty} from "@/utils/CollUtils";
+import {containsElement, isEmpty} from "@/utils/CollUtils";
+import {equals} from "@/utils/StrUtils";
 
 export class FormParser {
     constructor() {
@@ -72,13 +73,13 @@ export class FormParser {
     }
 
     // 主入口方法
-    getAllFormMappings(forms) {
+    getAllFormMappings(forms, excludeLabels) {
         const _forms = this._findAllForms(forms);
         if (_forms.length > 0) {
             return _forms.map(form => ({
                 framework: form.framework,
                 formElement: form.element,
-                mappings: this._parseForm(form)
+                mappings: this._parseForm(form, excludeLabels)
             }));
         }
     }
@@ -116,6 +117,7 @@ export class FormParser {
         const candidates = [];
 
         // 检查所有框架特征
+        console.log(formElement)
         Object.entries(this.frameworks).forEach(([name, config]) => {
             const isFormMatch = formElement.matches(config.form);
             const hasFrameworkLabel = formElement.querySelector(config.label);
@@ -155,14 +157,17 @@ export class FormParser {
     }
 
     // 解析单个表单
-    _parseForm(formInfo) {
+    _parseForm(formInfo, excludeLabels) {
         const config = this.frameworks[formInfo.framework];
         const mappings = {};
 
-        console.log(formInfo, config)
-
-        console.log(formInfo.element.querySelectorAll(config.label).length)
         formInfo.element.querySelectorAll(config.label).forEach(label => {
+            // 过滤掉指定label
+            if (!isEmpty(excludeLabels) && containsElement(excludeLabels, label.textContent.trim())) {
+                return;
+            }
+
+            // 校验是否找到对应的控件
             const control = this._findControlElement(formInfo, label, config);
             if (!control) return;
 
