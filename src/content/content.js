@@ -24,30 +24,37 @@ document.addEventListener('contextmenu', function (event) {
  * @param form 待处理form
  */
 const handleForm = (form) => {
-    const labels = form?.mappings ? Object.keys(form.mappings) : [];
+    let observe = null;
+    try {
+        const labels = form?.mappings ? Object.keys(form.mappings) : [];
+        observe = new MutationObserver((mutations, observer) => {
+            if (mutations.length <= 0) {
+                return;
+            }
 
-    new MutationObserver((mutations, observer) => {
-        if (mutations.length <= 0) {
-            return;
+            // 获取到新增的表单
+            handleForm(parserFormExcludeLabels(mutations[0].target, labels))
+        })
+        observe.observe(form.formElement, {
+            childList: true,
+            subtree: true,
+            attributes: false,
+            characterData: false
+        })
+
+        // 首先填充form中的选项字段，因为选完之后可能会弹出新的表单项
+        doFillOptionItem(form)
+
+        // 填充非选项字段
+        doFillTextItem(form)
+
+    } finally {
+        if (observe != null) {
+            setTimeout(() => {
+                observe.disconnect()
+            }, 1000)
         }
-
-        // 获取到新增的表单
-        handleForm(parserFormExcludeLabels([mutations[0].target], labels))
-
-        // 关闭监控
-        observer.disconnect()
-    }).observe(form.formElement, {
-        childList: true,
-        subtree: true,
-        attributes: false,
-        characterData: false
-    });
-
-    // 首先填充form中的选项字段，因为选完之后可能会弹出新的表单项
-    doFillOptionItem(form)
-
-    // 填充非选项字段
-    doFillTextItem(form)
+    }
 }
 
 

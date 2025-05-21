@@ -1,6 +1,5 @@
 import * as DomType from "@/utils/DomUtils.js";
 import {containsElement, isEmpty} from "@/utils/CollUtils";
-import {equals} from "@/utils/StrUtils";
 
 export class FormParser {
     constructor() {
@@ -117,7 +116,7 @@ export class FormParser {
         const candidates = [];
 
         // 检查所有框架特征
-        console.log(formElement)
+        console.log('formElement', formElement, formElement.matched)
         Object.entries(this.frameworks).forEach(([name, config]) => {
             const isFormMatch = formElement.matches(config.form);
             const hasFrameworkLabel = formElement.querySelector(config.label);
