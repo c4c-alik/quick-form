@@ -1,79 +1,68 @@
-import { contains, isBlank } from '@/utils/StrUtils'
+import {contains, isBlank} from '@/utils/StrUtils'
 import en from './en'
 import zh from './zh'
-import { isNull } from '@/utils/ObjUtils'
+import {ref} from 'vue' // 引入响应式对象
 
+// 改为响应式语言状态
 let key = 'language'
-let local = null;
-export const setLocal = (_local) => {
+const currentLocal = ref(null)
+
+export const i18n = (key) => {
+    if (!currentLocal.value) return key // 初始化保护
+
+    const localeData = currentLocal.value === 'zh-cn' ? zh : en
+    return localeData[key]
+}
+
+// 统一异步获取语言设置
+export const initLanguage = async () => {
+    let storedLang
+
+    console.log('111', new Date())
+    if (process.env.VUE_APP_CHROME_DEV) {
+        storedLang = localStorage.getItem(key)
+    } else {
+        const result = await new Promise(resolve =>
+            chrome.storage.local.get([key], resolve)
+        )
+        storedLang = result.language
+    }
+    console.log('222', new Date())
+
+    // 自动检测逻辑
+    const finalLang = storedLang || navigator.language
+    currentLocal.value = finalLang.includes('zh') ? 'zh-cn' : 'en-us'
+
+    // 存储检测结果
+    if (process.env.VUE_APP_CHROME_DEV) {
+        localStorage.setItem(key, currentLocal.value)
+    } else {
+        await chrome.storage.local.set({language: currentLocal.value})
+    }
+    console.log('333', new Date())
+
+    return currentLocal.value
+}
+
+export const setLocal = async (_local) => {
     if (isBlank(_local)) {
-        local = 'en-us'
+        currentLocal.value = 'en-us'
         return
     }
 
     if (contains(_local, 'zh')) {
-        local = 'zh-cn'
+        currentLocal.value = 'zh-cn'
     } else {
-        local = 'en-us'
+        currentLocal.value = 'en-us'
     }
 
     if (process.env.VUE_APP_CHROME_DEV) {
-        localStorage.setItem(key, local)
+        localStorage.setItem(key, currentLocal.value)
     } else {
-        return new Promise((resolve, reject) => {
-            chrome.storage.local.set({ [key]: local });
-        });
+        await chrome.storage.local.set({[key]: currentLocal.value});
     }
 }
 
-export const getLocal = (callback) => {
-    if (!isBlank(local)) {
-        callback(local)
-        return;
-    }
-
-    if (process.env.VUE_APP_CHROME_DEV) {
-        local = localStorage.getItem(key)
-        if (isNull(local)) {
-            setLocal(navigator.language);
-            callback(local)
-        } else {
-            callback(local)
-        }
-    } else {
-        chrome.storage.local.get([key], (result) => {
-            local = result[key]
-            if (isNull(local)) {
-                setLocal(navigator.language);
-                callback(local)
-            } else {
-                callback(local)
-            }
-        });
-    }
-}
-
-const translate = (_key) => {
-    let result
-    if (local === 'zh-cn') {
-        result = zh[_key]
-        if (isNull(result)) {
-            return _key
-        } else {
-            return result
-        }
-    } else if (local === 'en-us') {
-        result = en[_key]
-        if (isNull(result)) {
-            return _key
-        } else {
-            return result
-        }
-    } else {
-        return _key
-    }
-}
-
-export const i18n = (_key) => {
-    return translate(_key)
+export const getLocal = () => {
+    return currentLocal.value
 }

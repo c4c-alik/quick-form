@@ -4,7 +4,7 @@
     <div class="header">
 
       <div class="logo">
-        <img src="../../public/icons/icon48.png" alt="Quick Form" />
+        <img src="../../public/icons/icon48.png" alt="Quick Form"/>
         <span>Quick-Form</span>
       </div>
 
@@ -13,22 +13,22 @@
         <div class="other-menu">
           <div class="other-menu-item" @click="openOptionsPage">
             <div class="item-label">
-              <img src="../assets/svg/expand.svg" :alt="expand" />
+              <img src="../assets/svg/expand.svg" :alt="expand"/>
             </div>
           </div>
           <div class="other-menu-item" @click="showLanguage">
             <div class="item-label">
-              <img :src="languageIcon" :alt="language" />
+              <img :src="languageIcon" :alt="language"/>
               <svg t="1743746749899" class="icon" viewBox="0 0 1024 1024" version="1.1"
-                xmlns="http://www.w3.org/2000/svg" p-id="36671" width="10" height="10">
+                   xmlns="http://www.w3.org/2000/svg" p-id="36671" width="10" height="10">
                 <path
-                  d="M200.244254 256.000026C171.392145 256.000026 148.806558 290.905626 165.843663 316.012038 282.753452 487.978161 390.186299 640.98432 507.096088 812.886394 524.198469 838.056854 558.860165 838.377089 575.962546 813.206628 692.872333 641.240508 804.299456 489.387194 921.209248 317.357024 929.825715 304.739776 929.499334 292.378707 924.146682 282.387379 919.316237 267.912762 906.130432 256.000026 884.32816 256.000026L200.244254 256.000026Z"
-                  fill="#c2edce" p-id="36672"></path>
+                    d="M200.244254 256.000026C171.392145 256.000026 148.806558 290.905626 165.843663 316.012038 282.753452 487.978161 390.186299 640.98432 507.096088 812.886394 524.198469 838.056854 558.860165 838.377089 575.962546 813.206628 692.872333 641.240508 804.299456 489.387194 921.209248 317.357024 929.825715 304.739776 929.499334 292.378707 924.146682 282.387379 919.316237 267.912762 906.130432 256.000026 884.32816 256.000026L200.244254 256.000026Z"
+                    fill="#c2edce" p-id="36672"></path>
               </svg>
             </div>
             <ul class="language-list" ref="languageListRef">
               <li v-for="item in languageList" :key="item.name" @click="changeLanguage(item.name)">
-                <img :src="item.icon" :alt="item.name" />
+                <img :src="item.icon" :alt="item.name"/>
               </li>
             </ul>
           </div>
@@ -112,20 +112,16 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
-import { i18n, getLocal, setLocal } from '@/i18n/index.js'
-import { onMounted } from 'vue'
-import { isBlank } from '@/utils/StrUtils'
-import { useRouter } from 'vue-router'
+import {computed, onMounted, ref} from 'vue'
+import {getLocal, setLocal} from '@/i18n/index.js'
+import {isBlank} from '@/utils/StrUtils'
+import {useRouter} from 'vue-router'
 
 const router = useRouter()
 const navMenuRef = ref(null)
 const languageListRef = ref(null)
 const expand = ref(false)
-const localLanguage = ref('')
-getLocal((language) => {
-  localLanguage.value = language
-})
+const localLanguage = ref(getLocal())
 
 const languageList = ref([
   {
@@ -160,12 +156,9 @@ const loadIcon = async (name) => {
   languageList.value.find(item => item.name === name).icon = module.default
 };
 
-const changeLanguage = (name) => {
-  setLocal(name)
-  getLocal((language) => {
-    localLanguage.value = language
-    window.location.reload()
-  })
+const changeLanguage = async (name) => {
+  await setLocal(name)
+  window.location.reload()
 }
 
 const chooseMenu = () => {
@@ -197,7 +190,7 @@ const openOptionsPage = () => {
       // 获取 Options 页面的完整 URL
       const optionsUrl = chrome.runtime.getURL('options.html');
       // 在新标签页中打开
-      chrome.tabs.create({ url: optionsUrl });
+      chrome.tabs.create({url: optionsUrl});
     }
   }
 }
