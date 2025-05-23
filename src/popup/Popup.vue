@@ -1,5 +1,5 @@
 <template>
-  <div class="popup" id="app">
+  <div class="popup">
 
     <div class="header">
 

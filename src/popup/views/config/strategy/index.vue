@@ -1,6 +1,6 @@
 <template>
   <div class="strategy">
-    <div class="small-show">
+    <div class="small-show" v-if="mountSource === 'popup'">
       <el-card shadow="never" class="table-search">
         <el-button @click="openForm('create')" :icon="CirclePlus">
           <span>
@@ -11,19 +11,20 @@
 
       <el-card shadow="never">
         <el-table :data="tableData" :empty-text="i18n('NoData')" header-align="center" align="center" stripe>
-          <el-table-column min-width="180" prop="name" :label="i18n('StrategyName')" header-align="center" align="center" />
+          <el-table-column min-width="180" prop="name" :label="i18n('StrategyName')" header-align="center"
+                           align="center"/>
           <el-table-column width="80" prop="enable" :label="i18n('Enable')" header-align="center" align="center">
             <template #default="scope">
-              <el-switch v-model="scope.row.enable" active-color="#13ce66" size="small" />
+              <el-switch v-model="scope.row.enable" active-color="#13ce66" size="small"/>
             </template>
           </el-table-column>
           <el-table-column width="120" :label="i18n('Operation')" header-align="center" align="center">
             <template #default="scope">
               <el-tooltip content="Edit" placement="top-end">
-                <el-button size="small" circle :icon="Edit" @click="openForm('update', scope.row, scope.$index)" />
+                <el-button size="small" circle :icon="Edit" @click="openForm('update', scope.row, scope.$index)"/>
               </el-tooltip>
               <el-tooltip effect="dark" content="Delete" placement="top-end">
-                <el-button size="small" circle type="danger" :icon="Delete" @click="handleDelete(scope.$index)" />
+                <el-button size="small" circle type="danger" :icon="Delete" @click="handleDelete(scope.$index)"/>
               </el-tooltip>
 
             </template>
@@ -32,9 +33,9 @@
       </el-card>
     </div>
 
-    <div class="large-show">
+    <div class="large-show" v-else>
       <el-card shadow="never" class="table-search">
-        <el-input style="width: 240px" :placeholder="i18n('PleaseEnter')" :suffix-icon="Search" />
+        <el-input style="width: 240px" :placeholder="i18n('PleaseEnter')" :suffix-icon="Search"/>
         <el-button color="#c2edce" @click="openForm('create')" :icon="CirclePlus">
           <span>
             {{ i18n('Create') }}
@@ -74,30 +75,19 @@
 </template>
 
 <script setup>
-import { equalsIgnoreCase } from '@/utils/StrUtils'
+import {equalsIgnoreCase} from '@/utils/StrUtils'
 import StrategyDrawer from "./StrategyDrawer.vue";
-import {
-  Edit,
-  Delete,
-  Search,
-  CirclePlus
-} from '@element-plus/icons-vue'
-import { ElCard, ElTable, ElTableColumn, ElSwitch, ElButton, ElTooltip, ElInput } from 'element-plus'
-import { ref, toRaw } from 'vue'
+import {CirclePlus, Delete, Edit, Search} from '@element-plus/icons-vue'
+import {ElButton, ElCard, ElInput, ElSwitch, ElTable, ElTableColumn, ElTooltip} from 'element-plus'
+import {inject, onMounted, ref, toRaw} from 'vue'
 import * as StrategyStorage from '@/popup/storage/StrategyStorage'
-import { isNull } from "@/utils/ObjUtils";
-import { i18n } from '@/i18n/index.js'
+import {isNull} from "@/utils/ObjUtils";
+import {i18n} from '@/i18n/index.js'
+const mountSource = inject('source')
 
 const drawerRef = ref({})
 const tableData = ref([])
 
-StrategyStorage.getItem((strategies) => {
-  if (isNull(strategies)) {
-    tableData.value = []
-  } else {
-    tableData.value = JSON.parse(JSON.stringify(strategies))
-  }
-})
 
 /**
  * @description: 打开表单
@@ -113,23 +103,31 @@ const openForm = (type, strategy, index) => {
   }
 }
 
-const createStrategy = (strategy) => {
+const createStrategy = async (strategy) => {
   strategy['enable'] = true
   strategy['createTime'] = new Date().toLocaleString()
   tableData.value.push(strategy)
-  StrategyStorage.setItem(toRaw(tableData.value))
+  await StrategyStorage.setItem(toRaw(tableData.value))
 }
 
-const updateStrategy = (strategy, index) => {
+const updateStrategy = async (strategy, index) => {
   tableData.value[index] = strategy
-  StrategyStorage.setItem(toRaw(tableData.value))
+  await StrategyStorage.setItem(toRaw(tableData.value))
 }
 
-const handleDelete = (index) => {
+const handleDelete = async (index) => {
   tableData.value.splice(index, 1)
-  console.log('handleDelete', toRaw(tableData.value))
-  StrategyStorage.setItem(toRaw(tableData.value))
+  await StrategyStorage.setItem(toRaw(tableData.value))
 }
+
+onMounted(async () => {
+  const strategyArr = await StrategyStorage.getItem()
+  if (isNull(strategyArr)) {
+    tableData.value = []
+  } else {
+    tableData.value = JSON.parse(JSON.stringify(strategyArr))
+  }
+})
 
 </script>
 
@@ -174,18 +172,15 @@ const handleDelete = (index) => {
   }
 
   .large-show {
+    height: 100%;
+    display: block !important;
+
     .table-search:deep(.el-card__body) {
       display: flex;
       justify-content: end;
       gap: 20px;
       align-items: center;
     }
-  }
-
-
-  .large-show {
-    height: 100%;
-    display: block !important;
   }
 
   .small-show {

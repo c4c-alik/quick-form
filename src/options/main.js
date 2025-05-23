@@ -1,4 +1,4 @@
-import {createApp} from 'vue';
+import {createApp, provide} from 'vue';
 import Popup from '../popup/Popup.vue';
 import Router from '../popup/router';
 import '../assets/styles/variables.scss' // 全局样式
@@ -12,10 +12,10 @@ async function bootstrap() {
     if (isNull(local)) {
         local = await initLanguage()
     }
-    console.log(local)
 
     // 2. 再创建Vue实例
     const app = createApp(Popup)
+    provide('source', 'option')
 
     // 3. 挂载路由等插件
     app.use(Router)

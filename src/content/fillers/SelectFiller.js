@@ -11,14 +11,14 @@ import RandExp from "randexp";
  * @author liuyuan
  * @date 2025年2月5日14:45:13
  */
-function fillSelect(element, label) {
-    getItem((strategyArr) => {
-        // 填充
-        doFill(element, label, strategyArr)
+async function fillSelect(element, label) {
 
-        // 创建input事件，触发更新
-        element.dispatchEvent(new Event("input", {bubbles: true}));
-    })
+    const strategyArr = await getItem()
+    // 填充
+    doFill(element, label, strategyArr)
+
+    // 创建input事件，触发更新
+    element.dispatchEvent(new Event("input", {bubbles: true}));
 }
 
 function doFill(element, label, strategyArr) {

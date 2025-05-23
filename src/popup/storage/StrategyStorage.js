@@ -1,13 +1,13 @@
-import { isNull } from "@/utils/ObjUtils"
-import { isEmpty } from "@/utils/CollUtils"
-import { i18n } from "@/i18n/index"
+import {isNull} from "@/utils/ObjUtils"
+import {isEmpty} from "@/utils/CollUtils"
+import {i18n} from "@/i18n/index"
 
 const key = 'strategies'
 
 let cache = null
 let update = false
 
-export const setItem = (value) => {
+export const setItem = async (value) => {
     // console.log('storage setItem', JSON.stringify(cache), JSON.stringify(value), JSON.stringify(cache) === JSON.stringify(value))
     if (cache != null && value != null && JSON.stringify(cache) === JSON.stringify(value)) {
         return
@@ -17,52 +17,31 @@ export const setItem = (value) => {
         localStorage.setItem(key, JSON.stringify(value))
         cache = value
     } else {
-        return new Promise((resolve, reject) => {
-            chrome.storage.local.set({ [key]: JSON.parse(JSON.stringify(value)) }, () => {
-                if (chrome.runtime.lastError) {
-                    reject(chrome.runtime.lastError);
-                } else {
-                    cache = JSON.parse(JSON.stringify(value))
-                    // 向content.js 发送消息
-                    // chrome.tabs.query({active: true}, (tabs) => {
-                    //     console.log(tabs[0])
-                    //     chrome.tabs.sendMessage(tabs[0].id, {
-                    //         action: "greet",
-                    //         data: cache
-                    //     }, (response) => {
-                    //         if (chrome.runtime.lastError) {
-                    //             console.error("[quick-form] message send error:", chrome.runtime.lastError);
-                    //             return;
-                    //         }
-                    //         console.log("[quick-form] recived message from content script:", response);
-                    //     });
-                    // });
-                    resolve();
-                }
-            });
-        });
+        await chrome.storage.local.set({'strategies': JSON.parse(JSON.stringify(value))})
+        cache = value
     }
 }
 
-export const getItem = (callback) => {
+export const getItem = async () => {
     if (process.env.VUE_APP_CHROME_DEV) {
         cache = localStorage.getItem(key)
         if (isNull(cache)) {
             return null
         }
-        return callback(JSON.parse(cache))
+        return JSON.parse(cache)
     } else {
-        chrome.storage.local.get([key], (result) => {
-            cache = result[key]
-            callback(cache);
-        });
+        const result = await new Promise(resolve =>
+            chrome.storage.local.get([key], resolve)
+        )
+        return result[key]
     }
 }
 
 
-const initStrategy = () => {
-    !process.env.VUE_APP_CHROME_DEV && getItem((strategies) => {
-        if (isEmpty(strategies)) {
+const initStrategy = async () => {
+    if (!process.env.VUE_APP_CHROME_DEV) {
+        const strategyArr = await getItem()
+        if (isEmpty(strategyArr)) {
             const strategy = [
                 {
                     "name": i18n('PersonalInfo'),
@@ -108,9 +87,10 @@ const initStrategy = () => {
                     "enable": true,
                     "createTime": "2025/4/6 11:49:58"
                 }
-            ]    
-            setItem(strategy)
+            ]
+            await setItem(strategy)
         }
-    })
+    }
 }
-initStrategy()
+
+await initStrategy()

@@ -3,28 +3,28 @@
     <el-menu default-active="2" :collapse="isCollapse" @open="handleOpen" @close="handleClose">
       <el-menu-item index="1" @click="toggleMenu">
         <el-icon color="#388087">
-          <expand v-if="isCollapse" />
-          <fold v-else />
+          <expand v-if="isCollapse"/>
+          <fold v-else/>
         </el-icon>
         <template #title>
-          <span v-if="isCollapse">{{ i18n('Expand') + i18n('EnBlank') + i18n('Menu')}}</span>
-          <span v-else>{{ i18n('Fold') + i18n('EnBlank') + i18n('Menu')}}</span>
+          <span v-if="isCollapse">{{ i18n('Expand') + i18n('EnBlank') + i18n('Menu') }}</span>
+          <span v-else>{{ i18n('Fold') + i18n('EnBlank') + i18n('Menu') }}</span>
         </template>
       </el-menu-item>
-      <router-link to="/config/strategy">
+      <router-link to="/config/strategy?flag=true">
         <el-menu-item index="2">
           <el-icon color="#388087">
-            <edit-pen />
+            <edit-pen/>
           </el-icon>
           <template #title>{{ i18n('Fill') + i18n('EnBlank') + i18n('Strategy') }}</template>
         </el-menu-item>
       </router-link>
-      <router-link to="/config/labeltype">
+      <router-link to="/config/labeltype?flag=true">
         <el-menu-item index="3">
           <el-icon color="#388087">
-            <price-tag />
+            <price-tag/>
           </el-icon>
-          <template #title>{{ i18n('Label') + i18n('EnBlank') + i18n('Type')}}</template>
+          <template #title>{{ i18n('Label') + i18n('EnBlank') + i18n('Type') }}</template>
         </el-menu-item>
       </router-link>
     </el-menu>
@@ -36,15 +36,15 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import {ref} from 'vue'
 import {
   Expand,
   Fold,
   EditPen,
   PriceTag
 } from '@element-plus/icons-vue'
-import { ElMenu, ElMenuItem, ElIcon } from 'element-plus'
-import { i18n } from '@/i18n/index.js'
+import {ElMenu, ElMenuItem, ElIcon} from 'element-plus'
+import {i18n} from '@/i18n/index.js'
 
 const isCollapse = ref(true)
 const contentRef = ref({})

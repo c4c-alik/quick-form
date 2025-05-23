@@ -18,7 +18,6 @@ export const i18n = (key) => {
 export const initLanguage = async () => {
     let storedLang
 
-    console.log('111', new Date())
     if (process.env.VUE_APP_CHROME_DEV) {
         storedLang = localStorage.getItem(key)
     } else {
@@ -27,7 +26,6 @@ export const initLanguage = async () => {
         )
         storedLang = result.language
     }
-    console.log('222', new Date())
 
     // 自动检测逻辑
     const finalLang = storedLang || navigator.language
@@ -37,9 +35,8 @@ export const initLanguage = async () => {
     if (process.env.VUE_APP_CHROME_DEV) {
         localStorage.setItem(key, currentLocal.value)
     } else {
-        await chrome.storage.local.set({language: currentLocal.value})
+        await chrome.storage.local.set({'language': currentLocal.value})
     }
-    console.log('333', new Date())
 
     return currentLocal.value
 }
