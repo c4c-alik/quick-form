@@ -12,8 +12,10 @@
             <el-card shadow="never">
                 <el-table :data="tableData" :empty-text="i18n('NoData')" header-align="center" align="center" stripe>
                     <el-table-column min-width="180" prop="name" :label="i18n('StrategyName')" header-align="center"
+                                     :formatter="dateFormatter"
                                      align="center"/>
                     <el-table-column width="80" prop="enable" :label="i18n('Enable')" header-align="center"
+                                     :formatter="dateFormatter"
                                      align="center">
                         <template #default="scope">
                             <el-switch v-model="scope.row.enable" active-color="#13ce66" size="small"/>
@@ -49,9 +51,9 @@
             <el-card shadow="never" class="table-search">
                 <el-input style="width: 240px" :placeholder="i18n('PleaseEnter')" :suffix-icon="Search"/>
                 <el-button color="#c2edce" @click="openForm('create')" :icon="CirclePlus">
-          <span>
-            {{ i18n('Create') }}
-          </span>
+                    <span>
+                        {{ i18n('Create') }}
+                    </span>
                 </el-button>
             </el-card>
 
@@ -59,16 +61,20 @@
                 <el-table :data="tableData" :empty-text="i18n('NoData')" stripe>
                     <el-table-column min-width="200" max-width="300" prop="name" :label="i18n('StrategyName')"
                                      header-align="center"
+                                     :formatter="dateFormatter"
                                      align="center"/>
                     <el-table-column width="80" prop="enable" :label="i18n('Enable')" header-align="center"
+                                     :formatter="dateFormatter"
                                      align="center">
                         <template #default="scope">
                             <el-switch v-model="scope.row.enable" active-color="#13ce66" size="small"/>
                         </template>
                     </el-table-column>
                     <el-table-column min-width="380" prop="desc" header-align="center" align="center"
+                                     :formatter="dateFormatter"
                                      :label="i18n('Description')"/>
                     <el-table-column width="180" prop="createTime" header-align="center" align="center"
+                                     :formatter="dateFormatter"
                                      :label="i18n('Create') + i18n('EnBlank') + i18n('Time')"/>
                     <el-table-column width="220" :label="i18n('Operation')" header-align="center" align="center">
                         <template #default="scope">
@@ -110,6 +116,7 @@ import {inject, onMounted, ref, toRaw} from 'vue'
 import * as StrategyStorage from '@/popup/storage/StrategyStorage'
 import {isNull} from "@/utils/ObjUtils";
 import {i18n} from '@/i18n/index.js'
+import {dateFormatter} from "@/utils/BeautifulUtils";
 
 const mountSource = inject('source')
 

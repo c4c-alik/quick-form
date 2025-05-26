@@ -3,11 +3,13 @@
         <el-form :model="methodData" label-suffix=":" :rules="rules" ref="formRef" labelPosition="top">
 
             <el-form-item :label="i18n('Method')" prop="method" :label-width="formLabelWidth">
-                <el-select autocomplete="off" :no-data-text="i18n('NoData')" v-model="methodData.method" :placeholder="i18n('PleaseSelectA') + i18n('Method')"
-                    @change="handleChange">
+                <el-select autocomplete="off" :no-data-text="i18n('NoData')" v-model="methodData.method"
+                           :placeholder="i18n('PleaseSelectA') + i18n('Method')"
+                           @change="handleChange">
                     <el-tooltip v-for="item in methodOptions" :key="item.value" :disabled="item.enable"
-                        :content="item.value + ' exists'" placement="right-start" effect="light">
-                        <el-option :key="item.value" :label="i18n(item.value)" :value="item.value" :disabled="!item.enable" />
+                                :content="item.value + ' exists'" placement="right-start" effect="light">
+                        <el-option :key="item.value" :label="i18n(item.value)" :value="item.value"
+                                   :disabled="!item.enable"/>
                     </el-tooltip>
                 </el-select>
             </el-form-item>
@@ -18,7 +20,7 @@
                     <span class="text-700">{{ i18n('Elements') }}</span>
                 </template>
                 <el-input autocomplete="off" v-model="methodData.data"
-                    :placeholder="i18n('MultipleElementsAreSeparatedByEnglishCommas')" />
+                          :placeholder="i18n('MultipleElementsAreSeparatedByEnglishCommas')"/>
             </el-form-item>
 
             <!-- 合并生成 -->
@@ -28,23 +30,34 @@
                 </template>
                 <template #default>
                     <el-table :data="methodData.data" :empty-text="i18n('NoData')" min-height="300">
-                        <el-table-column type="index" :label="i18n('Serial')" width="70" align="center" />
+                        <el-table-column type="index" :label="i18n('Serial')" width="70" align="center"/>
                         <el-table-column prop="value" :label="i18n('Element')" min-width="120" align="center">
                             <template #default="scope">
                                 <el-input autocomplete="off" v-model="scope.row.value"
-                                          :placeholder="i18n('PleaseEnterAn') + i18n('Element')" />
+                                          :placeholder="i18n('PleaseEnterAn') + i18n('Element')"/>
                             </template>
                         </el-table-column>
                         <el-table-column fixed="right" :label="i18n('Operation')" width="120" align="center">
                             <template #default="scope">
-                                <el-button text bg type="danger" size="small" @click.prevent="delElement(scope.$index)">
-                                    {{ i18n('Delete') }}
-                                </el-button>
+                                <el-popconfirm
+                                        confirm-button-text="Yes"
+                                        cancel-button-text="No"
+                                        :icon="InfoFilled"
+                                        icon-color="#626AEF"
+                                        :title="i18n('AreYouSureToDeleteThis')"
+                                        @confirm="delElement(scope.$index)"
+                                >
+                                    <template #reference>
+                                        <el-button text bg type="danger" size="small">
+                                            {{ i18n('Delete') }}
+                                        </el-button>
+                                    </template>
+                                </el-popconfirm>
                             </template>
                         </el-table-column>
                     </el-table>
                     <el-button class="mt-4" style="width: 100%" @click="addElement">
-                      {{ i18n('Add') + i18n('EnBlank') + i18n('Config') }}
+                        {{ i18n('Add') + i18n('EnBlank') + i18n('Config') }}
                     </el-button>
                 </template>
             </el-form-item>
@@ -55,9 +68,13 @@
                     <span class="text-700">{{ i18n('Expression') }}</span>
                 </template>
                 <div style="display: flex; gap:20px">
-                    <el-input autocomplete="off" v-model="methodData.data" :placeholder="i18n('PleaseEnterAn') + i18n('Expression')"
-                        style="width: 380px" />
-                    <el-button type="success" plain @click="testExpression(methodData.data)">{{ i18n('Test') }}</el-button>
+                    <el-input autocomplete="off" v-model="methodData.data"
+                              :placeholder="i18n('PleaseEnterAn') + i18n('Expression')"
+                              style="width: 380px"/>
+                    <el-button type="success" plain @click="testExpression(methodData.data)">{{
+                        i18n('Test')
+                        }}
+                    </el-button>
                 </div>
             </el-form-item>
         </el-form>
@@ -72,12 +89,25 @@
     </el-dialog>
 </template>
 <script setup>
-import { ref, reactive } from 'vue'
-import { ElButton, ElInput, ElDialog, ElForm, ElFormItem, ElTable, ElTableColumn, ElSelect, ElOption, ElTooltip, ElNotification } from "element-plus";
-import { equals, isBlank } from '@/utils/StrUtils';
-import { Method } from "@/utils/Constants"
+import {ref, reactive} from 'vue'
+import {
+    ElButton,
+    ElInput,
+    ElDialog,
+    ElForm,
+    ElFormItem,
+    ElTable,
+    ElTableColumn,
+    ElSelect,
+    ElOption,
+    ElTooltip,
+    ElNotification
+} from "element-plus";
+import {InfoFilled} from '@element-plus/icons-vue'
+import {equals, isBlank} from '@/utils/StrUtils';
+import {Method} from "@/utils/Constants"
 import RandExp from "randexp";
-import { i18n } from '@/i18n/index.js'
+import {i18n} from '@/i18n/index.js'
 
 const formRef = ref()
 const formType = ref('create')
@@ -90,7 +120,7 @@ const initData = {
     method: '',
     data: '',
 }
-const methodData = ref({ ...initData })
+const methodData = ref({...initData})
 const methodOptions = [
     {
         enable: true,
@@ -125,7 +155,7 @@ const rules = reactive({
             trigger: 'blur',
         },
     ],
-    expression: [{ validator: checkExpression, trigger: 'blur' }],
+    expression: [{validator: checkExpression, trigger: 'blur'}],
 })
 
 const emit = defineEmits(['createMethod', 'updateMethod'])
@@ -154,7 +184,7 @@ const handleChange = (value) => {
 }
 
 const addElement = () => {
-    methodData.value.data.push({ serial: '', value: '' })
+    methodData.value.data.push({serial: '', value: ''})
 }
 
 const delElement = (index) => {
@@ -188,34 +218,34 @@ const open = async (_type, _existMethods, _config, _index) => {
 
     if (equals(formType.value, 'create')) {
         formTitle.value = i18n('Add') + i18n('EnBlank') + i18n('Config')
-        methodData.value = { ...initData }
+        methodData.value = {...initData}
         formIndex.value = 0
     } else {
         formTitle.value = i18n('Update') + i18n('EnBlank') + i18n('Config')
-        methodData.value = { ..._config }
+        methodData.value = {..._config}
         formIndex.value = _index
     }
     dialogVisible.value = true
 }
-defineExpose({ open })
+defineExpose({open})
 </script>
 
 <style lang="scss" scoped>
 // 修改提示框的颜色
 :deep(.el-popper) {
-    background-color: white !important;
-    border-color: blue !important;
-    color: black !important;
+  background-color: white !important;
+  border-color: blue !important;
+  color: black !important;
 }
 
 .el-popper {
-    background-color: white !important;
-    border-color: blue !important;
-    color: black !important;
+  background-color: white !important;
+  border-color: blue !important;
+  color: black !important;
 }
 
 .el-popper__arrow::before {
-    background-color: $color-1 !important;
-    border-color: $color-1 !important;
+  background-color: $color-1 !important;
+  border-color: $color-1 !important;
 }
 </style>

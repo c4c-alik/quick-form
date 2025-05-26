@@ -12,8 +12,10 @@
             <el-card shadow="never">
                 <el-table :data="tableData" header-align="center" :empty-text="i18n('NoData')" align="center" stripe>
                     <el-table-column min-width="140" prop="type" :label="i18n('LabelType')" header-align="center"
+                                     :formatter="dateFormatter"
                                      align="center"/>
                     <el-table-column min-width="180" prop="desc" :label="i18n('Description')" header-align="center"
+                                     :formatter="dateFormatter"
                                      align="center"/>
                     <el-table-column width="120" :label="i18n('Operation')" header-align="center" align="center">
                         <template #default="scope">
@@ -56,8 +58,10 @@
                 <el-table :data="tableData" :empty-text="i18n('NoData')" stripe>
                     <el-table-column min-width="200" max-width="300" prop="type" :label="i18n('LabelType')"
                                      header-align="center"
+                                     :formatter="dateFormatter"
                                      align="center"/>
                     <el-table-column min-width="380" prop="desc" header-align="center" align="center"
+                                     :formatter="dateFormatter"
                                      :label="i18n('Description')"/>
                     <el-table-column width="220" :label="i18n('Operation')" header-align="center" align="center">
                         <template #default="scope">
@@ -104,6 +108,7 @@ import {inject, ref, toRaw} from 'vue'
 import * as LabelStorage from '@/popup/storage/LabelStorage'
 import {isNull} from "@/utils/ObjUtils";
 import {i18n} from "@/i18n";
+import {dateFormatter} from "@/utils/BeautifulUtils";
 
 const mountSource = inject('source')
 

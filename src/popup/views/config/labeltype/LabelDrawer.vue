@@ -18,7 +18,7 @@
                     </template>
                     <el-input autocomplete="off" v-model="typeData.desc"
                               type="textarea"
-                              :placeholder="i18n('PleaseEnterA') + i18n('Description')" />
+                              :placeholder="i18n('PleaseEnterA') + i18n('Description')"/>
                 </el-form-item>
 
                 <el-form-item :label="i18n('Method')" label-width="120">
@@ -29,6 +29,7 @@
                         <el-table :data="typeData.config" :empty-text="i18n('NoData')" min-height="300">
                             <el-table-column v-model="typeData.config.method" prop="method" :label="i18n('Method')"
                                              min-width="120"
+                                             :formatter="dateFormatter"
                                              align="center">
                                 <template #default="scope">
                                     {{ i18n(scope.row.method) }}
@@ -40,10 +41,20 @@
                                                @click.prevent="updateRow(scope.$index)">
                                         {{ i18n('Edit') }}
                                     </el-button>
-                                    <el-button text bg type="danger" size="small"
-                                               @click.prevent="deleteRow(scope.$index)">
-                                        {{ i18n('Remove') }}
-                                    </el-button>
+                                    <el-popconfirm
+                                            confirm-button-text="Yes"
+                                            cancel-button-text="No"
+                                            :icon="InfoFilled"
+                                            icon-color="#626AEF"
+                                            :title="i18n('AreYouSureToDeleteThis')"
+                                            @confirm="deleteRow(scope.$index)"
+                                    >
+                                        <template #reference>
+                                            <el-button text bg type="danger" size="small">
+                                                {{ i18n('Remove') }}
+                                            </el-button>
+                                        </template>
+                                    </el-popconfirm>
                                 </template>
                             </el-table-column>
                         </el-table>
@@ -76,11 +87,13 @@ import {
     ElTable,
     ElInput
 } from "element-plus";
+import {InfoFilled} from '@element-plus/icons-vue'
 import {reactive, ref} from "vue";
 import {equals} from "@/utils/StrUtils";
 import {isEmpty} from "@/utils/CollUtils";
 import LabelForm from './LabelForm.vue'
 import {i18n} from "@/i18n";
+import {dateFormatter} from "@/utils/BeautifulUtils";
 
 const formRef = ref()
 const labelFormRef = ref()
