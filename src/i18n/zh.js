@@ -19,6 +19,7 @@ export default {
     ConfirmDeleteAll: '确认删除所有？',
     ConfirmDeleteAllItems: '确认删除所有项？',
     ConfirmDeleteAllData: '确认删除所有数据？',
+    AreYouSureToDeleteThis: '你确定删除这一项吗？',
     Fill: '填充',
     Serial: '序号',
     Success: '成功',

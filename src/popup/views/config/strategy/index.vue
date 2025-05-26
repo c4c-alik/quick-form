@@ -1,88 +1,116 @@
 <template>
-  <div class="strategy">
-    <div class="small-show" v-if="mountSource === 'popup'">
-      <el-card shadow="never" class="table-search">
-        <el-button @click="openForm('create')" :icon="CirclePlus">
+    <div class="strategy">
+        <div class="small-show" v-if="mountSource === 'popup'">
+            <el-card shadow="never" class="table-search">
+                <el-button @click="openForm('create')" :icon="CirclePlus">
           <span>
             {{ i18n('ClickMeToCreateNewOne') }}
           </span>
-        </el-button>
-      </el-card>
+                </el-button>
+            </el-card>
 
-      <el-card shadow="never">
-        <el-table :data="tableData" :empty-text="i18n('NoData')" header-align="center" align="center" stripe>
-          <el-table-column min-width="180" prop="name" :label="i18n('StrategyName')" header-align="center"
-                           align="center"/>
-          <el-table-column width="80" prop="enable" :label="i18n('Enable')" header-align="center" align="center">
-            <template #default="scope">
-              <el-switch v-model="scope.row.enable" active-color="#13ce66" size="small"/>
-            </template>
-          </el-table-column>
-          <el-table-column width="120" :label="i18n('Operation')" header-align="center" align="center">
-            <template #default="scope">
-              <el-tooltip content="Edit" placement="top-end">
-                <el-button size="small" circle :icon="Edit" @click="openForm('update', scope.row, scope.$index)"/>
-              </el-tooltip>
-              <el-tooltip effect="dark" content="Delete" placement="top-end">
-                <el-button size="small" circle type="danger" :icon="Delete" @click="handleDelete(scope.$index)"/>
-              </el-tooltip>
+            <el-card shadow="never">
+                <el-table :data="tableData" :empty-text="i18n('NoData')" header-align="center" align="center" stripe>
+                    <el-table-column min-width="180" prop="name" :label="i18n('StrategyName')" header-align="center"
+                                     align="center"/>
+                    <el-table-column width="80" prop="enable" :label="i18n('Enable')" header-align="center"
+                                     align="center">
+                        <template #default="scope">
+                            <el-switch v-model="scope.row.enable" active-color="#13ce66" size="small"/>
+                        </template>
+                    </el-table-column>
+                    <el-table-column width="120" :label="i18n('Operation')" header-align="center" align="center">
+                        <template #default="scope">
+                            <el-tooltip :content="i18n('Edit')" placement="top-end">
+                                <el-button size="small" circle :icon="Edit"
+                                           @click="openForm('update', scope.row, scope.$index)"/>
+                            </el-tooltip>
+                            <el-tooltip effect="dark" :content="i18n('Delete')" placement="top-end">
+                                <el-popconfirm
+                                        confirm-button-text="Yes"
+                                        cancel-button-text="No"
+                                        :icon="InfoFilled"
+                                        icon-color="#626AEF"
+                                        :title="i18n('AreYouSureToDeleteThis')"
+                                        @confirm="handleDelete(scope.$index)"
+                                >
+                                    <template #reference>
+                                        <el-button size="small" circle type="danger" :icon="Delete"/>
+                                    </template>
+                                </el-popconfirm>
+                            </el-tooltip>
+                        </template>
+                    </el-table-column>
+                </el-table>
+            </el-card>
+        </div>
 
-            </template>
-          </el-table-column>
-        </el-table>
-      </el-card>
-    </div>
-
-    <div class="large-show" v-else>
-      <el-card shadow="never" class="table-search">
-        <el-input style="width: 240px" :placeholder="i18n('PleaseEnter')" :suffix-icon="Search"/>
-        <el-button color="#c2edce" @click="openForm('create')" :icon="CirclePlus">
+        <div class="large-show" v-else>
+            <el-card shadow="never" class="table-search">
+                <el-input style="width: 240px" :placeholder="i18n('PleaseEnter')" :suffix-icon="Search"/>
+                <el-button color="#c2edce" @click="openForm('create')" :icon="CirclePlus">
           <span>
             {{ i18n('Create') }}
           </span>
-        </el-button>
-      </el-card>
+                </el-button>
+            </el-card>
 
-      <el-card shadow="never">
-        <el-table :data="tableData" :empty-text="i18n('NoData')" stripe>
-          <el-table-column min-width="200" max-width="300" prop="name" :label="i18n('StrategyName')" header-align="center"
-            align="center" />
-          <el-table-column width="80" prop="enable" :label="i18n('Enable')" header-align="center" align="center">
-            <template #default="scope">
-              <el-switch v-model="scope.row.enable" active-color="#13ce66" size="small" />
-            </template>
-          </el-table-column>
-          <el-table-column min-width="380" prop="desc" header-align="center" align="center"
-            :label="i18n('Description')" />
-          <el-table-column width="180" prop="createTime" header-align="center" align="center"
-            :label="i18n('Create') + i18n('EnBlank') + i18n('Time')" />
-          <el-table-column width="220" :label="i18n('Operation')" header-align="center" align="center">
-            <template #default="scope">
-              <el-button :icon="Edit" size="small" round @click="openForm('update', scope.row, scope.$index)">
-                {{ i18n('Edit') }}
-              </el-button>
-              <el-button :icon="Delete" size="small" round type="danger" @click="handleDelete(scope.$index)">
-                {{ i18n('Delete') }}
-              </el-button>
-            </template>
-          </el-table-column>
-        </el-table>
-      </el-card>
+            <el-card shadow="never">
+                <el-table :data="tableData" :empty-text="i18n('NoData')" stripe>
+                    <el-table-column min-width="200" max-width="300" prop="name" :label="i18n('StrategyName')"
+                                     header-align="center"
+                                     align="center"/>
+                    <el-table-column width="80" prop="enable" :label="i18n('Enable')" header-align="center"
+                                     align="center">
+                        <template #default="scope">
+                            <el-switch v-model="scope.row.enable" active-color="#13ce66" size="small"/>
+                        </template>
+                    </el-table-column>
+                    <el-table-column min-width="380" prop="desc" header-align="center" align="center"
+                                     :label="i18n('Description')"/>
+                    <el-table-column width="180" prop="createTime" header-align="center" align="center"
+                                     :label="i18n('Create') + i18n('EnBlank') + i18n('Time')"/>
+                    <el-table-column width="220" :label="i18n('Operation')" header-align="center" align="center">
+                        <template #default="scope">
+                            <el-button :icon="Edit" size="small" round
+                                       @click="openForm('update', scope.row, scope.$index)">
+                                {{ i18n('Edit') }}
+                            </el-button>
+                            <el-popconfirm
+                                    confirm-button-text="Yes"
+                                    cancel-button-text="No"
+                                    :icon="InfoFilled"
+                                    icon-color="#626AEF"
+                                    :title="i18n('AreYouSureToDeleteThis')"
+                                    @confirm="handleDelete(scope.$index)"
+                            >
+                                <template #reference>
+                                    <el-button :icon="Delete" size="small" round type="danger">
+                                        {{ i18n('Delete') }}
+                                    </el-button>
+                                </template>
+                            </el-popconfirm>
+                        </template>
+                    </el-table-column>
+                </el-table>
+            </el-card>
+        </div>
     </div>
-  </div>
 
-  <strategy-drawer ref="drawerRef" @createStrategy="createStrategy" @updateStrategy="updateStrategy"></strategy-drawer>
+    <strategy-drawer ref="drawerRef" @createStrategy="createStrategy"
+                     @updateStrategy="updateStrategy"></strategy-drawer>
 </template>
 
 <script setup>
 import {equalsIgnoreCase} from '@/utils/StrUtils'
 import StrategyDrawer from "./StrategyDrawer.vue";
-import {CirclePlus, Delete, Edit, Search} from '@element-plus/icons-vue'
-import {ElButton, ElCard, ElInput, ElSwitch, ElTable, ElTableColumn, ElTooltip} from 'element-plus'
+import {CirclePlus, Delete, Edit, InfoFilled, Search} from '@element-plus/icons-vue'
+import {ElButton, ElCard, ElInput, ElPopconfirm, ElSwitch, ElTable, ElTableColumn, ElTooltip} from 'element-plus'
 import {inject, onMounted, ref, toRaw} from 'vue'
 import * as StrategyStorage from '@/popup/storage/StrategyStorage'
 import {isNull} from "@/utils/ObjUtils";
 import {i18n} from '@/i18n/index.js'
+
 const mountSource = inject('source')
 
 const drawerRef = ref({})
@@ -96,37 +124,37 @@ const tableData = ref([])
  * @date: 2025-03-10 21:27:04
  */
 const openForm = (type, strategy, index) => {
-  if (equalsIgnoreCase(type, 'create')) {
-    drawerRef.value.open(type)
-  } else {
-    drawerRef.value.open(type, strategy, index)
-  }
+    if (equalsIgnoreCase(type, 'create')) {
+        drawerRef.value.open(type)
+    } else {
+        drawerRef.value.open(type, strategy, index)
+    }
 }
 
 const createStrategy = async (strategy) => {
-  strategy['enable'] = true
-  strategy['createTime'] = new Date().toLocaleString()
-  tableData.value.push(strategy)
-  await StrategyStorage.setItem(toRaw(tableData.value))
+    strategy['enable'] = true
+    strategy['createTime'] = new Date().toLocaleString()
+    tableData.value.push(strategy)
+    await StrategyStorage.setItem(toRaw(tableData.value))
 }
 
 const updateStrategy = async (strategy, index) => {
-  tableData.value[index] = strategy
-  await StrategyStorage.setItem(toRaw(tableData.value))
+    tableData.value[index] = strategy
+    await StrategyStorage.setItem(toRaw(tableData.value))
 }
 
 const handleDelete = async (index) => {
-  tableData.value.splice(index, 1)
-  await StrategyStorage.setItem(toRaw(tableData.value))
+    tableData.value.splice(index, 1)
+    await StrategyStorage.setItem(toRaw(tableData.value))
 }
 
 onMounted(async () => {
-  const strategyArr = await StrategyStorage.getItem()
-  if (isNull(strategyArr)) {
-    tableData.value = []
-  } else {
-    tableData.value = JSON.parse(JSON.stringify(strategyArr))
-  }
+    const strategyArr = await StrategyStorage.getItem()
+    if (isNull(strategyArr)) {
+        tableData.value = []
+    } else {
+        tableData.value = JSON.parse(JSON.stringify(strategyArr))
+    }
 })
 
 </script>

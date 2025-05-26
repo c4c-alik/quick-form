@@ -19,6 +19,7 @@ export default {
     ConfirmDeleteAll: 'Confirm Delete All?',
     ConfirmDeleteAllItems: 'Confirm Delete All Items?',
     ConfirmDeleteAllData: 'Confirm Delete All Data?',
+    AreYouSureToDeleteThis: 'Are you sure to delete this?',
     Fill: 'Fill',
     Serial: 'Serial',
     Success: 'Success',

@@ -1,77 +1,105 @@
 <template>
-  <div class="strategy">
-    <div class="small-show" v-if="mountSource === 'popup'">
-      <el-card shadow="never" class="table-search">
-        <el-button @click="openForm('create')" :icon="CirclePlus">
-          <span>
-            {{ i18n('ClickMeToCreateNewOne') }}
-          </span>
-        </el-button>
-      </el-card>
+    <div class="strategy">
+        <div class="small-show" v-if="mountSource === 'popup'">
+            <el-card shadow="never" class="table-search">
+                <el-button @click="openForm('create')" :icon="CirclePlus">
+                    <span>
+                        {{ i18n('ClickMeToCreateNewOne') }}
+                    </span>
+                </el-button>
+            </el-card>
 
-      <el-card shadow="never">
-        <el-table :data="tableData" header-align="center" :empty-text="i18n('NoData')" align="center" stripe>
-          <el-table-column min-width="140" prop="type" :label="i18n('LabelType')" header-align="center" align="center"/>
-          <el-table-column min-width="180" prop="desc" :label="i18n('Description')" header-align="center"
-                           align="center"/>
-          <el-table-column width="120" :label="i18n('Operation')" header-align="center" align="center">
-            <template #default="scope">
-              <el-tooltip content="Edit" placement="top-end">
-                <el-button size="small" circle :icon="Edit" @click="openForm('update', scope.row, scope.$index)"/>
-              </el-tooltip>
-              <el-tooltip effect="dark" content="Delete" placement="top-end">
-                <el-button size="small" circle type="danger" :icon="Delete" @click="handleDelete(scope.$index)"/>
-              </el-tooltip>
-            </template>
-          </el-table-column>
-        </el-table>
-      </el-card>
+            <el-card shadow="never">
+                <el-table :data="tableData" header-align="center" :empty-text="i18n('NoData')" align="center" stripe>
+                    <el-table-column min-width="140" prop="type" :label="i18n('LabelType')" header-align="center"
+                                     align="center"/>
+                    <el-table-column min-width="180" prop="desc" :label="i18n('Description')" header-align="center"
+                                     align="center"/>
+                    <el-table-column width="120" :label="i18n('Operation')" header-align="center" align="center">
+                        <template #default="scope">
+                            <el-tooltip :content="i18n('Edit')" placement="top-end">
+                                <el-button size="small" circle :icon="Edit"
+                                           @click="openForm('update', scope.row, scope.$index)"/>
+                            </el-tooltip>
+
+                            <el-tooltip effect="dark" :content="i18n('Delete')" placement="top-end">
+                                <el-popconfirm
+                                        confirm-button-text="Yes"
+                                        cancel-button-text="No"
+                                        :icon="InfoFilled"
+                                        icon-color="#626AEF"
+                                        :title="i18n('AreYouSureToDeleteThis')"
+                                        @confirm="handleDelete(scope.$index)"
+                                >
+                                    <template #reference>
+                                        <el-button size="small" circle type="danger" :icon="Delete"/>
+                                    </template>
+                                </el-popconfirm>
+                            </el-tooltip>
+                        </template>
+                    </el-table-column>
+                </el-table>
+            </el-card>
+        </div>
+
+        <div class="large-show" v-else>
+            <el-card shadow="never" class="table-search">
+                <el-input style="width: 240px" :placeholder="i18n('PleaseEnter')" :suffix-icon="Search"/>
+                <el-button color="#c2edce" @click="openForm('create')" :icon="CirclePlus">
+                    <span>
+                        {{ i18n('Create') }}
+                    </span>
+                </el-button>
+            </el-card>
+
+            <el-card shadow="never">
+                <el-table :data="tableData" :empty-text="i18n('NoData')" stripe>
+                    <el-table-column min-width="200" max-width="300" prop="type" :label="i18n('LabelType')"
+                                     header-align="center"
+                                     align="center"/>
+                    <el-table-column min-width="380" prop="desc" header-align="center" align="center"
+                                     :label="i18n('Description')"/>
+                    <el-table-column width="220" :label="i18n('Operation')" header-align="center" align="center">
+                        <template #default="scope">
+                            <el-button :icon="Edit" size="small" round
+                                       @click="openForm('update', scope.row, scope.$index)">
+                                {{ i18n('Edit') }}
+                            </el-button>
+                            <el-popconfirm
+                                    confirm-button-text="Yes"
+                                    cancel-button-text="No"
+                                    :icon="InfoFilled"
+                                    icon-color="#626AEF"
+                                    :title="i18n('AreYouSureToDeleteThis')"
+                                    @confirm="handleDelete(scope.$index)"
+                            >
+                                <template #reference>
+                                    <el-button :icon="Delete" size="small" round type="danger">
+                                        {{ i18n('Delete') }}
+                                    </el-button>
+                                </template>
+                            </el-popconfirm>
+                        </template>
+                    </el-table-column>
+                </el-table>
+            </el-card>
+        </div>
     </div>
 
-    <div class="large-show" v-else>
-      <el-card shadow="never" class="table-search">
-        <el-input style="width: 240px" :placeholder="i18n('PleaseEnter')" :suffix-icon="Search"/>
-        <el-button color="#c2edce" @click="openForm('create')" :icon="CirclePlus">
-          <span>
-            {{ i18n('Create') }}
-          </span>
-        </el-button>
-      </el-card>
-
-      <el-card shadow="never">
-        <el-table :data="tableData" :empty-text="i18n('NoData')" stripe>
-          <el-table-column min-width="200" max-width="300" prop="type" :label="i18n('LabelType')" header-align="center"
-                           align="center"/>
-          <el-table-column min-width="380" prop="desc" header-align="center" align="center"
-                           :label="i18n('Description')"/>
-          <el-table-column width="220" :label="i18n('Operation')" header-align="center" align="center">
-            <template #default="scope">
-              <el-button :icon="Edit" size="small" round @click="openForm('update', scope.row, scope.$index)">
-                {{ i18n('Edit') }}
-              </el-button>
-              <el-button :icon="Delete" size="small" round type="danger" @click="handleDelete(scope.$index)">
-                {{ i18n('Delete') }}
-              </el-button>
-            </template>
-          </el-table-column>
-        </el-table>
-      </el-card>
-    </div>
-  </div>
-
-  <label-drawer ref="drawerRef" @createType="createType" @updateType="updateType"></label-drawer>
+    <label-drawer ref="drawerRef" @createType="createType" @updateType="updateType"></label-drawer>
 </template>
 
 <script setup>
 import {equalsIgnoreCase} from '@/utils/StrUtils'
 import LabelDrawer from './LabelDrawer.vue'
 import {
-  Edit,
-  Delete,
-  Search,
-  CirclePlus
+    Edit,
+    Delete,
+    Search,
+    CirclePlus,
+    InfoFilled
 } from '@element-plus/icons-vue'
-import {ElCard, ElTable, ElTableColumn, ElButton, ElTooltip, ElInput} from 'element-plus'
+import {ElCard, ElTable, ElTableColumn, ElButton, ElTooltip, ElInput, ElPopconfirm} from 'element-plus'
 import {inject, ref, toRaw} from 'vue'
 import * as LabelStorage from '@/popup/storage/LabelStorage'
 import {isNull} from "@/utils/ObjUtils";
@@ -82,11 +110,11 @@ const mountSource = inject('source')
 const drawerRef = ref({})
 const tableData = ref([])
 LabelStorage.getItem((labels) => {
-  if (isNull(labels)) {
-    tableData.value = []
-  } else {
-    tableData.value = JSON.parse(JSON.stringify(labels))
-  }
+    if (isNull(labels)) {
+        tableData.value = []
+    } else {
+        tableData.value = JSON.parse(JSON.stringify(labels))
+    }
 })
 
 /**
@@ -96,26 +124,26 @@ LabelStorage.getItem((labels) => {
  * @date: 2025-03-10 21:27:04
  */
 const openForm = (type, strategy, index) => {
-  if (equalsIgnoreCase(type, 'create')) {
-    drawerRef.value.open(type)
-  } else {
-    drawerRef.value.open(type, strategy, index)
-  }
+    if (equalsIgnoreCase(type, 'create')) {
+        drawerRef.value.open(type)
+    } else {
+        drawerRef.value.open(type, strategy, index)
+    }
 }
 
 const handleDelete = (index) => {
-  tableData.value.splice(index, 1)
-  LabelStorage.setItem(toRaw(tableData.value))
+    tableData.value.splice(index, 1)
+    LabelStorage.setItem(toRaw(tableData.value))
 }
 
 const createType = (type) => {
-  tableData.value.push(type)
-  LabelStorage.setItem(toRaw(tableData.value))
+    tableData.value.push(type)
+    LabelStorage.setItem(toRaw(tableData.value))
 }
 
 const updateType = (type, index) => {
-  tableData.value[index] = type
-  LabelStorage.setItem(toRaw(tableData.value))
+    tableData.value[index] = type
+    LabelStorage.setItem(toRaw(tableData.value))
 }
 </script>
 
