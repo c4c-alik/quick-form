@@ -8,33 +8,32 @@ let cache = null
 let update = false
 
 export const setItem = async (value) => {
-    // console.log('storage setItem', JSON.stringify(cache), JSON.stringify(value), JSON.stringify(cache) === JSON.stringify(value))
     if (cache != null && value != null && JSON.stringify(cache) === JSON.stringify(value)) {
         return
     }
 
     if (process.env.VUE_APP_CHROME_DEV) {
         localStorage.setItem(key, JSON.stringify(value))
-        cache = value
     } else {
-        await chrome.storage.local.set({'strategies': JSON.parse(JSON.stringify(value))})
-        cache = value
+        await chrome.storage.local.set({[key]: JSON.parse(JSON.stringify(value))});
     }
+    cache = value
 }
 
 export const getItem = async () => {
     if (process.env.VUE_APP_CHROME_DEV) {
-        cache = localStorage.getItem(key)
         if (isNull(cache)) {
-            return null
+            cache = localStorage.getItem(key)
         }
-        return JSON.parse(cache)
     } else {
-        const result = await new Promise(resolve =>
-            chrome.storage.local.get([key], resolve)
-        )
-        return result[key]
+        if (isNull(cache)) {
+            const result = await new Promise(resolve => {
+                chrome.storage.local.get([key], resolve)
+            })
+            cache = result[key]
+        }
     }
+    return cache
 }
 
 
@@ -92,5 +91,4 @@ const initStrategy = async () => {
         }
     }
 }
-
 await initStrategy()

@@ -143,25 +143,31 @@ const createStrategy = async (strategy) => {
     strategy['createTime'] = new Date().toLocaleString()
     tableData.value.push(strategy)
     await StrategyStorage.setItem(toRaw(tableData.value))
+    await getStrategies()
 }
 
 const updateStrategy = async (strategy, index) => {
     tableData.value[index] = strategy
     await StrategyStorage.setItem(toRaw(tableData.value))
+    await getStrategies()
 }
 
 const handleDelete = async (index) => {
     tableData.value.splice(index, 1)
     await StrategyStorage.setItem(toRaw(tableData.value))
+    await getStrategies()
 }
 
-onMounted(async () => {
+const getStrategies = async () => {
     const strategyArr = await StrategyStorage.getItem()
     if (isNull(strategyArr)) {
         tableData.value = []
     } else {
         tableData.value = JSON.parse(JSON.stringify(strategyArr))
     }
+}
+onMounted(async () => {
+    await getStrategies()
 })
 
 </script>

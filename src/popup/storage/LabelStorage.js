@@ -1,52 +1,44 @@
-import { i18n } from "@/i18n/index"
-import { isEmpty } from "@/utils/CollUtils"
-import { isNull } from "@/utils/ObjUtils"
+import {i18n} from "@/i18n/index"
+import {isEmpty} from "@/utils/CollUtils"
+import {isNull} from "@/utils/ObjUtils"
 
 const key = 'labels'
 
 let cache = null
-export const setItem = (value) => {
+export const setItem = async (value) => {
     if (cache != null && value != null && JSON.stringify(cache) === JSON.stringify(value)) {
         return
     }
 
     if (process.env.VUE_APP_CHROME_DEV) {
         localStorage.setItem(key, JSON.stringify(value))
-        cache = value
     } else {
-        return new Promise((resolve, reject) => {
-            chrome.storage.local.set({ [key]: JSON.parse(JSON.stringify(value)) }, () => {
-                if (chrome.runtime.lastError) {
-                    reject(chrome.runtime.lastError);
-                } else {
-                    cache = JSON.parse(JSON.stringify(value))
-                    resolve();
-                }
-            });
-        });
+        await chrome.storage.local.set({[key]: JSON.parse(JSON.stringify(value))});
     }
+    cache = value
 }
 
-export const getItem = (callback) => {
+export const getItem = async () => {
     if (process.env.VUE_APP_CHROME_DEV) {
-        cache = localStorage.getItem(key)
         if (isNull(cache)) {
-            return null
+            cache = localStorage.getItem(key)
         }
-        return callback(JSON.parse(cache))
     } else {
-        chrome.storage.local.get([key], (result) => {
+        if (isNull(cache)) {
+            const result = await new Promise(resolve => {
+                chrome.storage.local.get([key], resolve)
+            })
             cache = result[key]
-            callback(cache);
-        });
+        }
     }
+    return cache
 }
 
-
-const initLabels = () => {
-    !process.env.VUE_APP_CHROME_DEV && getItem((labels) => {
+const initLabels = async () => {
+    if (!process.env.VUE_APP_CHROME_DEV) {
+        const labels = await getItem()
         if (isEmpty(labels)) {
-            setItem([
+            await setItem([
                 {
                     "config": [
                         {
@@ -109,6 +101,6 @@ const initLabels = () => {
                 },
             ])
         }
-    })
+    }
 }
-initLabels()
+await initLabels()

@@ -104,7 +104,7 @@ import {
     InfoFilled
 } from '@element-plus/icons-vue'
 import {ElCard, ElTable, ElTableColumn, ElButton, ElTooltip, ElInput, ElPopconfirm} from 'element-plus'
-import {inject, ref, toRaw} from 'vue'
+import {inject, onMounted, ref, toRaw} from 'vue'
 import * as LabelStorage from '@/popup/storage/LabelStorage'
 import {isNull} from "@/utils/ObjUtils";
 import {i18n} from "@/i18n";
@@ -114,13 +114,6 @@ const mountSource = inject('source')
 
 const drawerRef = ref({})
 const tableData = ref([])
-LabelStorage.getItem((labels) => {
-    if (isNull(labels)) {
-        tableData.value = []
-    } else {
-        tableData.value = JSON.parse(JSON.stringify(labels))
-    }
-})
 
 /**
  * @description: 打开表单
@@ -136,20 +129,36 @@ const openForm = (type, strategy, index) => {
     }
 }
 
-const handleDelete = (index) => {
+const handleDelete = async (index) => {
     tableData.value.splice(index, 1)
-    LabelStorage.setItem(toRaw(tableData.value))
+    await LabelStorage.setItem(toRaw(tableData.value))
+    await getLabels()
 }
 
-const createType = (type) => {
+const createType = async (type) => {
     tableData.value.push(type)
-    LabelStorage.setItem(toRaw(tableData.value))
+    await LabelStorage.setItem(toRaw(tableData.value))
+    await getLabels()
 }
 
-const updateType = (type, index) => {
+const updateType = async (type, index) => {
     tableData.value[index] = type
-    LabelStorage.setItem(toRaw(tableData.value))
+    await LabelStorage.setItem(toRaw(tableData.value))
+    await getLabels()
 }
+
+const getLabels = async () => {
+    const labels = await LabelStorage.getItem()
+    if (isNull(labels)) {
+        tableData.value = []
+    } else {
+        tableData.value = JSON.parse(JSON.stringify(labels))
+    }
+}
+
+onMounted(async () => {
+    await getLabels()
+})
 </script>
 
 <style lang="scss" scoped>
