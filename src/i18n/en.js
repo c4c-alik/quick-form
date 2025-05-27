@@ -2,6 +2,8 @@ export default {
     A: 'a',
     An: 'an',
     Add: 'Add',
+    Yes: 'Yes',
+    No: 'No',
     EnBlank: ' ',
     CnBlank: '',
     Delete: 'Delete',

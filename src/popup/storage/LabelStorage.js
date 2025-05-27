@@ -34,7 +34,7 @@ export const getItem = async () => {
     return cache
 }
 
-const initLabels = async () => {
+export const initLabels = async () => {
     if (!process.env.VUE_APP_CHROME_DEV) {
         const labels = await getItem()
         if (isEmpty(labels)) {
@@ -103,4 +103,3 @@ const initLabels = async () => {
         }
     }
 }
-await initLabels()

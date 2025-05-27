@@ -42,16 +42,25 @@
                                         {{ i18n('Edit') }}
                                     </el-button>
                                     <el-popconfirm
-                                            confirm-button-text="Yes"
-                                            cancel-button-text="No"
                                             :icon="InfoFilled"
-                                            icon-color="#626AEF"
+                                            icon-color="#388087"
                                             :title="i18n('AreYouSureToDeleteThis')"
                                             @confirm="deleteRow(scope.$index)"
                                     >
                                         <template #reference>
                                             <el-button text bg type="danger" size="small">
                                                 {{ i18n('Remove') }}
+                                            </el-button>
+                                        </template>
+                                        <template #actions="{ confirm, cancel }">
+                                            <el-button size="small" @click="cancel">{{ i18n('No') }}</el-button>
+                                            <el-button
+                                                    size="small"
+
+                                                    color="#388087"
+                                                    @click="confirm"
+                                            >
+                                                {{ i18n('Yes') }}
                                             </el-button>
                                         </template>
                                     </el-popconfirm>
@@ -85,7 +94,8 @@ import {
     ElFormItem,
     ElTableColumn,
     ElTable,
-    ElInput
+    ElInput,
+    ElPopconfirm
 } from "element-plus";
 import {InfoFilled} from '@element-plus/icons-vue'
 import {reactive, ref} from "vue";
@@ -97,6 +107,7 @@ import {dateFormatter} from "@/utils/BeautifulUtils";
 
 const formRef = ref()
 const labelFormRef = ref()
+
 const formType = ref('create')
 const formTitle = ref(i18n('Add') + i18n('EnBlank') + i18n('LabelType'))
 const formIndex = ref(0)

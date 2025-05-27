@@ -11,7 +11,7 @@
           <span v-else>{{ i18n('Fold') + i18n('EnBlank') + i18n('Menu') }}</span>
         </template>
       </el-menu-item>
-      <router-link to="/config/strategy?flag=true">
+      <router-link to="/config/strategy">
         <el-menu-item index="2">
           <el-icon color="#388087">
             <edit-pen/>
@@ -19,7 +19,7 @@
           <template #title>{{ i18n('Fill') + i18n('EnBlank') + i18n('Strategy') }}</template>
         </el-menu-item>
       </router-link>
-      <router-link to="/config/labeltype?flag=true">
+      <router-link to="/config/labeltype">
         <el-menu-item index="3">
           <el-icon color="#388087">
             <price-tag/>

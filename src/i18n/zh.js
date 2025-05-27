@@ -2,6 +2,8 @@ export default {
     A: '一个',
     An: '一个',
     Add: '添加',
+    Yes: '是',
+    No: '否',
     EnBlank: '',
     CnBlank: ' ',
     Delete: '删除',

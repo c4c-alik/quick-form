@@ -40,16 +40,25 @@
                         <el-table-column fixed="right" :label="i18n('Operation')" width="120" align="center">
                             <template #default="scope">
                                 <el-popconfirm
-                                        confirm-button-text="Yes"
-                                        cancel-button-text="No"
                                         :icon="InfoFilled"
-                                        icon-color="#626AEF"
+                                        icon-color="#388087"
                                         :title="i18n('AreYouSureToDeleteThis')"
                                         @confirm="delElement(scope.$index)"
                                 >
                                     <template #reference>
                                         <el-button text bg type="danger" size="small">
                                             {{ i18n('Delete') }}
+                                        </el-button>
+                                    </template>
+                                    <template #actions="{ confirm, cancel }">
+                                        <el-button size="small" @click="cancel">{{ i18n('No') }}</el-button>
+                                        <el-button
+                                                size="small"
+
+                                                color="#388087"
+                                                @click="confirm"
+                                        >
+                                            {{ i18n('Yes') }}
                                         </el-button>
                                     </template>
                                 </el-popconfirm>
@@ -110,6 +119,7 @@ import RandExp from "randexp";
 import {i18n} from '@/i18n/index.js'
 
 const formRef = ref()
+
 const formType = ref('create')
 const formTitle = ref(i18n('Add') + i18n('EnBlank') + i18n('Config'))
 const formIndex = ref(0)

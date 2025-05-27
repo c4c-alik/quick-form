@@ -5,6 +5,7 @@ import '../assets/styles/variables.scss' // 全局样式
 import 'element-plus/dist/index.css'
 import {getLocal, initLanguage} from "@/i18n";
 import {isNull} from "@/utils/ObjUtils";
+import {initData} from "@/popup/storage/RecoveryInitData";
 
 async function bootstrap() {
     // 1. 先初始化语言
@@ -13,14 +14,17 @@ async function bootstrap() {
         local = await initLanguage()
     }
 
-    // 2. 再创建Vue实例
+    // 2.初始化数据
+    await initData()
+
+    // 3. 再创建Vue实例
     const app = createApp(Popup)
     provide('source', 'option')
 
-    // 3. 挂载路由等插件
+    // 4. 挂载路由等插件
     app.use(Router)
 
-    // 4. 最终挂载DOM
+    // 5. 最终挂载DOM
     app.mount('#app')
 }
 

@@ -61,13 +61,13 @@ h4 {
 }
 
 // 修改提示框的颜色
-.el-popper:not(.el-select__popper) {
+.el-popper:not(.el-select__popper,.el-popover) {
   background-color: $color-1 !important;
   border-color: $color-1 !important;
   color: $color-6 !important;
 }
 
-.el-popper:not(.el-select__popper)>span::before {
+.el-popper:not(.el-select__popper,.el-popover) > span::before {
   background-color: $color-1 !important;
   border-color: $color-1 !important;
 }

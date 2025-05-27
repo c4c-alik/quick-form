@@ -26,15 +26,23 @@
 
                             <el-tooltip effect="dark" :content="i18n('Delete')" placement="top-end">
                                 <el-popconfirm
-                                        confirm-button-text="Yes"
-                                        cancel-button-text="No"
                                         :icon="InfoFilled"
-                                        icon-color="#626AEF"
+                                        icon-color="#388087"
                                         :title="i18n('AreYouSureToDeleteThis')"
                                         @confirm="handleDelete(scope.$index)"
                                 >
                                     <template #reference>
                                         <el-button size="small" circle type="danger" :icon="Delete"/>
+                                    </template>
+                                    <template #actions="{ confirm, cancel }">
+                                        <el-button size="small" @click="cancel">{{ i18n('No') }}</el-button>
+                                        <el-button
+                                                size="small"
+                                                color="#388087"
+                                                @click="confirm"
+                                        >
+                                            {{ i18n('Yes') }}
+                                        </el-button>
                                     </template>
                                 </el-popconfirm>
                             </el-tooltip>
@@ -70,16 +78,25 @@
                                 {{ i18n('Edit') }}
                             </el-button>
                             <el-popconfirm
-                                    confirm-button-text="Yes"
-                                    cancel-button-text="No"
                                     :icon="InfoFilled"
-                                    icon-color="#626AEF"
+                                    icon-color="#388087"
                                     :title="i18n('AreYouSureToDeleteThis')"
                                     @confirm="handleDelete(scope.$index)"
                             >
                                 <template #reference>
                                     <el-button :icon="Delete" size="small" round type="danger">
                                         {{ i18n('Delete') }}
+                                    </el-button>
+                                </template>
+                                <template #actions="{ confirm, cancel }">
+                                    <el-button size="small" @click="cancel">{{ i18n('No') }}</el-button>
+                                    <el-button
+                                            size="small"
+
+                                            color="#388087"
+                                            @click="confirm"
+                                    >
+                                        {{ i18n('Yes') }}
                                     </el-button>
                                 </template>
                             </el-popconfirm>
@@ -109,6 +126,8 @@ import * as LabelStorage from '@/popup/storage/LabelStorage'
 import {isNull} from "@/utils/ObjUtils";
 import {i18n} from "@/i18n";
 import {dateFormatter} from "@/utils/BeautifulUtils";
+
+console.log('i am label page', new Date())
 
 const mountSource = inject('source')
 

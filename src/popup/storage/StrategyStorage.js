@@ -5,7 +5,6 @@ import {i18n} from "@/i18n/index"
 const key = 'strategies'
 
 let cache = null
-let update = false
 
 export const setItem = async (value) => {
     if (cache != null && value != null && JSON.stringify(cache) === JSON.stringify(value)) {
@@ -37,7 +36,7 @@ export const getItem = async () => {
 }
 
 
-const initStrategy = async () => {
+export const initStrategy = async () => {
     if (!process.env.VUE_APP_CHROME_DEV) {
         const strategyArr = await getItem()
         if (isEmpty(strategyArr)) {
@@ -91,4 +90,3 @@ const initStrategy = async () => {
         }
     }
 }
-await initStrategy()
