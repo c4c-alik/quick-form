@@ -116,7 +116,6 @@ export class FormParser {
         const candidates = [];
 
         // 检查所有框架特征
-        console.log('formElement', formElement, formElement.matched)
         Object.entries(this.frameworks).forEach(([name, config]) => {
             const isFormMatch = formElement.matches(config.form);
             const hasFrameworkLabel = formElement.querySelector(config.label);
@@ -195,7 +194,6 @@ export class FormParser {
             };
         });
 
-        console.log('mappings', mappings)
         return mappings;
     }
 

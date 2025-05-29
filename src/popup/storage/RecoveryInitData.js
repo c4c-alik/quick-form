@@ -24,7 +24,6 @@ export const getFlag = async () => {
 
 export const initData = async () => {
     const flag = await getFlag()
-    console.log('flag', flag, !flag, flag === "true")
     if (!flag || flag === "true") {
         await initLabels()
         await initStrategy()

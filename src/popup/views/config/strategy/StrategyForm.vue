@@ -130,7 +130,6 @@ const emit = defineEmits(['saveConfig', 'editConfig'])
 const save = (formValidate) => {
     formValidate.validate((valid) => {
         if (valid) {
-            console.log('submit!')
             if (equals(formType.value, 'create')) {
                 emit('saveConfig', labelForm.value)
             } else {

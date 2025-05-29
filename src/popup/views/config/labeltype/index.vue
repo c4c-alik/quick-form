@@ -127,8 +127,6 @@ import {isNull} from "@/utils/ObjUtils";
 import {i18n} from "@/i18n";
 import {dateFormatter} from "@/utils/BeautifulUtils";
 
-console.log('i am label page', new Date())
-
 const mountSource = inject('source')
 
 const drawerRef = ref({})

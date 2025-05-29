@@ -65,17 +65,14 @@ const createCachedAsyncFn = (asyncFn) => {
             const updateFlag = await getUpdateFlag()
             if (updateFlag && updateFlag === 'true') {
                 cache = await asyncFn()
-                console.log('get strategies from storage')
                 return cache
             }
 
             if (cache) {
-                console.log('get strategies from cache')
                 return cache;
             }
 
             cache = await asyncFn();
-            console.log('get strategies from storage')
             return cache;
         }
     }
