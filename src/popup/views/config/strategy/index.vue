@@ -157,6 +157,7 @@ const createStrategy = async (strategy) => {
     strategy['enable'] = true
     strategy['createTime'] = new Date().toLocaleString()
     tableData.value.push(strategy)
+    console.log('a111111111111111')
     await StrategyStorage.setItem(toRaw(tableData.value))
     await getStrategies()
 }

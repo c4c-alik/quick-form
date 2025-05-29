@@ -1,6 +1,6 @@
-import {getRandomNumber, getRandomString} from "@/utils/RandomUtils";
-import {equals, isBlank} from "@/utils/StrUtils"
-import {getItem} from "@/popup/storage/StrategyStorage";
+import {getRandomNumber} from "@/utils/RandomUtils";
+import {isBlank} from "@/utils/StrUtils"
+import {cacheSortByLabelLength} from "@/popup/storage/StrategyStorage";
 import RegexObj from '@/utils/Regex'
 import RandExp from "randexp";
 
@@ -13,7 +13,7 @@ import RandExp from "randexp";
  */
 async function fillSelect(element, label) {
 
-    const strategyArr = await getItem()
+    const strategyArr = await cacheSortByLabelLength.get()
     // 填充
     doFill(element, label, strategyArr)
 
