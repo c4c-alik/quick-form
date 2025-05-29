@@ -15,7 +15,6 @@ async function fillText(element, label) {
     const strategyArr = await cacheSortByLabelLength.get()
 
     // 填充
-    // console.log(strategyArr)
     doFill(element, label, strategyArr)
 
     // 创建input事件，触发更新
