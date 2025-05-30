@@ -6,7 +6,7 @@ import { getRandomPassword } from "@/utils/RandomUtils";
  * @author liuyuan
  * @date 2025年2月5日14:45:13
  */
-function fillPassword(element, label) {
+function fillPassword(element, label, strategyArr) {
     element.value = getRandomPassword(12)
 }
 

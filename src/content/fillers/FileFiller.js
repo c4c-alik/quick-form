@@ -5,7 +5,7 @@
  * @author liuyuan
  * @date 2025年2月6日19:55:50
  */
-function fillFile(element, label) {
+function fillFile(element, label, strategyArr) {
     element.value = "hello.world"
 }
 

@@ -61,19 +61,22 @@ const createCachedAsyncFn = (asyncFn) => {
     return {
         get: async () => {
 
-            // 1.判断策略是否更新过了，如果更新过，那么就从storage中获取
-            const updateFlag = await getUpdateFlag()
-            if (updateFlag && updateFlag === 'true') {
-                cache = await asyncFn()
-                return cache
-            }
+            try { // 1.判断策略是否更新过了，如果更新过，那么就从storage中获取
+                const updateFlag = await getUpdateFlag()
+                if (updateFlag && updateFlag === 'true') {
+                    cache = await asyncFn()
+                    return cache
+                }
 
-            if (cache) {
+                if (cache) {
+                    return cache;
+                }
+
+                cache = await asyncFn();
                 return cache;
+            } catch (e) {
+                console.log(e, 'get strategyArr error')
             }
-
-            cache = await asyncFn();
-            return cache;
         }
     }
 };
@@ -82,12 +85,18 @@ const _getCacheSortByLabelLength = async () => {
     if (cache == null) {
         cache = await getItem()
     }
-    return cache.map(item => {
-        return {
-            ...item,
-            config: [...item.config].sort((a, b) => b.label.length - a.label.length)
-        }
-    })
+
+    if (cache) {
+        return cache.map(item => {
+            return {
+                ...item,
+                config: [...item.config].sort((a, b) => b.label.length - a.label.length)
+            }
+        })
+    } else {
+        console.warn('default strategy is null')
+        return []
+    }
 };
 export const cacheSortByLabelLength = createCachedAsyncFn(_getCacheSortByLabelLength);
 

@@ -4,7 +4,7 @@
  * @author liuyuan
  * @date 2025年2月6日19:53:35
  */
-function fillDate(element, label) {
+function fillDate(element, label, strategyArr) {
     element.value = '2025-03-28'
 }
 

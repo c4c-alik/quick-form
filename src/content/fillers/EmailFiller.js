@@ -5,7 +5,7 @@
  * @author liuyuan
  * @date 2025年2月6日19:52:18
  */
-function fillEmail(element, label) {
+function fillEmail(element, label, strategyArr) {
     element.value = '537510672@qq.com'
 }
 

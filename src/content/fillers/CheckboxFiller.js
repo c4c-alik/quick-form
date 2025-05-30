@@ -5,7 +5,7 @@
  * @author liuyuan
  * @date 2025年2月5日14:45:13
  */
-function fillCheckbox(element, label) {
+function fillCheckbox(element, label, strategyArr) {
     element.checked = true
 }
 

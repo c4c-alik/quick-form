@@ -1,6 +1,5 @@
 import {getRandomNumber, getRandomString} from "@/utils/RandomUtils";
 import {equals, isBlank} from "@/utils/StrUtils"
-import {cacheSortByLabelLength} from "@/popup/storage/StrategyStorage";
 import RegexObj from '@/utils/Regex'
 import RandExp from "randexp";
 
@@ -11,8 +10,7 @@ import RandExp from "randexp";
  * @author liuyuan
  * @date 2025年2月5日14:45:13
  */
-async function fillText(element, label) {
-    const strategyArr = await cacheSortByLabelLength.get()
+async function fillText(element, label, strategyArr) {
 
     // 填充
     doFill(element, label, strategyArr)
@@ -51,54 +49,58 @@ function doFill(element, label, strategyArr) {
 }
 
 function getMatchValue(strategyArr, labelOrPlaceholder) {
-    for (let strategy of strategyArr) {
+    try {
+        for (let strategy of strategyArr) {
 
-        if (!strategy.enable) {
-            continue
-        }
-
-        // 匹配策略
-        for (let rule of strategy.config) {
-            if (!labelOrPlaceholder.includes(rule.label)) {
-                continue;
+            if (!strategy.enable) {
+                continue
             }
 
-            try {
-                // 组合生成
-                let value = ''
-                if (rule.method === 'Merge') {
-                    const eleArr = rule.data.split(',')
-                    for (let i = 0; i < eleArr.length; i++) {
-                        if (isBlank(eleArr[i])) {
-                            continue
+            // 匹配策略
+            for (let rule of strategy.config) {
+                if (!labelOrPlaceholder.includes(rule.label)) {
+                    continue;
+                }
+
+                try {
+                    // 组合生成
+                    let value = ''
+                    if (rule.method === 'Merge') {
+                        const eleArr = rule.data.split(',')
+                        for (let i = 0; i < eleArr.length; i++) {
+                            if (isBlank(eleArr[i])) {
+                                continue
+                            }
+                            value += eleArr[i].split(',')[getRandomNumber(eleArr[i].length)]
                         }
-                        value += eleArr[i].split(',')[getRandomNumber(eleArr[i].length)]
+                        return value
                     }
-                    return value
-                }
 
-                // 从可选范围中随机选取
-                else if (rule.method === 'Random') {
-                    const eleArr = rule.data.split(',')
-                    return eleArr[getRandomNumber(eleArr.length)]
-                }
-
-                // 通过正则生成
-                else if (rule.method === 'Custom') {
-                    return new RandExp(rule.data).gen()
-                }
-
-                // 通过正则生成
-                else {
-                    const regexType = RegexObj[rule.type.toLowerCase()]
-                    if (regexType) {
-                        return new RandExp(regexType).gen()
+                    // 从可选范围中随机选取
+                    else if (rule.method === 'Random') {
+                        const eleArr = rule.data.split(',')
+                        return eleArr[getRandomNumber(eleArr.length)]
                     }
+
+                    // 通过正则生成
+                    else if (rule.method === 'Custom') {
+                        return new RandExp(rule.data).gen()
+                    }
+
+                    // 通过正则生成
+                    else {
+                        const regexType = RegexObj[rule.type.toLowerCase()]
+                        if (regexType) {
+                            return new RandExp(regexType).gen()
+                        }
+                    }
+                } catch (e) {
+                    console.error(e)
                 }
-            } catch (e) {
-                console.error(e)
             }
         }
+    } catch (e) {
+        console.log('异常', strategyArr)
     }
 }
 

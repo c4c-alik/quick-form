@@ -5,7 +5,7 @@
  * @author liuyuan
  * @date 2025年2月6日19:53:02
  */
-function fillTime(element, label) {
+function fillTime(element, label, strategyArr) {
     element.value = '20:20'
 }
 

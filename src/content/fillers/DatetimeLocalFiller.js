@@ -5,7 +5,7 @@
  * @author liuyuan
  * @date 2025年2月6日19:54:10
  */
-function fillDatetimeLocal(element, label) {
+function fillDatetimeLocal(element, label, strategyArr) {
     element.value = '2001-03-28T12:00:00'
 }
 

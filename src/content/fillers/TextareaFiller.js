@@ -8,7 +8,7 @@ import { isBlank } from "@/utils/StrUtils"
  * @author liuyuan
  * @date 2025年2月6日20:16:23
  */
-function fillTextarea(element, label) {
+function fillTextarea(element, label, strategyArr) {
     // 1.先找对应的label
     if (!isBlank(label)) {
         // label裁剪

@@ -7,7 +7,7 @@ import {isNull} from "@/utils/ObjUtils";
  * @author liuyuan
  * @date 2025年2月5日14:22:05
  */
-export function doFillTextItem(form) {
+export function doFillTextItem(form, strategyArr) {
     try {
         if (isNull(form)) {
             return
@@ -30,7 +30,7 @@ export function doFillTextItem(form) {
                             return
                         }
 
-                        fillField(item, label)
+                        fillField(item, label, strategyArr)
                     } catch (e) {
                         console.error('Abnormal form data filling', e, item.element)
                     }
@@ -42,7 +42,7 @@ export function doFillTextItem(form) {
                         return
                     }
 
-                    fillField(mapping, label)
+                    fillField(mapping, label, strategyArr)
                 } catch (e) {
                     console.error('Abnormal form data filling', e, mapping.element)
                 }
@@ -58,7 +58,7 @@ export function doFillTextItem(form) {
  * @author liuyuan
  * @date 2025年2月5日14:22:05
  */
-export function doFillOptionItem(form) {
+export function doFillOptionItem(form, strategyArr) {
     try {
         if (isNull(form)) {
             return
@@ -80,7 +80,7 @@ export function doFillOptionItem(form) {
                             return
                         }
 
-                        fillField(item, label)
+                        fillField(item, label, strategyArr)
                     } catch (e) {
                         console.error('Abnormal form data filling', e, item.element)
                     }
@@ -91,7 +91,7 @@ export function doFillOptionItem(form) {
                         return
                     }
 
-                    fillField(mapping, label)
+                    fillField(mapping, label, strategyArr)
                 } catch (e) {
                     console.error('Abnormal form data filling', e, mapping.element)
                 }
@@ -102,62 +102,62 @@ export function doFillOptionItem(form) {
     }
 }
 
-function fillField(item, label) {
+function fillField(item, label, strategyArr) {
     if (isNull(item) || isNull(item.element)) {
         return
     }
 
-    doFillInput(item, label)
+    doFillInput(item, label, strategyArr)
 }
 
-export function doFillInput(item, label) {
+export function doFillInput(item, label, strategyArr) {
     switch (item.type) {
         case DomType.TEXT:
         case DomType.STRING:
-            Filler.fillText(item.element, label)
+            Filler.fillText(item.element, label, strategyArr)
             break;
         case DomType.SELECT:
-            Filler.fillSelect(item.element, label)
+            Filler.fillSelect(item.element, label, strategyArr)
             break;
         case DomType.TEXTAREA:
-            Filler.fillTextarea(item.element, label)
+            Filler.fillTextarea(item.element, label, strategyArr)
             break;
         case DomType.PASSWORD:
-            Filler.fillPassword(item.element, label)
+            Filler.fillPassword(item.element, label, strategyArr)
             break;
         case DomType.NUMBER:
-            Filler.fillNumber(item.element, label)
+            Filler.fillNumber(item.element, label, strategyArr)
             break;
         case DomType.EMAIL:
-            Filler.fillEmail(item.element, label)
+            Filler.fillEmail(item.element, label, strategyArr)
             break;
         case DomType.DATE:
-            Filler.fillDate(item.element, label)
+            Filler.fillDate(item.element, label, strategyArr)
             break;
         case DomType.TIME:
-            Filler.fillTime(item.element, label)
+            Filler.fillTime(item.element, label, strategyArr)
             break;
         case DomType.DATETIME_LOCAL:
-            Filler.fillDatetimeLocal(item.element, label)
+            Filler.fillDatetimeLocal(item.element, label, strategyArr)
             break;
         case DomType.MONTH:
-            Filler.fillMonth(item.element, label)
+            Filler.fillMonth(item.element, label, strategyArr)
             break;
         case DomType.WEEK:
-            Filler.fillWeek(item.element, label)
+            Filler.fillWeek(item.element, label, strategyArr)
             break;
         case DomType.COLOR:
-            Filler.fillColor(item.element, label)
+            Filler.fillColor(item.element, label, strategyArr)
             break;
         // case DomType.FILE:
-        //     Filler.fillFile(, label)
+        //     Filler.fillFile(, label, strategyArr)
         //     break;
         case DomType.CHECKBOX:
-            Filler.fillCheckbox(item.element, label)
+            Filler.fillCheckbox(item.element, label, strategyArr)
             break;
         default: {
             console.log('unhandled input type ', item.type)
-            Filler.fillText(item.element, label)
+            Filler.fillText(item.element, label, strategyArr)
         }
     }
 }

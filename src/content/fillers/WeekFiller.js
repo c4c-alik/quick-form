@@ -5,7 +5,7 @@
  * @author liuyuan
  * @date 2025年2月6日19:55:08
  */
-function fillWeek(element, label) {
+function fillWeek(element, label, strategyArr) {
     element.value = '2001-W05'
 }
 

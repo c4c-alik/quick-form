@@ -4,7 +4,7 @@
  * @author liuyuan
  * @date 2025年2月6日19:55:26
  */
-function fillColor(element, label) {
+function fillColor(element, label, strategyArr) {
     element.value = '#123422'
 }
 

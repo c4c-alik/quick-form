@@ -1,6 +1,8 @@
 import {doFillOptionItem, doFillTextItem} from "./service";
 import {isEmpty} from "@/utils/MapUtils";
 import {parserAllForms, parserFormExcludeLabels} from "@/content/parser";
+import {cacheSortByLabelLength} from "@/popup/storage/StrategyStorage";
+import {initData} from "@/popup/storage/RecoveryInitData";
 
 // chrome.storage.local.get("myParams").then((result) => {
 //     const params = result.myParams;
@@ -23,7 +25,7 @@ document.addEventListener('contextmenu', function (event) {
 /**
  * @param form 待处理form
  */
-const handleForm = (form) => {
+const handleForm = (form, strategyArr) => {
     let observe = null;
     try {
         const labels = form?.mappings ? Object.keys(form.mappings) : [];
@@ -33,7 +35,7 @@ const handleForm = (form) => {
             }
 
             // 获取到新增的表单
-            handleForm(parserFormExcludeLabels(mutations[0].target, labels))
+            handleForm(parserFormExcludeLabels(mutations[0].target, labels), strategyArr)
         })
         observe.observe(form.formElement, {
             childList: true,
@@ -43,10 +45,10 @@ const handleForm = (form) => {
         })
 
         // 首先填充form中的选项字段，因为选完之后可能会弹出新的表单项
-        doFillOptionItem(form)
+        doFillOptionItem(form, strategyArr)
 
         // 填充非选项字段
-        doFillTextItem(form)
+        doFillTextItem(form, strategyArr)
 
     } finally {
         if (observe != null) {
@@ -58,7 +60,7 @@ const handleForm = (form) => {
 }
 
 
-chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
+chrome.runtime.onMessage.addListener(async (request, sender, sendResponse) => {
 
     /**
      * @description: //TODO
@@ -75,8 +77,13 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         console.log('formMap:', forms)
 
         // 处理form
+        let strategyArr = await cacheSortByLabelLength.get()
+        if (!strategyArr) {
+            await initData()
+        }
+        strategyArr = await cacheSortByLabelLength.get()
         forms.forEach(form => {
-            handleForm(form)
+            handleForm(form, strategyArr)
         });
     }
 });
