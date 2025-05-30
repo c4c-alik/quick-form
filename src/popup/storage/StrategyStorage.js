@@ -5,36 +5,24 @@ import {i18n} from "@/i18n/index"
 const key = 'strategies'
 let updateFlagKey = 'updateflag'
 
-let cache = null
-
 export const setItem = async (value) => {
-    if (cache != null && value != null && JSON.stringify(cache) === JSON.stringify(value)) {
-        return
-    }
-
     if (process.env.VUE_APP_CHROME_DEV) {
         localStorage.setItem(key, JSON.stringify(value))
     } else {
         await chrome.storage.local.set({[key]: JSON.parse(JSON.stringify(value))});
     }
-    cache = value
     await setUpdateFlag('true') // 设置更新标记，后续content script会根据这个标记从storage中读取数据
 }
 
 export const getItem = async () => {
     if (process.env.VUE_APP_CHROME_DEV) {
-        if (isNull(cache)) {
-            cache = localStorage.getItem(key)
-        }
+        return localStorage.getItem(key)
     } else {
-        if (isNull(cache)) {
-            const result = await new Promise(resolve => {
-                chrome.storage.local.get([key], resolve)
-            })
-            cache = result[key]
-        }
+        const result = await new Promise(resolve => {
+            chrome.storage.local.get([key], resolve)
+        })
+        return result[key]
     }
-    return cache
 }
 
 export const setUpdateFlag = async (value) => {
@@ -55,6 +43,12 @@ export const getUpdateFlag = async () => {
         return result[updateFlagKey]
     }
 }
+
+/**
+ * content.js专用
+ * @auther: liuyuan
+ * @date: 2025/5/30
+ */
 const createCachedAsyncFn = (asyncFn) => {
     let cache = null;
 
@@ -82,12 +76,10 @@ const createCachedAsyncFn = (asyncFn) => {
 };
 
 const _getCacheSortByLabelLength = async () => {
-    if (cache == null) {
-        cache = await getItem()
-    }
+    const strategy = await getItem()
 
-    if (cache) {
-        return cache.map(item => {
+    if (strategy) {
+        return strategy.map(item => {
             return {
                 ...item,
                 config: [...item.config].sort((a, b) => b.label.length - a.label.length)

@@ -82,6 +82,7 @@ chrome.runtime.onMessage.addListener(async (request, sender, sendResponse) => {
             await initData()
         }
         strategyArr = await cacheSortByLabelLength.get()
+        console.log('strategyArr', strategyArr)
         forms.forEach(form => {
             handleForm(form, strategyArr)
         });
