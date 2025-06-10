@@ -18,6 +18,7 @@ export const FILE = 'file'
 export const CHECKBOX = 'checkbox'
 export const RADIO = 'radio'
 export const TEXTAREA = 'textarea'
+export const CASCADER = 'cascader'
 export const FORM = 'form'
 
 export function isLabel(element) {

@@ -21,6 +21,13 @@ export class FormParser {
                 label: '.el-form-item__label',
                 value: [
                     {
+                        type: DomType.CASCADER,
+                        css: '.el-form-item__content > .el-cascader .el-input__wrapper .el-input__inner',
+                        findOption: function () {
+                            // TODO
+                        }
+                    },
+                    {
                         type: DomType.SELECT,
                         css: '.el-form-item__content > .el-select .el-input__wrapper .el-input__inner',
                     },
