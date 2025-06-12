@@ -36,7 +36,8 @@
         "activeTab",
         "contextMenus",
         "scripting",
-        "storage"
+        "storage",
+        "cookies"
     ],
     "host_permissions": [
         "*://*/*"
