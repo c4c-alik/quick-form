@@ -30,6 +30,7 @@ module.exports = defineConfig({
     mode: "production",
     entry: {
       content: "./src/content/content.js",
+      verify_content: "./src/content/verify_content.js",
     },
     output: {
       filename: "[name].js",

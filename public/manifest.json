@@ -29,6 +29,15 @@
                 "content.js"
             ],
             "run_at": "document_end"
+        },
+        {
+            "matches": [
+                "http://localhost:3001/quickform/*"
+            ],
+            "js": [
+                "verify_content.js"
+            ],
+            "run_at": "document_end"
         }
     ],
     "permissions": [

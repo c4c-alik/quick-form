@@ -195,7 +195,7 @@ const openOptionsPage = () => {
 }
 
 const subscribe = () => {
-    window.open('http://127.0.0.1:3000/quickform/login', '_blank')
+    window.open('http://localhost:3001/quickform/login', '_blank')
 }
 
 onMounted(() => {

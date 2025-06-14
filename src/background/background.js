@@ -39,4 +39,19 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         console.log('Received form data:', request.data);
         // 在这里处理表单数据
     }
+
+    // 存储登录状态
+    if (request.action === 'LOGIN_SUCCESS') {
+        console.log('Login successful:', request);
+        chrome.storage.local.set({
+            isLoggedIn: true,
+            userData: message.userData
+        });
+
+        // 通知所有插件页面刷新
+        chrome.runtime.sendMessage({
+            action: 'UPDATE_UI',
+            userData: message.userData
+        });
+    }
 });
