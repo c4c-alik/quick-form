@@ -14,10 +14,11 @@ function handleWebsiteMessage(event) {
 
     // 处理登录成功命令
     if (event.data.command === 'LOGIN_SUCCESS') {
+        console.log(event.data.payload)
         // 转发给后台脚本
         chrome.runtime.sendMessage({
             origin: 'WEBSITE',
-            command: 'LOGIN_SUCCESS',
+            action: 'LOGIN_SUCCESS',
             payload: event.data.payload
         }, (response) => {
             console.log('后台脚本响应:', response)

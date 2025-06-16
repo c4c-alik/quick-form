@@ -41,17 +41,18 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     }
 
     // 存储登录状态
+    console.log(request)
     if (request.action === 'LOGIN_SUCCESS') {
         console.log('Login successful:', request);
         chrome.storage.local.set({
             isLoggedIn: true,
-            userData: message.userData
+            userData: request.userData
         });
 
         // 通知所有插件页面刷新
         chrome.runtime.sendMessage({
             action: 'UPDATE_UI',
-            userData: message.userData
+            userData: request.userData
         });
     }
 });
