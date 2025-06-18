@@ -1,6 +1,6 @@
-import {getRandomNumber} from "@/utils/RandomUtils";
-import {isBlank} from "@/utils/StrUtils"
-import RegexObj from '@/utils/Regex'
+import {getRandomNumber} from "@/utils/RandomUtils.ts";
+import {isBlank} from "@/utils/StrUtils.ts"
+import RegexObj from '@/utils/Regex.ts'
 import RandExp from "randexp";
 
 /**

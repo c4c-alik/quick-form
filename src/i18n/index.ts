@@ -1,6 +1,6 @@
-import {contains, isBlank} from '@/utils/StrUtils'
-import en from './en'
-import zh from './zh'
+import {contains, isBlank} from '@/utils/StrUtils.ts'
+import en from './en.ts'
+import zh from './zh.ts'
 import {ref} from 'vue' // 引入响应式对象
 
 // 改为响应式语言状态

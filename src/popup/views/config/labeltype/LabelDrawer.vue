@@ -84,7 +84,7 @@
 
     <label-form ref="formRef" @createMethod="createMethod" @updateMethod="updateMethod"></label-form>
 </template>
-<script setup>
+<script lang="ts" setup>
 import {
     ElButton,
     ElDrawer,
@@ -99,11 +99,11 @@ import {
 } from "element-plus";
 import {InfoFilled} from '@element-plus/icons-vue'
 import {reactive, ref} from "vue";
-import {equals} from "@/utils/StrUtils";
-import {isEmpty} from "@/utils/CollUtils";
+import {equals} from "@/utils/StrUtils.ts";
+import {isEmpty} from "@/utils/CollUtils.ts";
 import LabelForm from './LabelForm.vue'
-import {i18n} from "@/i18n";
-import {dateFormatter} from "@/utils/BeautifulUtils";
+import {i18n} from "@/i18n/index.ts";
+import {dateFormatter} from "@/utils/BeautifulUtils.ts";
 
 const formRef = ref()
 const labelFormRef = ref()

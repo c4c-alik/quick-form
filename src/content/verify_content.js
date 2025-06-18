@@ -1,5 +1,7 @@
-
-// 安全的消息处理器
+/**
+ * 注册一个时间监听器，用来监控又网站发来的事件
+ * @param event
+ */
 function handleWebsiteMessage(event) {
     // 验证消息来源
     if (event.source !== window) return;

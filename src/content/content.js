@@ -1,8 +1,8 @@
 import {doFillOptionItem, doFillTextItem} from "./service";
-import {isEmpty} from "@/utils/MapUtils";
+import {isEmpty} from "@/utils/MapUtils.ts";
 import {parserAllForms, parserFormExcludeLabels} from "@/content/parser";
-import {cacheSortByLabelLength} from "@/popup/storage/StrategyStorage";
-import {initData} from "@/popup/storage/RecoveryInitData";
+import {cacheSortByLabelLength} from "@/popup/storage/StrategyStorage.ts";
+import {initData} from "@/popup/storage/RecoveryInitData.ts";
 
 // chrome.storage.local.get("myParams").then((result) => {
 //     const params = result.myParams;

@@ -97,7 +97,7 @@
         </template>
     </el-dialog>
 </template>
-<script setup>
+<script lang="ts" setup>
 import {ref, reactive} from 'vue'
 import {
     ElButton,
@@ -113,10 +113,10 @@ import {
     ElNotification
 } from "element-plus";
 import {InfoFilled} from '@element-plus/icons-vue'
-import {equals, isBlank} from '@/utils/StrUtils';
-import {Method} from "@/utils/Constants"
+import {equals, isBlank} from '@/utils/StrUtils.ts';
+import {Method} from "@/utils/Constants.ts"
 import RandExp from "randexp";
-import {i18n} from '@/i18n/index.js'
+import {i18n} from '@/i18n/index.ts'
 
 const formRef = ref()
 

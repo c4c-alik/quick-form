@@ -1,6 +1,6 @@
 import * as Filler from "./fillers/index.js"
-import * as DomType from "@/utils/DomUtils.js";
-import {isNull} from "@/utils/ObjUtils";
+import * as DomType from "@/utils/DomUtils.ts";
+import {isNull} from "@/utils/ObjUtils.ts";
 
 /**
  * 填充浏览器中的所有表单数据

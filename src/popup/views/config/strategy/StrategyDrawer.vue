@@ -84,7 +84,7 @@
 
     <strategy-form ref="formRef" @saveConfig="newConfig" @editConfig="editConfig"></strategy-form>
 </template>
-<script setup>
+<script lang="ts" setup>
 import {
     ElButton,
     ElDrawer,
@@ -98,11 +98,11 @@ import {
 } from "element-plus";
 import {reactive, ref} from "vue";
 import StrategyForm from './StrategyForm.vue'
-import {equals} from "@/utils/StrUtils";
-import {isEmpty} from "@/utils/CollUtils";
-import {i18n} from "@/i18n";
+import {equals} from "@/utils/StrUtils.ts";
+import {isEmpty} from "@/utils/CollUtils.ts";
+import {i18n} from "@/i18n/index.ts";
 import {InfoFilled} from "@element-plus/icons-vue";
-import {dateFormatter} from "@/utils/BeautifulUtils";
+import {dateFormatter} from "@/utils/BeautifulUtils.ts";
 
 const strategyFormRef = ref()
 

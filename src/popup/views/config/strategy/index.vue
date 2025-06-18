@@ -123,16 +123,16 @@
                      @updateStrategy="updateStrategy"></strategy-drawer>
 </template>
 
-<script setup>
-import {equalsIgnoreCase} from '@/utils/StrUtils'
+<script lang="ts" setup>
+import {equalsIgnoreCase} from '@/utils/StrUtils.ts'
 import StrategyDrawer from "./StrategyDrawer.vue";
 import {CirclePlus, Delete, Edit, InfoFilled, Search} from '@element-plus/icons-vue'
 import {ElButton, ElCard, ElInput, ElPopconfirm, ElSwitch, ElTable, ElTableColumn, ElTooltip} from 'element-plus'
 import {inject, onMounted, ref, toRaw} from 'vue'
-import * as StrategyStorage from '@/popup/storage/StrategyStorage'
-import {isNull} from "@/utils/ObjUtils";
-import {i18n} from '@/i18n/index.js'
-import {dateFormatter} from "@/utils/BeautifulUtils";
+import * as StrategyStorage from '@/popup/storage/StrategyStorage.ts'
+import {isNull} from "@/utils/ObjUtils.ts";
+import {i18n} from '@/i18n/index.ts'
+import {dateFormatter} from "@/utils/BeautifulUtils.ts";
 
 const mountSource = inject('source')
 

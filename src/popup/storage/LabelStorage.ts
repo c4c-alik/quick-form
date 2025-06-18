@@ -1,6 +1,6 @@
-import {i18n} from "@/i18n/index"
-import {isEmpty} from "@/utils/CollUtils"
-import {isNull} from "@/utils/ObjUtils"
+import {i18n} from "@/i18n/index.ts"
+import {isEmpty} from "@/utils/CollUtils.ts"
+import {isNull} from "@/utils/ObjUtils.ts"
 
 const key = 'labels'
 

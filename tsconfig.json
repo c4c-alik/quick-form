@@ -1,0 +1,31 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",                // 更新为更现代的ES标准
+    "module": "ESNext",                // 使用最新的模块系统
+    "baseUrl": "./",
+    "moduleResolution": "node",
+    "paths": {
+      "@/*": ["src/*"]
+    },
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "types": ["vite/client"],          // 添加Vite类型支持
+    "strict": true,                    // 启用严格类型检查
+    "esModuleInterop": true,           // 改进ES模块互操作性
+    "skipLibCheck": true,              // 跳过库类型检查加速编译
+    "forceConsistentCasingInFileNames": true, // 强制文件名大小写一致
+    "resolveJsonModule": true          // 允许导入JSON模块
+  },
+  "allowJs": true,                     // 允许混合JS和TS
+  "checkJs": false,                    // 初始阶段不检查JS文件
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.d.ts",
+    "src/**/*.tsx",
+    "src/**/*.vue",                     // 包含Vue文件,
+    "src/**/*.js",
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
+  ]
+}

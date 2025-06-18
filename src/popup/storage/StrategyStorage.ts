@@ -1,6 +1,5 @@
-import {isNull} from "@/utils/ObjUtils"
-import {isEmpty} from "@/utils/CollUtils"
-import {i18n} from "@/i18n/index"
+import {isEmpty} from "@/utils/CollUtils.ts"
+import {i18n} from "@/i18n/index.ts"
 
 const key = 'strategies'
 let updateFlagKey = 'updateflag'

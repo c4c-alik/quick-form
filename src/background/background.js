@@ -1,6 +1,8 @@
 // import { fillForm } from "../content/service.js";
 
 // 单击图标填充表单
+import {setUserInfo} from "@/auth/auth_storage";
+
 chrome.action.onClicked.addListener((tab) => {
     // TODO
 });
@@ -29,12 +31,12 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
         // 注入完成后，发送消息传递参数
         chrome.tabs.sendMessage(tab.id, {
             action: "fillForm",
-            params: { info, tab }
+            params: {info, tab}
         });
     }
 });
 
-chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
+chrome.runtime.onMessage.addListener(async (request, sender, sendResponse) => {
     if (request.action === 'formData') {
         console.log('Received form data:', request.data);
         // 在这里处理表单数据
@@ -44,15 +46,6 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     console.log(request)
     if (request.action === 'LOGIN_SUCCESS') {
         console.log('Login successful:', request);
-        chrome.storage.local.set({
-            isLoggedIn: true,
-            userData: request.userData
-        });
-
-        // 通知所有插件页面刷新
-        chrome.runtime.sendMessage({
-            action: 'UPDATE_UI',
-            userData: request.userData
-        });
+        await setUserInfo(request.payload)
     }
 });

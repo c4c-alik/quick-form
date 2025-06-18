@@ -1,5 +1,5 @@
-import {initLabels} from "@/popup/storage/LabelStorage";
-import {initStrategy} from "@/popup/storage/StrategyStorage";
+import {initLabels} from "@/popup/storage/LabelStorage.ts";
+import {initStrategy} from "@/popup/storage/StrategyStorage.ts";
 
 const key = 'recovery'
 

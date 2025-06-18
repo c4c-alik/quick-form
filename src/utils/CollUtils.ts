@@ -1,4 +1,4 @@
-import {isNull} from "./ObjUtils"
+import {isNull} from "./ObjUtils.ts"
 
 export function isEmpty(param) {
     return isNull(param) || isNull(param.length) || param.length <= 0

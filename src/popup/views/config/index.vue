@@ -35,7 +35,7 @@
   </div>
 </template>
 
-<script setup>
+<script lang="ts" setup>
 import {ref} from 'vue'
 import {
   Expand,
@@ -44,7 +44,7 @@ import {
   PriceTag
 } from '@element-plus/icons-vue'
 import {ElMenu, ElMenuItem, ElIcon} from 'element-plus'
-import {i18n} from '@/i18n/index.js'
+import {i18n} from '@/i18n/index.ts'
 
 const isCollapse = ref(true)
 const contentRef = ref({})

@@ -1,5 +1,5 @@
-import * as DomType from "@/utils/DomUtils.js";
-import {containsElement, isEmpty} from "@/utils/CollUtils";
+import * as DomType from "@/utils/DomUtils.ts";
+import {containsElement, isEmpty} from "@/utils/CollUtils.ts";
 
 export class FormParser {
     constructor() {

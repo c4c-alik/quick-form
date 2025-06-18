@@ -1,6 +1,6 @@
-import { isNull } from "@/utils/ObjUtils"
-import { getRandomString } from "@/utils/RandomUtils";
-import { isBlank } from "@/utils/StrUtils"
+import { isNull } from "@/utils/ObjUtils.ts"
+import { getRandomString } from "@/utils/RandomUtils.ts";
+import { isBlank } from "@/utils/StrUtils.ts"
 
 /**
  * 文本域处理器

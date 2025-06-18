@@ -110,8 +110,8 @@
     <label-drawer ref="drawerRef" @createType="createType" @updateType="updateType"></label-drawer>
 </template>
 
-<script setup>
-import {equalsIgnoreCase} from '@/utils/StrUtils'
+<script lang="ts" setup>
+import {equalsIgnoreCase} from '@/utils/StrUtils.ts'
 import LabelDrawer from './LabelDrawer.vue'
 import {
     Edit,
@@ -122,10 +122,10 @@ import {
 } from '@element-plus/icons-vue'
 import {ElCard, ElTable, ElTableColumn, ElButton, ElTooltip, ElInput, ElPopconfirm} from 'element-plus'
 import {inject, onMounted, ref, toRaw} from 'vue'
-import * as LabelStorage from '@/popup/storage/LabelStorage'
-import {isNull} from "@/utils/ObjUtils";
-import {i18n} from "@/i18n";
-import {dateFormatter} from "@/utils/BeautifulUtils";
+import * as LabelStorage from '@/popup/storage/LabelStorage.ts'
+import {isNull} from "@/utils/ObjUtils.ts";
+import {i18n} from "@/i18n/index.ts";
+import {dateFormatter} from "@/utils/BeautifulUtils.ts";
 
 const mountSource = inject('source')
 

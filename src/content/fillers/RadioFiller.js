@@ -1,4 +1,4 @@
-import { isEmpty } from "@/utils/CollUtils"
+import { isEmpty } from "@/utils/CollUtils.ts"
 
 /**
  * 单选框处理器

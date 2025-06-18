@@ -1,4 +1,4 @@
-import { getRandomPassword } from "@/utils/RandomUtils";
+import { getRandomPassword } from "@/utils/RandomUtils.ts";
 
 /**
  * 密码文本框处理器

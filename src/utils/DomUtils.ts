@@ -1,4 +1,4 @@
-import { equals, equalsIgnoreCase } from "./StrUtils";
+import { equals, equalsIgnoreCase } from "./StrUtils.ts";
 
 export const LABEL = 'label'
 export const INPUT = 'input'
@@ -37,12 +37,12 @@ export function isRadio(element) {
     return isInput(element) && equals(element.type, RADIO)
 }
 
-/** 
+/**
  * 查找距离element最近的名为tagName的祖先元素，如果没有找到，则返回null
  * @param {HTMLElement} element 开始查找的元素
  * @param {String} tagName 要查找祖先的标签名
  * @returns 找到返回element，否则返回null
- * @author: liuyuan 
+ * @author: liuyuan
  * @date: 2025-02-07 18:27:38
  */
 export function getClosestAncestor(element, tagName) {
@@ -61,12 +61,12 @@ export function getClosestAncestor(element, tagName) {
 }
 
 
-/** 
+/**
  * 查找距离element最近的名为tagName的后代元素，如果没有找到，则返回null
  * @param {HTMLElement} element 开始查找的元素
  * @param {String} tagName 要查找后代的标签名
  * @returns 找到返回element，否则返回null
- * @author: liuyuan 
+ * @author: liuyuan
  * @date: 2025-02-07 18:25:54
  */
 export function getClosestDescendant(element, tagName) {

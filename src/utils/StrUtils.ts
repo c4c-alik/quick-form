@@ -1,4 +1,4 @@
-import { isNull } from "./ObjUtils";
+import { isNull } from "./ObjUtils.ts";
 
 export function isBlank(str) {
     return isNull(str) || str === '' || str.replace(/\s+/g, '') === ''

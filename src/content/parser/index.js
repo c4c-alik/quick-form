@@ -1,5 +1,5 @@
 import {FormParser} from "./FormParser";
-import {isNull} from "@/utils/ObjUtils";
+import {isNull} from "@/utils/ObjUtils.ts";
 
 /**
  * 表单解析器

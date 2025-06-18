@@ -46,15 +46,15 @@
         </template>
     </el-dialog>
 </template>
-<script setup>
+<script lang="ts" setup>
 import {ref, reactive, onMounted} from 'vue'
 import {ElButton, ElInput, ElDialog, ElForm, ElFormItem, ElSelect, ElOption, ElNotification} from "element-plus";
-import {equals, isBlank} from '@/utils/StrUtils';
-import {Method} from "@/utils/Constants"
-import * as LabelStorage from '@/popup/storage/LabelStorage'
+import {equals, isBlank} from '@/utils/StrUtils.ts';
+import {Method} from "@/utils/Constants.ts"
+import * as LabelStorage from '@/popup/storage/LabelStorage.ts'
 import RandExp from "randexp";
-import {isNull} from "@/utils/ObjUtils";
-import {i18n} from "@/i18n";
+import {isNull} from "@/utils/ObjUtils.ts";
+import {i18n} from "@/i18n/index.ts";
 
 const formRef = ref()
 const formType = ref('create')

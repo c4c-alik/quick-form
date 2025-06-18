@@ -18,12 +18,15 @@
   "devDependencies": {
     "@babel/core": "^7.12.16",
     "@babel/eslint-parser": "^7.12.16",
+    "@volar/vue-language-server": "1.6.5",
     "@vue/cli-plugin-babel": "~5.0.0",
     "@vue/cli-plugin-eslint": "~5.0.0",
     "@vue/cli-service": "~5.0.0",
     "copy-webpack-plugin": "12.0.2",
     "sass": "1.85.1",
-    "sass-loader": "16.0.5"
+    "sass-loader": "16.0.5",
+    "typescript": "5.8.3",
+    "vue-tsc": "2.2.10"
   },
   "eslintConfig": {
     "root": true,
