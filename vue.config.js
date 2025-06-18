@@ -1,4 +1,5 @@
 const {defineConfig} = require('@vue/cli-service')
+const VueLoaderPlugin = require("vue-loader").VueLoaderPlugin;
 const CopyWebpackPlugin = require("copy-webpack-plugin");
 const path = require('path')
 module.exports = defineConfig({
@@ -47,6 +48,7 @@ module.exports = defineConfig({
             chrome: "chrome"
         },
         plugins: [
+            new VueLoaderPlugin(),
             // 复制 background.js 和 content.js 到 dist 目录
             new CopyWebpackPlugin({
                 patterns: [
@@ -57,6 +59,26 @@ module.exports = defineConfig({
                 ],
             }),
         ],
+        module: {
+            rules: [
+                // TypeScript 规则
+                {
+                    test: /\.ts$/,
+                    loader: 'ts-loader',
+                    options: {
+                        // 将 .vue 文件视为 TypeScript 模块
+                        appendTsSuffixTo: [/\.vue$/],
+                        // 启用类型检查 - 开发时建议关闭以加快构建速度
+                        transpileOnly: true
+                    }
+                },
+                // Vue 文件规则 (已有但确保存在)
+                {
+                    test: /\.vue$/,
+                    loader: 'vue-loader'
+                }
+            ]
+        }
     },
     pages: {
         popup: {
