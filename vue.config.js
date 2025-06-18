@@ -82,12 +82,12 @@ module.exports = defineConfig({
     },
     pages: {
         popup: {
-            entry: "src/popup/main.js",
+            entry: "src/popup/main.ts",
             template: "public/popup.html",
             filename: "popup.html",
         },
         options: {
-            entry: "src/options/main.js",
+            entry: "src/options/main.ts",
             template: "public/options.html",
             filename: "options.html",
         },

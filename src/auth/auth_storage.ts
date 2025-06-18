@@ -1,4 +1,4 @@
-import {UserInfo} from "../model/auth_model";
+import {UserInfo} from "@/model/auth_model";
 
 const key = 'auth'
 

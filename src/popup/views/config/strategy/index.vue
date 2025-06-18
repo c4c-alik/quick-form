@@ -124,15 +124,15 @@
 </template>
 
 <script lang="ts" setup>
-import {equalsIgnoreCase} from '@/utils/StrUtils.ts'
+import {equalsIgnoreCase} from '@/utils/StrUtils'
 import StrategyDrawer from "./StrategyDrawer.vue";
 import {CirclePlus, Delete, Edit, InfoFilled, Search} from '@element-plus/icons-vue'
 import {ElButton, ElCard, ElInput, ElPopconfirm, ElSwitch, ElTable, ElTableColumn, ElTooltip} from 'element-plus'
 import {inject, onMounted, ref, toRaw} from 'vue'
-import * as StrategyStorage from '@/popup/storage/StrategyStorage.ts'
-import {isNull} from "@/utils/ObjUtils.ts";
-import {i18n} from '@/i18n/index.ts'
-import {dateFormatter} from "@/utils/BeautifulUtils.ts";
+import * as StrategyStorage from '@/popup/storage/StrategyStorage'
+import {isNull} from "@/utils/ObjUtils";
+import {i18n} from '@/i18n/index'
+import {dateFormatter} from "@/utils/BeautifulUtils";
 
 const mountSource = inject('source')
 

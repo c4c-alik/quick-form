@@ -117,11 +117,11 @@
 
 <script lang="ts" setup>
 import {computed, onMounted, ref, Ref} from 'vue'
-import {getLocal, i18n, setLocal} from '@/i18n/index.ts'
-import {isBlank} from '@/utils/StrUtils.ts'
+import {getLocal, i18n, setLocal} from '@/i18n'
+import {isBlank} from '@/utils/StrUtils'
 import {useRouter} from 'vue-router'
-import {getUserInfo} from "@/auth/auth_storage.ts";
-import {UserInfo} from "@/model/auth_model.ts";
+import {getUserInfo} from "@/auth/auth_storage";
+import {UserInfo} from "@/model/auth_model";
 
 const router = useRouter()
 const navMenuRef = ref(null)
@@ -143,7 +143,7 @@ const languageList = ref([
         icon: ''
     }
 ])
-
+console.log('i am popup')
 const languageIcon = computed(() => {
     if (isBlank(localLanguage.value)) {
         return ''

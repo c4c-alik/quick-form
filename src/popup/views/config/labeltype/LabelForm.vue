@@ -113,10 +113,10 @@ import {
     ElNotification
 } from "element-plus";
 import {InfoFilled} from '@element-plus/icons-vue'
-import {equals, isBlank} from '@/utils/StrUtils.ts';
-import {Method} from "@/utils/Constants.ts"
+import {equals, isBlank} from '@/utils/StrUtils';
+import {Method} from "@/utils/Constants"
 import RandExp from "randexp";
-import {i18n} from '@/i18n/index.ts'
+import {i18n} from '@/i18n/index'
 
 const formRef = ref()
 

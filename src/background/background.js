@@ -1,8 +1,5 @@
 // import { fillForm } from "../content/service.js";
 
-// 单击图标填充表单
-import {setUserInfo} from "@/auth/auth_storage";
-
 chrome.action.onClicked.addListener((tab) => {
     // TODO
 });
@@ -46,6 +43,6 @@ chrome.runtime.onMessage.addListener(async (request, sender, sendResponse) => {
     console.log(request)
     if (request.action === 'LOGIN_SUCCESS') {
         console.log('Login successful:', request);
-        await setUserInfo(request.payload)
+        await chrome.storage.local.set({[key]: JSON.parse(JSON.stringify(request.payload))});
     }
 });

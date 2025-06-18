@@ -99,11 +99,11 @@ import {
 } from "element-plus";
 import {InfoFilled} from '@element-plus/icons-vue'
 import {reactive, ref} from "vue";
-import {equals} from "@/utils/StrUtils.ts";
-import {isEmpty} from "@/utils/CollUtils.ts";
+import {equals} from "@/utils/StrUtils";
+import {isEmpty} from "@/utils/CollUtils";
 import LabelForm from './LabelForm.vue'
-import {i18n} from "@/i18n/index.ts";
-import {dateFormatter} from "@/utils/BeautifulUtils.ts";
+import {i18n} from "@/i18n/index";
+import {dateFormatter} from "@/utils/BeautifulUtils";
 
 const formRef = ref()
 const labelFormRef = ref()

@@ -8,7 +8,7 @@
       "@/*": ["src/*"]
     },
     "lib": ["ESNext", "DOM", "DOM.Iterable"],
-    "types": ["vite/client"],          // 添加Vite类型支持
+    "types": ["vite/client", "chrome"],          // 添加Vite类型支持
     "strict": true,                    // 启用严格类型检查
     "esModuleInterop": true,           // 改进ES模块互操作性
     "skipLibCheck": true,              // 跳过库类型检查加速编译

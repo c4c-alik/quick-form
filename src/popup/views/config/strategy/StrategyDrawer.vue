@@ -98,11 +98,11 @@ import {
 } from "element-plus";
 import {reactive, ref} from "vue";
 import StrategyForm from './StrategyForm.vue'
-import {equals} from "@/utils/StrUtils.ts";
-import {isEmpty} from "@/utils/CollUtils.ts";
-import {i18n} from "@/i18n/index.ts";
+import {equals} from "@/utils/StrUtils";
+import {isEmpty} from "@/utils/CollUtils";
+import {i18n} from "@/i18n";
 import {InfoFilled} from "@element-plus/icons-vue";
-import {dateFormatter} from "@/utils/BeautifulUtils.ts";
+import {dateFormatter} from "@/utils/BeautifulUtils";
 
 const strategyFormRef = ref()
 

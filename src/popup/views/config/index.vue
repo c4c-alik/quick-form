@@ -44,7 +44,7 @@ import {
   PriceTag
 } from '@element-plus/icons-vue'
 import {ElMenu, ElMenuItem, ElIcon} from 'element-plus'
-import {i18n} from '@/i18n/index.ts'
+import {i18n} from '@/i18n/index'
 
 const isCollapse = ref(true)
 const contentRef = ref({})
